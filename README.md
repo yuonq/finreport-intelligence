@@ -6,6 +6,10 @@
 ![Python](https://img.shields.io/badge/python-3.11%E2%80%933.13-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
+**Live demo:** <https://finreport-intelligence-djnueebdxvjjec4gkovzrd.streamlit.app/> (free hosting: if the app is asleep, it wakes in about 30 seconds)
+
+**Project documents:** [Business analysis](docs/business-analysis.md) (problem, personas, process, user stories, traceability) · [SQL analysis](analysis/README.md) (10 business questions) · [Power BI model](analysis/powerbi/README.md) · [Deploy a demo](docs/deploy.md)
+
 ![Industry overview](docs/screenshots/overview.png)
 
 Credit and financial analysts reconcile four statements × five years × a dozen companies by hand. Formulas slip, peer comparison is tedious, and written commentary rarely says which numbers it rests on, so it cannot be checked. Early warning signs (receivables and inventory swelling, operating cash flow fading, debt climbing, margins thinning) are easy to miss while revenue still grows. On the 18 labelled cases in the sample data, looking only at revenue and profit catches **8 of 12** high-risk company-years.
@@ -22,6 +26,7 @@ FinReport Intelligence is a deterministic rule engine with a local web UI. It re
 - **Honest evaluation.** Beats three simple baselines, plus a leave-one-out re-calibration study and a ±10 % threshold-noise study to check for overfitting (results and caveats [below](#results)).
 - **Data-quality gates.** Accounting identities, key integrity, cash continuity and an *implausible-jump* check (a balanced statement that is suddenly ×3 or ÷3 is flagged). Missing cells are never imputed.
 - **Assistant with guardrails.** An offline, rule-based Vietnamese Q&A assistant (typo- and accent-tolerant, keeps context across turns). An optional Gemini mode may only obtain numbers through engine function calls, and any figure that does not match the engine is rejected.
+- **SQL and BI layer.** Ten business questions answered in SQL (CTEs, window functions, self-joins) over the statements and the engine output, plus a star-schema export and DAX measures for a Power BI report.
 - **What-if and stress testing.** Working-capital what-if (DSO / inventory days → cash released, CFO, FCF), live threshold editing and input editing, with a diff against the baseline run.
 
 ## Screens
@@ -102,11 +107,17 @@ All numbers below are reproduced by `python tests/run_all.py` and are recomputed
 
 **Limitations, stated plainly.** The data and its labels come from this project's own generator, which injects the same scenario types the rules were built to detect, so these scores measure how well the engine recovers designed patterns, not real-world accuracy. Only 18 labelled cases exist, and the rule structure was designed with those scenario types in mind. The leave-one-out study tests the threshold calibration, not that design choice. The perfect in-sample score is therefore an upper bound, and an independent dataset is needed for an unbiased estimate. The industry median comes from 12 firms in one sub-industry, so thresholds must be re-calibrated for other sectors. The number-guard checks figures, not qualitative wording. Known misses in leave-one-out: C005/2025 (labelled CRITICAL) is rated LOW and C004/2024 (labelled HIGH) is rated MEDIUM; 3 of the 18 held-out cases get the wrong severity.
 
+## Analytics: SQL and Power BI
+
+`python analysis/run_analysis.py` loads the raw statements, the labels and the engine output into SQLite (`analysis/finreport.sqlite`), runs every query in [`analysis/sql/`](analysis/sql/) and writes [`analysis/README.md`](analysis/README.md) with each query, its result and the business insight. Examples: revenue grew 7.9 % in 2025 while net margin slipped to 8.1 %; five companies grew revenue while operating cash flow fell; the engine flagged 3 of 9 future high-risk companies 1–2 years before their label.
+
+The same run exports a star schema (`dim_company`, `dim_severity`, `fact_company_year`, `fact_labels`; `dim_year` is a calculated table) to [`analysis/powerbi/data/`](analysis/powerbi/data/), with [DAX measures](analysis/powerbi/measures.dax) and a [page-by-page build guide](analysis/powerbi/README.md).
+
 ## Testing
 
 ```bash
 pip install -r requirements-dev.txt
-pytest                 # 39 unit tests + 7 integration suites (≈ 1.5 min)
+pytest                 # 42 unit tests + 7 integration suites (≈ 1.5 min)
 pytest -m "not slow"   # skip the two full-UI suites
 ruff check .
 ```
@@ -127,7 +138,8 @@ app/              Streamlit UI
 datapack/         synthetic sample data (12 companies, 2021–2025, VND million)
 tests/            unit tests, integration suites, report generator
 tools/            data generator, robustness study, live Gemini check
-docs/             user guide (Vietnamese), screenshots
+analysis/         SQL queries, analysis report, Power BI star schema and DAX measures
+docs/             business analysis, deploy guide, user guide (Vietnamese), screenshots
 ```
 
 ## Optional: Gemini assistant

@@ -1,0 +1,70 @@
+// DAX measures for the FinReport Power BI report.
+// Create them in a measure table (Home > Enter data > name it "_Measures"), one measure per block.
+// Tables: dim_company, dim_severity, dim_year (calculated, see README), fact_company_year, fact_labels.
+
+// ---------- Size and growth ----------
+Revenue (VND bn) = DIVIDE ( SUM ( fact_company_year[revenue_vnd_mn] ), 1000 )
+
+Net Income (VND bn) = DIVIDE ( SUM ( fact_company_year[net_income_vnd_mn] ), 1000 )
+
+Revenue YoY % =
+VAR cur = [Revenue (VND bn)]
+VAR prev =
+    CALCULATE ( [Revenue (VND bn)], FILTER ( ALL ( dim_year ), dim_year[fiscal_year] = MAX ( dim_year[fiscal_year] ) - 1 ) )
+RETURN DIVIDE ( cur - prev, prev )
+
+Net Income YoY % =
+VAR cur = [Net Income (VND bn)]
+VAR prev =
+    CALCULATE ( [Net Income (VND bn)], FILTER ( ALL ( dim_year ), dim_year[fiscal_year] = MAX ( dim_year[fiscal_year] ) - 1 ) )
+RETURN DIVIDE ( cur - prev, prev )
+
+// ---------- Profitability and cash ----------
+Net Margin % = DIVIDE ( SUM ( fact_company_year[net_income_vnd_mn] ), SUM ( fact_company_year[revenue_vnd_mn] ) )
+
+Gross Margin % = DIVIDE ( SUM ( fact_company_year[gross_profit_vnd_mn] ), SUM ( fact_company_year[revenue_vnd_mn] ) )
+
+Industry Median Gross Margin % =
+CALCULATE ( MEDIAN ( fact_company_year[gross_margin_pct] ), ALL ( dim_company ) ) / 100
+
+Gross Margin Gap vs Median (pp) = ( [Gross Margin %] - [Industry Median Gross Margin %] ) * 100
+
+Cash Conversion (CFO / Net Income) =
+VAR ni = SUM ( fact_company_year[net_income_vnd_mn] )
+RETURN IF ( ni > 0, DIVIDE ( SUM ( fact_company_year[cfo_vnd_mn] ), ni ) )      // blank when loss-making (not meaningful)
+
+Cash Conversion Cycle (days) =
+AVERAGE ( fact_company_year[dso_days] ) + AVERAGE ( fact_company_year[inventory_days] ) - AVERAGE ( fact_company_year[dpo_days] )
+
+// ---------- Risk ----------
+Companies = DISTINCTCOUNT ( fact_company_year[company_id] )
+
+Companies on Alert =
+CALCULATE ( [Companies], fact_company_year[severity] IN { "MEDIUM", "HIGH", "CRITICAL" } )
+
+Critical Companies = CALCULATE ( [Companies], fact_company_year[severity] = "CRITICAL" )
+
+Alert Rate % = DIVIDE ( [Companies on Alert], [Companies] )
+
+Avg Risk Score = AVERAGE ( fact_company_year[risk_score] )
+
+Top Priority Company =
+VAR ranked =
+    ADDCOLUMNS ( VALUES ( dim_company[company_name] ), "@rank", CALCULATE ( MIN ( fact_company_year[priority_rank] ) ) )
+VAR best = TOPN ( 1, FILTER ( ranked, NOT ISBLANK ( [@rank] ) ), [@rank], ASC )
+RETURN CONCATENATEX ( best, dim_company[company_name], ", " )
+
+// ---------- Model quality (labelled cases) ----------
+Labelled Cases = COUNTROWS ( fact_labels )
+
+Exact Severity Match % = DIVIDE ( SUM ( fact_labels[exact_match] ), [Labelled Cases] )
+
+Alert Precision =
+VAR tp = CALCULATE ( [Labelled Cases], fact_labels[label_severity] <> "LOW", fact_labels[engine_severity] <> "LOW" )
+VAR fp = CALCULATE ( [Labelled Cases], fact_labels[label_severity] = "LOW", fact_labels[engine_severity] <> "LOW" )
+RETURN DIVIDE ( tp, tp + fp )
+
+Alert Recall =
+VAR tp = CALCULATE ( [Labelled Cases], fact_labels[label_severity] <> "LOW", fact_labels[engine_severity] <> "LOW" )
+VAR fn = CALCULATE ( [Labelled Cases], fact_labels[label_severity] <> "LOW", fact_labels[engine_severity] = "LOW" )
+RETURN DIVIDE ( tp, tp + fn )

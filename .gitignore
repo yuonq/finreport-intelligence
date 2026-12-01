@@ -25,3 +25,6 @@ _finreport_root/
 Thumbs.db
 .idea/
 .vscode/
+
+# SQL analysis database (regenerate with `python analysis/run_analysis.py`)
+analysis/finreport.sqlite
