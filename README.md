@@ -106,7 +106,7 @@ All numbers below are reproduced by `python tests/run_all.py` and are recomputed
 
 ```bash
 pip install -r requirements-dev.txt
-pytest                 # 38 unit tests + 7 integration suites (≈ 1.5 min)
+pytest                 # 39 unit tests + 7 integration suites (≈ 1.5 min)
 pytest -m "not slow"   # skip the two full-UI suites
 ruff check .
 ```

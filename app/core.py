@@ -280,7 +280,7 @@ def fingerprint(root: Path) -> str:
         return hit[1]
     h = hashlib.sha1()
     for f in files:
-        h.update(str(f.relative_to(root)).encode()); h.update(f.read_bytes())
+        h.update(f.relative_to(root).as_posix().encode()); h.update(f.read_bytes())   # as_posix: cùng dấu vân tay trên Windows và Linux
     fp = h.hexdigest()[:16]
     _FP_CACHE[str(root)] = (stamp, fp)
     return fp

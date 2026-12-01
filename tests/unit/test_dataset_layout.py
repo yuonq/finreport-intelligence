@@ -22,3 +22,13 @@ def test_qa_is_graded_against_answer_key(app_data: dict) -> None:
     graded = app_data["qa_graded"]
     assert graded is not None and len(graded) == 30
     assert graded["correct"].all()
+
+
+def test_robustness_results_match_bundled_dataset(datapack: Path) -> None:
+    """The KPI screen shows the robustness study only when its fingerprint matches; it must match on every OS."""
+    import json
+
+    import core as C
+
+    saved = json.loads((datapack.parent / "outputs" / "robustness.json").read_text(encoding="utf-8"))
+    assert saved["fingerprint"] == C.fingerprint(datapack)
