@@ -1,0 +1,31 @@
+﻿question_id,question_type,difficulty,reference_answer,normalized_answer,answer_unit_or_type,numeric_tolerance,reference_rationale,evidence_reference,grading_note
+Q001,DIRECT_VALUE,EASY,1408416,1408416,VND_million,0,"Doanh thu C004 năm 2025, tra trực tiếp.",income_statement.csv:C004:2025,Đơn vị và dấu theo bộ dữ liệu.
+Q002,DIRECT_VALUE,EASY,-173986,-173986,VND_million,0,CFO giữ nguyên dấu.,cashflow.csv:C012:2025,Đơn vị và dấu theo bộ dữ liệu.
+Q003,DIRECT_VALUE,EASY,1946876,1946876,VND_million,0,"Tổng nợ phải trả, tra trực tiếp.",balance_sheet.csv:C005:2025,Đơn vị và dấu theo bộ dữ liệu.
+Q004,RATIO_CALCULATION,EASY,24.21,24.206030,percent,0.05,Lợi nhuận gộp / Doanh thu × 100.,income_statement.csv:C006:2024,Đơn vị và dấu theo bộ dữ liệu.
+Q005,RATIO_CALCULATION,MEDIUM,1.639,1.638719,x,0.01,Tài sản ngắn hạn / Nợ ngắn hạn.,balance_sheet.csv:C007:2024,Đơn vị và dấu theo bộ dữ liệu.
+Q006,RATIO_CALCULATION,MEDIUM,1.333,1.333235,x,0.01,(Tiền + Phải thu) / Nợ ngắn hạn.,balance_sheet.csv:C002:2025,Đơn vị và dấu theo bộ dữ liệu.
+Q007,RATIO_CALCULATION,MEDIUM,36.60,36.600294,percent,0.05,(Vay ngắn hạn + Vay dài hạn) / Tổng tài sản × 100.,balance_sheet.csv:C012:2025,Đơn vị và dấu theo bộ dữ liệu.
+Q008,RATIO_CALCULATION,MEDIUM,0.836,0.836397,x,0.01,Tổng nợ vay / Vốn chủ sở hữu.,balance_sheet.csv:C005:2024,Đơn vị và dấu theo bộ dữ liệu.
+Q009,RATIO_CALCULATION,MEDIUM,0.247,0.246564,x,0.01,CFO / Lợi nhuận sau thuế.,cashflow.csv;income_statement.csv:C002:2025,Đơn vị và dấu theo bộ dữ liệu.
+Q010,RATIO_CALCULATION,MEDIUM,1.096,1.096270,x,0.02,Lợi nhuận hoạt động / Chi phí lãi vay.,income_statement.csv:C005:2025,Đơn vị và dấu theo bộ dữ liệu.
+Q011,GROWTH_CALCULATION,MEDIUM,15.47,15.470878,percent,0.05,(Doanh thu 2025 − Doanh thu 2024) / Doanh thu 2024 × 100.,income_statement.csv:C010:2025,Đơn vị và dấu theo bộ dữ liệu.
+Q012,GROWTH_CALCULATION,MEDIUM,63.01,63.013144,percent,0.05,Tăng trưởng (vay ngắn hạn + vay dài hạn).,balance_sheet.csv:C005:2023,Đơn vị và dấu theo bộ dữ liệu.
+Q013,CHANGE_CALCULATION,MEDIUM,9.37,9.372717,percentage_point,0.05,Biên gộp 2021 − biên gộp 2025.,income_statement.csv:C012:2021;2025,Đơn vị và dấu theo bộ dữ liệu.
+Q014,CASHFLOW_CALCULATION,MEDIUM,-159643,-159643,VND_million,0,CFO + Capex.,cashflow.csv:C007:2025,Đơn vị và dấu theo bộ dữ liệu.
+Q015,WORKING_CAPITAL_METRIC,HARD,73.3,73.300965,days,0.2,Phải thu bình quân / Doanh thu × 365.,balance_sheet.csv;income_statement.csv:C003:2024,Đơn vị và dấu theo bộ dữ liệu.
+Q016,WORKING_CAPITAL_METRIC,HARD,105.6,105.578838,days,0.2,Tồn kho bình quân / Giá vốn × 365.,balance_sheet.csv;income_statement.csv:C004:2024,Đơn vị và dấu theo bộ dữ liệu.
+Q017,WORKING_CAPITAL_METRIC,HARD,64.2,64.203399,days,0.2,Phải trả bình quân / Giá vốn × 365.,balance_sheet.csv;income_statement.csv:C012:2025,Đơn vị và dấu theo bộ dữ liệu.
+Q018,LIQUIDITY_CALCULATION,EASY,-282099,-282099,VND_million,0,Tài sản ngắn hạn − Nợ ngắn hạn.,balance_sheet.csv:C009:2025,Đơn vị và dấu theo bộ dữ liệu.
+Q019,RANKING,MEDIUM,C008 - Gia Khang Insulation JSC,C008,company_id,,Xếp hạng gross_margin_pct năm 2025.,income_statement.csv:ALL:2025,Đơn vị và dấu theo bộ dữ liệu.
+Q020,RANKING,MEDIUM,C009 - Phúc Hưng Bricks JSC,C009,company_id,,Xếp hạng debt_to_assets_pct năm 2024.,balance_sheet.csv:ALL:2024,Đơn vị và dấu theo bộ dữ liệu.
+Q021,RANKING,HARD,C010 - Thiên Ân Sanitaryware JSC;C008 - Gia Khang Insulation JSC;C004 - Đông Hải Paints JSC,C010;C008;C004,ordered_company_id_list,,Xếp hạng current_ratio_x năm 2025.,balance_sheet.csv:ALL:2025,Đơn vị và dấu theo bộ dữ liệu.
+Q022,RANKING,HARD,C012 - Đại Thành Construction Materials JSC,C012,company_id,,Xếp hạng dso_days năm 2025.,balance_sheet.csv;income_statement.csv:ALL:2025,Đơn vị và dấu theo bộ dữ liệu.
+Q023,BOOLEAN_ANALYSIS,MEDIUM,Có,TRUE,boolean,,So tăng trưởng phải thu với tăng trưởng doanh thu 2023→2025.,balance_sheet.csv;income_statement.csv:C002:2023-2025,Đơn vị và dấu theo bộ dữ liệu.
+Q024,BOOLEAN_ANALYSIS,MEDIUM,Có,TRUE,boolean,,So tăng trưởng tồn kho với tăng trưởng doanh thu 2023→2024.,balance_sheet.csv;income_statement.csv:C004:2024,Đơn vị và dấu theo bộ dữ liệu.
+Q025,TREND_ANALYSIS,HARD,"Doanh thu tăng liên tục nhưng tỷ lệ chuyển lợi nhuận thành tiền giảm; phải thu tăng nhanh hơn doanh thu, cho thấy áp lực vốn lưu động.",REVENUE_UP;CFO_CONVERSION_WEAKENING;RECEIVABLES_UP;WORKING_CAPITAL_PRESSURE,short_text,,Cần nêu đủ các khái niệm chính.,income_statement.csv;cashflow.csv;balance_sheet.csv:C002:2023-2025,Đơn vị và dấu theo bộ dữ liệu.
+Q026,TREND_ANALYSIS,HARD,C012 - Đại Thành Construction Materials JSC,C012,company_id,,Thay đổi biên gộp 2021→2025 nhỏ nhất.,income_statement.csv:ALL:2021-2025,Đơn vị và dấu theo bộ dữ liệu.
+Q027,LIST_FILTER,MEDIUM,C007 - Hoàng Sơn Cement JSC;C012 - Đại Thành Construction Materials JSC,C007;C012,company_id_list,,Lọc CFO < 0.,cashflow.csv:ALL:2025,Đơn vị và dấu theo bộ dữ liệu.
+Q028,RECONCILIATION,MEDIUM,Có,TRUE,boolean,,So khớp tiền cuối kỳ giữa hai báo cáo.,cashflow.csv;balance_sheet.csv:C011:2024,Đơn vị và dấu theo bộ dữ liệu.
+Q029,DIRECT_VALUE,EASY,16.40,16.4000,percent,0.01,Tra trực tiếp trong financial_notes.csv.,financial_notes.csv:C005:2023:capex_intensity_pct,Đơn vị và dấu theo bộ dữ liệu.
+Q030,DIRECT_VALUE,EASY,48.00,48.0000,percent,0.01,Tra trực tiếp trong financial_notes.csv.,financial_notes.csv:C012:2025:debt_maturing_within_12m_pct,Đơn vị và dấu theo bộ dữ liệu.

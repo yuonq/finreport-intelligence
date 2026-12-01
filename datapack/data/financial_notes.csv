@@ -1,0 +1,61 @@
+﻿company_id,fiscal_year,average_customer_credit_terms_days,inventory_policy_days_target,average_borrowing_rate_pct,debt_maturing_within_12m_pct,major_customer_concentration_pct,export_revenue_pct,capex_intensity_pct,auditor_opinion_simulated,note_text
+C001,2021,40,71,7.47,35.0,16,26,6.10,UNMODIFIED,Hoạt động ổn định theo kế hoạch.
+C001,2022,38,67,7.52,35.0,16,25,5.90,UNMODIFIED,Hoạt động ổn định theo kế hoạch.
+C001,2023,41,70,7.47,35.0,16,21,6.0,UNMODIFIED,Hoạt động ổn định theo kế hoạch.
+C001,2024,38,71,7.48,35.0,13,23,6.0,UNMODIFIED,Hoạt động ổn định theo kế hoạch.
+C001,2025,39,70,7.50,35.0,15,21,6.20,UNMODIFIED,Hoạt động ổn định theo kế hoạch.
+C002,2021,42,75,7.56,35.0,22,14,6.0,UNMODIFIED,Hoạt động ổn định theo kế hoạch.
+C002,2022,49,71,7.65,35.0,23,12,6.0,UNMODIFIED,Mở rộng kênh đại lý cấp 2.
+C002,2023,51,71,7.44,35.0,22,9,6.40,UNMODIFIED,Nới thời hạn thanh toán cho đại lý mới.
+C002,2024,59,71,7.51,35.0,20,12,5.70,UNMODIFIED,Tiếp tục chính sách bán chịu để giữ thị phần.
+C002,2025,78,72,7.48,35.0,20,14,6.10,UNMODIFIED,Thời hạn tín dụng bình quân kéo dài thêm 30 ngày.
+C003,2021,42,70,7.52,35.0,31,8,5.80,UNMODIFIED,Hoạt động ổn định theo kế hoạch.
+C003,2022,42,72,7.42,35.0,33,9,5.70,UNMODIFIED,Hoạt động ổn định theo kế hoạch.
+C003,2023,46,73,7.52,35.0,32,8,6.0,UNMODIFIED,Hoạt động ổn định theo kế hoạch.
+C003,2024,69,72,7.47,35.0,33,7,6.0,UNMODIFIED,Hai nhà thầu lớn chậm thanh toán.
+C003,2025,73,74,7.56,35.0,29,8,6.0,UNMODIFIED,Đang đàm phán lịch trả nợ với khách hàng.
+C004,2021,38,73,7.48,35.0,16,14,6.20,UNMODIFIED,Hoạt động ổn định theo kế hoạch.
+C004,2022,40,70,7.37,35.0,18,14,6.10,UNMODIFIED,Hoạt động ổn định theo kế hoạch.
+C004,2023,38,73,7.41,35.0,19,16,5.70,UNMODIFIED,Hoạt động ổn định theo kế hoạch.
+C004,2024,42,72,7.50,35.0,19,12,6.10,UNMODIFIED,Tăng sản lượng trước mùa xây dựng nhưng tiêu thụ chậm.
+C004,2025,42,75,7.54,35.0,15,13,6.30,UNMODIFIED,Tồn kho thành phẩm còn cao.
+C005,2021,37,71,7.78,35.0,17,22,6.0,UNMODIFIED,Hoạt động ổn định theo kế hoạch.
+C005,2022,38,66,8.04,35.0,17,19,6.90,UNMODIFIED,Chuẩn bị dự án nhà máy thép hình thứ hai.
+C005,2023,40,68,9.20,35.0,20,19,16.40,UNMODIFIED,Giải ngân khoản vay dự án.
+C005,2024,37,71,9.92,35.0,19,23,13.50,UNMODIFIED,"Nhà máy mới chạy thử, chưa đạt công suất."
+C005,2025,42,67,10.33,35.0,16,21,12.0,UNMODIFIED,Tái cấp vốn ngắn hạn với lãi suất cao hơn.
+C006,2021,42,70,7.55,35.0,19,17,5.80,UNMODIFIED,Hoạt động ổn định theo kế hoạch.
+C006,2022,39,72,7.53,35.0,19,23,6.0,UNMODIFIED,Hoạt động ổn định theo kế hoạch.
+C006,2023,41,72,7.46,35.0,16,23,5.90,UNMODIFIED,Giá cát và soda tăng mạnh.
+C006,2024,39,74,7.53,35.0,18,21,6.20,UNMODIFIED,Không tăng được giá bán do cạnh tranh hàng nhập khẩu.
+C006,2025,42,72,7.53,35.0,17,22,6.0,UNMODIFIED,Biên lợi nhuận chưa phục hồi.
+C007,2021,44,75,8.49,35.0,17,22,5.90,UNMODIFIED,Hoạt động ổn định theo kế hoạch.
+C007,2022,48,74,8.98,42.0,19,19,5.50,UNMODIFIED,Nhu cầu xi măng nội địa chững lại.
+C007,2023,55,77,9.79,48.0,16,20,6.20,UNMODIFIED,Gia hạn công nợ cho nhà phân phối.
+C007,2024,58,74,10.20,48.0,16,22,5.80,UNMODIFIED,Phụ thuộc vốn vay ngắn hạn để tài trợ vốn lưu động.
+C007,2025,68,73,10.82,48.0,19,20,5.90,UNMODIFIED,"Dòng tiền kinh doanh âm, đang xin giãn nợ."
+C008,2021,36,68,7.58,35.0,26,36,6.20,UNMODIFIED,Hoạt động ổn định theo kế hoạch.
+C008,2022,37,69,7.61,35.0,27,35,5.80,UNMODIFIED,Hoạt động ổn định theo kế hoạch.
+C008,2023,40,67,7.42,35.0,26,34,5.90,UNMODIFIED,Hoạt động ổn định theo kế hoạch.
+C008,2024,54,70,7.49,35.0,24,35,6.10,UNMODIFIED,Ghi nhận doanh thu lớn từ dự án nhưng chưa thu tiền.
+C008,2025,57,70,7.56,35.0,25,37,5.90,UNMODIFIED,Đang thu hồi công nợ dự án.
+C009,2021,62,72,9.50,48.0,20,18,6.0,UNMODIFIED,Thua lỗ do công suất thấp.
+C009,2022,66,73,10.63,48.0,16,22,6.20,EMPHASIS_OF_MATTER,Lỗ ròng; kiểm toán nhấn mạnh khả năng hoạt động liên tục.
+C009,2023,55,70,9.50,42.0,19,18,6.0,UNMODIFIED,"Tái cấu trúc: đóng lò cũ, bán tài sản không cốt lõi."
+C009,2024,50,70,8.46,35.0,18,22,5.90,UNMODIFIED,"Biên lợi nhuận phục hồi, trả bớt nợ vay."
+C009,2025,41,71,7.96,35.0,16,23,6.20,UNMODIFIED,Tiếp tục giảm nợ và cải thiện vòng quay vốn.
+C010,2021,32,59,7.54,35.0,18,41,5.90,UNMODIFIED,Hoạt động ổn định theo kế hoạch.
+C010,2022,30,63,7.42,35.0,20,43,6.40,UNMODIFIED,Hoạt động ổn định theo kế hoạch.
+C010,2023,31,63,7.53,35.0,16,39,6.0,UNMODIFIED,Hoạt động ổn định theo kế hoạch.
+C010,2024,31,63,7.52,35.0,17,42,6.10,UNMODIFIED,Hoạt động ổn định theo kế hoạch.
+C010,2025,33,63,7.43,35.0,19,44,6.10,UNMODIFIED,Hoạt động ổn định theo kế hoạch.
+C011,2021,44,67,7.52,35.0,20,18,6.30,UNMODIFIED,Hoạt động ổn định theo kế hoạch.
+C011,2022,44,68,7.40,35.0,18,23,5.90,UNMODIFIED,Triển khai dây chuyền tự động hóa.
+C011,2023,40,64,7.49,35.0,17,20,6.0,UNMODIFIED,Giảm hao hụt nguyên liệu.
+C011,2024,36,65,7.47,35.0,17,22,6.30,UNMODIFIED,"Rút ngắn chu kỳ thu tiền, trả trước hạn một phần nợ."
+C011,2025,36,64,7.49,35.0,18,23,5.60,UNMODIFIED,Duy trì hiệu quả vận hành.
+C012,2021,42,76,7.94,35.0,19,20,6.0,UNMODIFIED,Hoạt động ổn định theo kế hoạch.
+C012,2022,48,74,8.46,42.0,20,21,6.20,UNMODIFIED,Mở rộng sang thị trường miền Trung.
+C012,2023,59,72,8.99,48.0,19,22,6.30,UNMODIFIED,"Giá nguyên liệu tăng, bán chịu nhiều hơn."
+C012,2024,64,76,9.56,48.0,18,18,5.70,UNMODIFIED,"Tồn kho và công nợ tiếp tục tăng, vay thêm vốn lưu động."
+C012,2025,83,74,10.30,48.0,17,19,5.80,QUALIFIED,Lỗ ròng; kiểm toán ngoại trừ khoản dự phòng phải thu.

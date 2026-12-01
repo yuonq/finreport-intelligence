@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets (the Gemini key is stored outside the repo by default; never commit one)
+.env
+gemini.json
+
+# Generated outputs: regenerate with `python tests/run_all.py`.
+# The robustness study takes minutes to run, so its results are kept.
+outputs/*
+!outputs/.gitkeep
+!outputs/robustness.json
+!outputs/robustness_thresholds.csv
+
+# Uploaded datasets extracted at runtime
+_finreport_root/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

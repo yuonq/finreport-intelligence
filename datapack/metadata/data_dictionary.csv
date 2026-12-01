@@ -1,0 +1,93 @@
+﻿field_order,file_name,field_name,data_type,nullable,unit,description,allowed_values_or_format,example_value,usage_note
+1,company_info.csv,company_id,string,NO,,"Mã doanh nghiệp (khóa chính, dùng để nối các bảng).",,C001,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+2,company_info.csv,company_name,string,NO,,Tên doanh nghiệp hư cấu.,,Tân Khải Building Materials JSC,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+3,company_info.csv,ticker_simulated,string,NO,,Mã chứng khoán giả lập (không phải mã thật).,,TKB,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+4,company_info.csv,industry,string,NO,,Ngành.,,Industrial Manufacturing,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+5,company_info.csv,subindustry,string,NO,,Phân ngành.,,Building Materials Manufacturing,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+6,company_info.csv,headquarters,string,NO,,Tỉnh/thành đặt trụ sở.,,Hà Nội,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+7,company_info.csv,founded_year,integer,NO,,Năm thành lập (giả lập).,,1996,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+8,company_info.csv,listing_status_simulated,string,NO,,Trạng thái niêm yết giả lập.,,LISTED_SIMULATED,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+9,company_info.csv,fiscal_year_end,string,NO,,Ngày kết thúc năm tài chính (MM-DD).,,12-31,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+10,company_info.csv,reporting_currency,string,NO,,Đồng tiền báo cáo.,,VND,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+11,company_info.csv,statement_unit,string,NO,,Đơn vị số liệu trên báo cáo.,,VND_million,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+12,company_info.csv,company_size_band,string,NO,,Nhóm quy mô theo doanh thu.,,LARGE,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+13,company_info.csv,data_is_synthetic,string,NO,,Cờ dữ liệu tổng hợp (luôn TRUE).,,TRUE,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+14,income_statement.csv,company_id,string,NO,,"Mã doanh nghiệp (khóa chính, dùng để nối các bảng).",,C001,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+15,income_statement.csv,fiscal_year,integer,NO,,Năm tài chính (kết thúc 31/12).,,2021,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+16,income_statement.csv,revenue_vnd_mn,integer,NO,VND_million,Revenue (triệu VND).,,2408477,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+17,income_statement.csv,cost_of_goods_sold_vnd_mn,integer,NO,VND_million,Cost of goods sold (triệu VND).,,1706982,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+18,income_statement.csv,gross_profit_vnd_mn,integer,NO,VND_million,Gross profit (triệu VND).,,701495,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+19,income_statement.csv,selling_expense_vnd_mn,integer,NO,VND_million,Selling expense (triệu VND).,,168758,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+20,income_statement.csv,administrative_expense_vnd_mn,integer,NO,VND_million,Administrative expense (triệu VND).,,117846,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+21,income_statement.csv,depreciation_amortization_vnd_mn,integer,NO,VND_million,Depreciation amortization (triệu VND).,,86062,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+22,income_statement.csv,operating_profit_vnd_mn,integer,NO,VND_million,Operating profit (triệu VND).,,328829,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+23,income_statement.csv,finance_income_vnd_mn,integer,NO,VND_million,Finance income (triệu VND).,,5625,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+24,income_statement.csv,interest_expense_vnd_mn,integer,NO,VND_million,Interest expense (triệu VND).,,33433,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+25,income_statement.csv,other_income_vnd_mn,integer,NO,VND_million,Other income (triệu VND).,,306,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+26,income_statement.csv,profit_before_tax_vnd_mn,integer,NO,VND_million,Profit before tax (triệu VND).,,301327,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+27,income_statement.csv,income_tax_expense_vnd_mn,integer,NO,VND_million,Income tax expense (triệu VND).,,60265,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+28,income_statement.csv,net_income_vnd_mn,integer,NO,VND_million,Net income (triệu VND).,,241062,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+29,balance_sheet.csv,company_id,string,NO,,"Mã doanh nghiệp (khóa chính, dùng để nối các bảng).",,C001,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+30,balance_sheet.csv,fiscal_year,integer,NO,,Năm tài chính (kết thúc 31/12).,,2021,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+31,balance_sheet.csv,cash_and_cash_equivalents_vnd_mn,integer,NO,VND_million,Cash and cash equivalents (triệu VND).,,348924,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+32,balance_sheet.csv,accounts_receivable_vnd_mn,integer,NO,VND_million,Accounts receivable (triệu VND).,,339824,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+33,balance_sheet.csv,inventory_vnd_mn,integer,NO,VND_million,Inventory (triệu VND).,,365939,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+34,balance_sheet.csv,other_current_assets_vnd_mn,integer,NO,VND_million,Other current assets (triệu VND).,,90891,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+35,balance_sheet.csv,total_current_assets_vnd_mn,integer,NO,VND_million,Total current assets (triệu VND).,,1145578,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+36,balance_sheet.csv,property_plant_equipment_net_vnd_mn,integer,NO,VND_million,Property plant equipment net (triệu VND).,,1073774,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+37,balance_sheet.csv,intangible_assets_vnd_mn,integer,NO,VND_million,Intangible assets (triệu VND).,,47455,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+38,balance_sheet.csv,long_term_investments_vnd_mn,integer,NO,VND_million,Long term investments (triệu VND).,,66112,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+39,balance_sheet.csv,other_noncurrent_assets_vnd_mn,integer,NO,VND_million,Other noncurrent assets (triệu VND).,,33460,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+40,balance_sheet.csv,total_assets_vnd_mn,integer,NO,VND_million,Total assets (triệu VND).,,2366379,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+41,balance_sheet.csv,short_term_debt_vnd_mn,integer,NO,VND_million,Short term debt (triệu VND).,,166941,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+42,balance_sheet.csv,accounts_payable_vnd_mn,integer,NO,VND_million,Accounts payable (triệu VND).,,234322,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+43,balance_sheet.csv,other_current_liabilities_vnd_mn,integer,NO,VND_million,Other current liabilities (triệu VND).,,141141,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+44,balance_sheet.csv,total_current_liabilities_vnd_mn,integer,NO,VND_million,Total current liabilities (triệu VND).,,542404,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+45,balance_sheet.csv,long_term_debt_vnd_mn,integer,NO,VND_million,Long term debt (triệu VND).,,297116,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+46,balance_sheet.csv,other_noncurrent_liabilities_vnd_mn,integer,NO,VND_million,Other noncurrent liabilities (triệu VND).,,60192,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+47,balance_sheet.csv,total_liabilities_vnd_mn,integer,NO,VND_million,Total liabilities (triệu VND).,,899712,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+48,balance_sheet.csv,share_capital_vnd_mn,number,NO,VND_million,Share capital (triệu VND).,,675000.0,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+49,balance_sheet.csv,retained_earnings_vnd_mn,number,NO,VND_million,Retained earnings (triệu VND).,,724167.0,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+50,balance_sheet.csv,other_equity_vnd_mn,number,NO,VND_million,Other equity (triệu VND).,,67500.0,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+51,balance_sheet.csv,total_equity_vnd_mn,number,NO,VND_million,Total equity (triệu VND).,,1466667.0,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+52,balance_sheet.csv,total_liabilities_and_equity_vnd_mn,integer,NO,VND_million,Total liabilities and equity (triệu VND).,,2366379,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+53,cashflow.csv,company_id,string,NO,,"Mã doanh nghiệp (khóa chính, dùng để nối các bảng).",,C001,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+54,cashflow.csv,fiscal_year,integer,NO,,Năm tài chính (kết thúc 31/12).,,2021,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+55,cashflow.csv,net_income_vnd_mn,integer,NO,VND_million,Net income (triệu VND).,,241062,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+56,cashflow.csv,depreciation_amortization_vnd_mn,integer,NO,VND_million,Depreciation amortization (triệu VND).,,86062,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+57,cashflow.csv,cash_effect_change_accounts_receivable_vnd_mn,integer,NO,VND_million,Cash effect change accounts receivable (triệu VND).,,-19276,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+58,cashflow.csv,cash_effect_change_inventory_vnd_mn,integer,NO,VND_million,Cash effect change inventory (triệu VND).,,-25036,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+59,cashflow.csv,cash_effect_change_other_current_assets_vnd_mn,integer,NO,VND_million,Cash effect change other current assets (triệu VND).,,-891,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+60,cashflow.csv,cash_effect_change_accounts_payable_vnd_mn,integer,NO,VND_million,Cash effect change accounts payable (triệu VND).,,15795,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+61,cashflow.csv,cash_effect_change_other_current_liabilities_vnd_mn,integer,NO,VND_million,Cash effect change other current liabilities (triệu VND).,,6141,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+62,cashflow.csv,cash_effect_change_other_noncurrent_liabilities_vnd_mn,integer,NO,VND_million,Cash effect change other noncurrent liabilities (triệu VND).,,3942,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+63,cashflow.csv,net_cash_from_operating_activities_vnd_mn,integer,NO,VND_million,Net cash from operating activities (triệu VND).,,307799,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+64,cashflow.csv,capital_expenditure_vnd_mn,integer,NO,VND_million,Capital expenditure (triệu VND).,,-147336,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+65,cashflow.csv,change_intangible_assets_vnd_mn,integer,NO,VND_million,Change intangible assets (triệu VND).,,-2455,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+66,cashflow.csv,change_long_term_investments_vnd_mn,integer,NO,VND_million,Change long term investments (triệu VND).,,1388,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+67,cashflow.csv,change_other_noncurrent_assets_vnd_mn,integer,NO,VND_million,Change other noncurrent assets (triệu VND).,,290,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+68,cashflow.csv,net_cash_from_investing_activities_vnd_mn,integer,NO,VND_million,Net cash from investing activities (triệu VND).,,-148113,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+69,cashflow.csv,net_debt_issuance_repayment_vnd_mn,integer,NO,VND_million,Net debt issuance repayment (triệu VND).,,36557,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+70,cashflow.csv,equity_issuance_vnd_mn,integer,NO,VND_million,Equity issuance (triệu VND).,,0,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+71,cashflow.csv,dividends_paid_vnd_mn,integer,NO,VND_million,Dividends paid (triệu VND).,,-72319,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+72,cashflow.csv,net_cash_from_financing_activities_vnd_mn,integer,NO,VND_million,Net cash from financing activities (triệu VND).,,-35762,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+73,cashflow.csv,net_change_in_cash_vnd_mn,integer,NO,VND_million,Net change in cash (triệu VND).,,123924,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+74,cashflow.csv,beginning_cash_vnd_mn,integer,NO,VND_million,Beginning cash (triệu VND).,,225000,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+75,cashflow.csv,ending_cash_vnd_mn,integer,NO,VND_million,Ending cash (triệu VND).,,348924,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+76,financial_notes.csv,company_id,string,NO,,"Mã doanh nghiệp (khóa chính, dùng để nối các bảng).",,C001,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+77,financial_notes.csv,fiscal_year,integer,NO,,Năm tài chính (kết thúc 31/12).,,2021,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+78,financial_notes.csv,average_customer_credit_terms_days,integer,NO,days,Thời hạn tín dụng bình quân cấp cho khách hàng (ngày).,,40,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+79,financial_notes.csv,inventory_policy_days_target,integer,NO,days,Mục tiêu số ngày tồn kho theo chính sách (ngày).,,71,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+80,financial_notes.csv,average_borrowing_rate_pct,number,NO,percent,Lãi suất vay bình quân (%/năm).,,7.47,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+81,financial_notes.csv,debt_maturing_within_12m_pct,number,NO,percent,Tỷ trọng nợ vay đến hạn trong 12 tháng (%).,,35.0,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+82,financial_notes.csv,major_customer_concentration_pct,integer,NO,percent,Tỷ trọng doanh thu từ nhóm khách hàng lớn nhất (%).,,16,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+83,financial_notes.csv,export_revenue_pct,integer,NO,percent,Tỷ trọng doanh thu xuất khẩu (%).,,26,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+84,financial_notes.csv,capex_intensity_pct,number,NO,percent,Chi đầu tư TSCĐ / doanh thu (%).,,6.10,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+85,financial_notes.csv,auditor_opinion_simulated,string,NO,,Ý kiến kiểm toán giả lập.,,UNMODIFIED,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+86,financial_notes.csv,note_text,string,YES,,"Ghi chú vận hành (văn bản tự do, giả lập).",,Hoạt động ổn định theo kế hoạch.,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+87,scenario_labels.csv,company_id,string,NO,,"Mã doanh nghiệp (khóa chính, dùng để nối các bảng).",,C001,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+88,scenario_labels.csv,fiscal_year,integer,NO,,Năm tài chính (kết thúc 31/12).,,2023,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+89,scenario_labels.csv,primary_scenario,string,NO,,Kịch bản tài chính chính đã cài cho doanh nghiệp-năm.,,NORMAL_STABLE,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+90,scenario_labels.csv,alert_tags,string,YES,,"Các tag cảnh báo, phân cách bằng dấu ;.",,,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+91,scenario_labels.csv,severity,string,NO,,"Mức cảnh báo: LOW, MEDIUM, HIGH, CRITICAL.",,LOW,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.
+92,scenario_labels.csv,overall_health,string,NO,,"Sức khỏe: HEALTHY, WATCH, RECOVERING, HIGH_RISK.",,HEALTHY,Dữ liệu tổng hợp; không đại diện cho doanh nghiệp thật.

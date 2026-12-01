@@ -1,0 +1,11 @@
+﻿key,label,goc,an_toan_tu,an_toan_den,thang_tu,thang_den,ty_le_thang_an_toan,bien_duoi_pct,bien_tren_pct,so_gia_tri_quet,so_gia_tri_dung_18
+cfo_ni,S3 · CFO/LNST dưới mức này là dòng tiền yếu (lần),0.8,0.7,1.2,0.3,1.5,0.417,12.5,50.0,25,11
+ar_gap,S1 · Phải thu tăng nhanh hơn doanh thu ít nhất (điểm %),15.0,5.0,40.0,5.0,40.0,1.0,66.7,166.7,36,36
+ar_peer,S1 · DSO cuối kỳ so với trung vị ngành từ (lần),1.3,1.0,2.0,1.0,2.0,1.0,23.1,53.8,21,21
+inv_gap,S2 · Tồn kho tăng nhanh hơn doanh thu ít nhất (điểm %),15.0,5.0,40.0,5.0,40.0,1.0,66.7,166.7,36,36
+dio_peer,S2 · DIO cuối kỳ so với trung vị ngành từ (lần),1.25,1.0,2.0,1.0,2.0,1.0,20.0,60.0,21,21
+high_da,S4 · Nợ vay / Tổng tài sản từ mức này là đòn bẩy cao (%),35.0,20.0,60.0,20.0,60.0,1.0,42.9,71.4,41,41
+icr,S4 · ICR dưới mức này là gánh nặng lãi vay (lần),4.0,1.0,8.0,1.0,8.0,1.0,75.0,100.0,29,29
+debt_g,S4 · Nợ vay tăng từ mức này là nợ tăng nhanh (%/năm),25.0,10.0,30.0,10.0,60.0,0.4,60.0,20.0,51,21
+gm_d1,"S5 · Biên gộp giảm trong 1 năm từ (điểm %, số âm)",-1.5,-6.0,-0.5,-6.0,-0.5,1.0,300.0,66.7,23,23
+risk_high,Mức HIGH · risk_score từ,0.35,0.2,0.35,0.2,0.6,0.375,42.9,0.0,41,16

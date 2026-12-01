@@ -1,0 +1,13 @@
+﻿company_id,company_name,ticker_simulated,industry,subindustry,headquarters,founded_year,listing_status_simulated,fiscal_year_end,reporting_currency,statement_unit,company_size_band,data_is_synthetic
+C001,Tân Khải Building Materials JSC,TKB,Industrial Manufacturing,Building Materials Manufacturing,Hà Nội,1996,LISTED_SIMULATED,12-31,VND,VND_million,LARGE,TRUE
+C002,Quang Vinh Ceramics JSC,QVC,Industrial Manufacturing,Building Materials Manufacturing,Bắc Ninh,2003,LISTED_SIMULATED,12-31,VND,VND_million,LARGE,TRUE
+C003,Ngọc Lâm Tiles JSC,NLT,Industrial Manufacturing,Building Materials Manufacturing,Hải Phòng,2005,LISTED_SIMULATED,12-31,VND,VND_million,MEDIUM,TRUE
+C004,Đông Hải Paints JSC,DHN,Industrial Manufacturing,Building Materials Manufacturing,Đà Nẵng,2001,LISTED_SIMULATED,12-31,VND,VND_million,MEDIUM,TRUE
+C005,Vạn Xuân Steel JSC,VXS,Industrial Manufacturing,Building Materials Manufacturing,Hưng Yên,1999,LISTED_SIMULATED,12-31,VND,VND_million,LARGE,TRUE
+C006,Phong Châu Glass JSC,PCG,Industrial Manufacturing,Building Materials Manufacturing,Phú Thọ,2007,LISTED_SIMULATED,12-31,VND,VND_million,MEDIUM,TRUE
+C007,Hoàng Sơn Cement JSC,HSC,Industrial Manufacturing,Building Materials Manufacturing,Thanh Hóa,2000,LISTED_SIMULATED,12-31,VND,VND_million,LARGE,TRUE
+C008,Gia Khang Insulation JSC,GKI,Industrial Manufacturing,Building Materials Manufacturing,Bình Dương,2010,LISTED_SIMULATED,12-31,VND,VND_million,MEDIUM,TRUE
+C009,Phúc Hưng Bricks JSC,PHB,Industrial Manufacturing,Building Materials Manufacturing,Vĩnh Phúc,1998,LISTED_SIMULATED,12-31,VND,VND_million,MEDIUM,TRUE
+C010,Thiên Ân Sanitaryware JSC,TAS,Industrial Manufacturing,Building Materials Manufacturing,TP. Hồ Chí Minh,2008,LISTED_SIMULATED,12-31,VND,VND_million,LARGE,TRUE
+C011,Minh Châu Plaster JSC,MCP,Industrial Manufacturing,Building Materials Manufacturing,Quảng Ninh,2004,LISTED_SIMULATED,12-31,VND,VND_million,MEDIUM,TRUE
+C012,Đại Thành Construction Materials JSC,DTM,Industrial Manufacturing,Building Materials Manufacturing,Nghệ An,2002,LISTED_SIMULATED,12-31,VND,VND_million,LARGE,TRUE

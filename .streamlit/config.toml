@@ -1,0 +1,52 @@
+[theme]
+base = "light"
+primaryColor = "#1456F0"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#EEF4FB"
+textColor = "#0A2540"
+# Font đóng gói sẵn trong app/static/fonts (chạy offline, đủ dấu tiếng Việt, giấy phép OFL)
+font = "'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif"
+headingFont = "'Bricolage Grotesque', 'Be Vietnam Pro', 'Segoe UI', sans-serif"
+
+[[theme.fontFaces]]
+family = "Be Vietnam Pro"
+url = "app/static/fonts/BeVietnamPro-Regular.ttf"
+weight = 400
+
+[[theme.fontFaces]]
+family = "Be Vietnam Pro"
+url = "app/static/fonts/BeVietnamPro-Medium.ttf"
+weight = 500
+
+[[theme.fontFaces]]
+family = "Be Vietnam Pro"
+url = "app/static/fonts/BeVietnamPro-SemiBold.ttf"
+weight = 600
+
+[[theme.fontFaces]]
+family = "Be Vietnam Pro"
+url = "app/static/fonts/BeVietnamPro-Bold.ttf"
+weight = 700
+
+[[theme.fontFaces]]
+family = "Be Vietnam Pro"
+url = "app/static/fonts/BeVietnamPro-ExtraBold.ttf"
+weight = 800
+
+[[theme.fontFaces]]
+family = "Bricolage Grotesque"
+url = "app/static/fonts/BricolageGrotesque-Variable.ttf"
+weight = "200 800"
+
+[server]
+headless = true
+# phục vụ app/static (font) tại /app/static/
+enableStaticServing = true
+# Bộ dữ liệu tải lên dạng .zip: giới hạn 50 MB (app còn tự chặn > 200 MB sau giải nén)
+maxUploadSize = 50
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "viewer"

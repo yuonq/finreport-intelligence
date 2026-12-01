@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+
+# Dataset files are hashed byte-for-byte (dataset fingerprint), so Git must never rewrite their line endings.
+*.csv -text
+
+*.png binary
+*.ttf binary

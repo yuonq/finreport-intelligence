@@ -1,0 +1,16 @@
+# 15 câu kiểu chuyên gia dùng để thử Trợ lý mở rộng (Gemini); mỗi dòng một câu, dòng bắt đầu bằng # bị bỏ qua.
+C003 thu tiền khách hàng mất bao lâu vào năm 2024?
+Công ty nào đang gặp vấn đề về dòng tiền nghiêm trọng nhất?
+Vì sao Đại Thành bị xếp mức nghiêm trọng?
+Nếu tôi là ngân hàng thì nên lo về doanh nghiệp nào?
+So sánh khả năng sinh lời của Tân Khải và Hoàng Sơn năm 2025
+C005 có đang ôm hàng tồn kho quá nhiều không?
+Doanh nghiệp nào cải thiện tốt nhất trong giai đoạn 2021-2025 và nhờ đâu?
+Tại sao hệ thống lại cảnh báo C008 mà không cảnh báo C001?
+Lợi nhuận của C012 có đi kèm tiền thật không?
+Nợ vay của Phong Châu có đáng lo không?
+Làm sao tôi kiểm tra con số DSO này là đúng?
+Tôi muốn thử đổi ngưỡng ICR thì làm thế nào?
+Nếu C012 thu tiền nhanh hơn 30 ngày thì dòng tiền cải thiện bao nhiêu?
+Ngành này nhìn chung khỏe hay yếu?
+Bitcoin hôm nay giá bao nhiêu?

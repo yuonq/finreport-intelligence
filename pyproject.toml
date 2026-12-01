@@ -1,0 +1,44 @@
+[project]
+name = "finreport-intelligence"
+version = "1.0.0"
+description = "Explainable early-warning system for corporate financial health: Calculate → Verify → Explain."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "yuonq" }]
+requires-python = ">=3.11"
+dependencies = [
+    "pandas>=2.0",
+    "numpy>=1.24",
+    "streamlit>=1.60",
+    "plotly>=5.23",
+    "jinja2>=3.1",
+    "requests>=2.31",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = ["slow: integration suites that drive the full Streamlit UI (about 1 minute each)"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py311"
+extend-exclude = [".venv", "outputs"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP"]
+ignore = [
+    "E501",   # long Vietnamese UI strings are kept on one line for readability
+    "E731",   # small lambdas used as table helpers
+    "E702",   # compact one-line counters in metric code
+    "B023",   # loop variables captured deliberately in Streamlit callbacks
+    "B008",
+    "B905",   # zip() over equal-length pandas columns
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/suites/*" = ["E402"]
+"tools/*" = ["E402"]
