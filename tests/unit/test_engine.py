@@ -66,6 +66,24 @@ def test_guard_blocks_a_tampered_number(engine):
     assert any("không khớp" in i for i in issues)
 
 
+def test_english_commentary_passes_number_guard(engine):
+    audit, out = engine["audit"], engine["out"]
+    assert (audit.guard_status_en == "PASS").all()
+    assert out.alert_reason_en.str.len().gt(0).all()
+    assert not out.alert_reason_en.str.contains("[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệịỉọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]", regex=True).any()
+
+
+def test_guard_blocks_a_tampered_number_in_english(engine):
+    x, r = _first_row(engine)
+    toks = G.tokens(x.alert_reason_en)
+    assert toks, "nhận xét tiếng Anh phải có ít nhất một con số để kiểm"
+    start, end, s, _, _ = toks[0]
+    bumped = f"{float(s.replace(',', '')) * 3 + 7:.1f}"
+    tampered = x.alert_reason_en[:start] + bumped + x.alert_reason_en[end:]
+    issues = G.check(tampered, r, x.predicted_primary_scenario, x.predicted_severity)
+    assert any("không khớp" in i for i in issues)
+
+
 def test_guard_blocks_label_mismatch(engine):
     x, r = _first_row(engine)
     other = next(s for s in SEVERITIES if s != x.predicted_severity)
