@@ -23,6 +23,7 @@ Cài đặt và chạy: xem [README](../README.md#quick-start).
 Năm tài chính chọn chung ở thanh bên; doanh nghiệp đang chọn dùng chung giữa Hồ sơ, Cảnh báo, What-if và Kiểm chứng.
 Công tắc **Hiện chi tiết kỹ thuật** (mục **Cài đặt** ở thanh bên, mặc định tắt) hiện thêm Verify, number-guard, mã kịch bản và
 tên trường gốc. Mục **Nguồn dữ liệu** cho phép mở bộ dữ liệu khác (thư mục hoặc tệp `.zip` cùng cấu trúc).
+Nút **Tiếng Việt / English** ở đầu thanh bên đổi ngôn ngữ giao diện, nhận xét của engine và kiểu số (`12.345,6` hoặc `12,345.6`); mở thẳng bản tiếng Anh bằng `?lang=en`. Nhận xét tiếng Anh cũng qua number-guard. Trợ lý hỏi đáp hiện chỉ hiểu và trả lời tiếng Việt.
 
 Sửa số ở màn hình Kiểm chứng: bấm vào ô ở cột **Giá trị mới**, gõ số, nhấn Enter, rồi bấm **Chạy lại engine với số liệu đã sửa**.
 Muốn xóa một dữ kiện: chọn ô rồi nhấn Delete.
