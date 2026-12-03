@@ -5,6 +5,7 @@ import streamlit as st
 
 import core as C
 import ctx
+from i18n import T, lang
 from ui.components import e, go_to, open_chat
 
 
@@ -13,11 +14,11 @@ from ui.components import e, go_to, open_chat
 # ======================================================================================
 def _count(val: float, dec: int = 0, suf: str = "") -> str:
     """Số đếm lên (FX_JS chạy hiệu ứng); chữ trong thẻ đã là giá trị cuối, nên không có JS vẫn hiện đúng."""
-    return (f'<span class="fr-count" data-to="{val}" data-dec="{dec}" data-suf="{e(suf)}">'
+    return (f'<span class="fr-count" data-to="{val}" data-dec="{dec}" data-suf="{e(suf)}" data-lang="{lang()}">'
             f'{C.vn(val, dec)}{e(suf)}</span>')
 
 
-_FLOW_SVG = """<svg viewBox="0 0 520 340" role="img" aria-label="Quy trình Calculate, Verify, Explain">
+_FLOW_SVG = """<svg viewBox="0 0 520 340" role="img" aria-label="Calculate, Verify, Explain">
 <defs>
  <linearGradient id="frg" x1="0" x2="1"><stop offset="0" style="stop-color:var(--cobalt)"/><stop offset=".55" style="stop-color:var(--teal)"/>
   <stop offset="1" style="stop-color:var(--gold)"/></linearGradient>
@@ -46,11 +47,11 @@ _FLOW_SVG = """<svg viewBox="0 0 520 340" role="img" aria-label="Quy trình Calc
 <path class="tick n2" d="M246,97 l9,9 l18,-19"/>
 <path class="tick n3" d="M426,237 l9,9 l18,-19"/>
 <text class="lbl" x="80" y="302" text-anchor="middle">CALCULATE</text>
-<text class="cap" x="80" y="322" text-anchor="middle">Tính chỉ tiêu từ 4 báo cáo</text>
+<text class="cap" x="80" y="322" text-anchor="middle">{cap1}</text>
 <text class="lbl" x="260" y="30" text-anchor="middle">VERIFY</text>
-<text class="cap" x="260" y="50" text-anchor="middle">Tính lại độc lập để đối chiếu</text>
+<text class="cap" x="260" y="50" text-anchor="middle">{cap2}</text>
 <text class="lbl" x="440" y="302" text-anchor="middle">EXPLAIN</text>
-<text class="cap" x="440" y="322" text-anchor="middle">Giải thích, số phải khớp</text>
+<text class="cap" x="440" y="322" text-anchor="middle">{cap3}</text>
 </svg>"""
 
 _ICO = {"alert": '<svg viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4"/><path d="M12 17.5v.01"/></svg>',
@@ -75,29 +76,32 @@ def page_home():
                                      f'{1.8 + i * 0.05:.2f}s">{e(c)}</span>' for i, c in enumerate(w)) + '</span> '
         for wi, w in enumerate(["FinReport", "Intelligence"]))
     # nhãn ngắn, một dòng (ô hẹp); số lấy từ engine trên bộ dữ liệu đang mở
-    stats = [("org", _count(len(ctx.COS)), "Doanh nghiệp"),
-             ("doc", _count(len(ctx.OUT)), "Báo cáo phân tích"),
-             (("calc", _count(cs["match_template"], 0, f"/{cs['cells_template']}"), "Chỉ tiêu khớp mẫu") if cs
-              else ("calc", _count(len(C.SIGNALS)), "Tín hiệu")),
-             ("link", _count(tr["resolvable"], 0, f"/{tr['cells']}"), "Bằng chứng truy vết"),
-             ("bolt", _count(round(ctx.D["pipeline_ms"] / 1000, 2), 2, " s"), "Thời gian chạy")]
-    feats = [("alert", "Cảnh báo sớm, có lý do",
-              f"{len(C.SIGNALS)} tín hiệu, 4 mức cảnh báo và thứ tự ưu tiên. Mỗi cảnh báo kèm lý do bằng con số so với trung vị ngành."),
-             ("check", "Kiểm chứng được từng con số",
-              "Chỉ tiêu được tính lại độc lập để đối chiếu; số trong nhận xét phải khớp số đã tính; bằng chứng trỏ về ô dữ liệu gốc."),
-             ("tune", "Thử tình huống ngay trên màn hình",
-              "What-if vốn lưu động, đổi ngưỡng cảnh báo, sửa hoặc xóa số liệu rồi chạy lại engine và so với kết quả gốc.")]
+    stats = [("org", _count(len(ctx.COS)), T("Doanh nghiệp được phân tích")),
+             ("doc", _count(len(ctx.OUT)), T("Báo cáo phân tích")),
+             (("calc", _count(cs["match_template"], 0, f"/{cs['cells_template']}"), T("Chỉ tiêu khớp mẫu")) if cs
+              else ("calc", _count(len(C.SIGNALS)), T("Tín hiệu"))),
+             ("link", _count(tr["resolvable"], 0, f"/{tr['cells']}"), T("Bằng chứng truy vết")),
+             ("bolt", _count(round(ctx.D["pipeline_ms"] / 1000, 2), 2, " s"), T("Thời gian chạy"))]
+    feats = [("alert", T("Cảnh báo sớm, có lý do"),
+              T("{n} tín hiệu, 4 mức cảnh báo và thứ tự ưu tiên. Mỗi cảnh báo kèm lý do bằng con số so với trung vị ngành.",
+                n=len(C.SIGNALS))),
+             ("check", T("Kiểm chứng được từng con số"),
+              T("Chỉ tiêu được tính lại độc lập để đối chiếu; số trong nhận xét phải khớp số đã tính; bằng chứng trỏ về ô dữ liệu gốc.")),
+             ("tune", T("Thử tình huống ngay trên màn hình"),
+              T("What-if vốn lưu động, đổi ngưỡng cảnh báo, sửa hoặc xóa số liệu rồi chạy lại engine và so với kết quả gốc."))]
+    flow = (_FLOW_SVG.replace("{cap1}", e(T("Tính chỉ tiêu từ 4 báo cáo"))).replace("{cap2}", e(T("Tính lại độc lập để đối chiếu")))
+            .replace("{cap3}", e(T("Giải thích, số phải khớp"))))
     st.markdown(
         '<div class="home fr-page-home"><div class="home-hero"><div>'
         '<div class="home-kicker"><i></i>Calculate · Verify · Explain</div>'
         f'<div class="home-title">{title}</div>'
-        '<div class="home-sub">Phân tích và cảnh báo sức khỏe tài chính doanh nghiệp theo quy trình '
-        '<b>Calculate → Verify → Explain</b>: số do engine tính từ báo cáo tài chính, được tính lại để đối chiếu, '
-        'rồi mới giải thích bằng tiếng Việt.</div>'
+        '<div class="home-sub">' + T("Phân tích và cảnh báo sức khỏe tài chính doanh nghiệp theo quy trình "
+                                     "<b>Calculate → Verify → Explain</b>: số do engine tính từ báo cáo tài chính, được tính lại để đối chiếu, "
+                                     "rồi mới giải thích bằng tiếng Việt.") + '</div>'
         '<div class="home-badges">'
-        f'<span>Engine chạy offline</span><span>{len(C.SIGNALS)} tín hiệu · 4 mức cảnh báo</span>'
-        '<span>Mỗi cảnh báo trỏ về ô dữ liệu gốc</span><span>Dữ liệu giả lập</span></div>'
-        f'</div><div class="flow">{_FLOW_SVG}</div></div>'
+        f'<span>{T("Engine chạy offline")}</span><span>{T("{n} tín hiệu · 4 mức cảnh báo", n=len(C.SIGNALS))}</span>'
+        f'<span>{T("Mỗi cảnh báo trỏ về ô dữ liệu gốc")}</span><span>{T("Dữ liệu giả lập")}</span></div>'
+        f'</div><div class="flow">{flow}</div></div>'
         '<div class="home-stats">' + "".join(f'<div class="hstat" title="{e(k)}"><div class="i">{_SICO[i]}</div>'
                                              f'<div class="v">{v}</div><div class="k">{e(k)}</div></div>'
                                              for i, v, k in stats) + '</div>'
@@ -105,8 +109,8 @@ def page_home():
                                              for i, h, p in feats) + '</div></div>', unsafe_allow_html=True)
     with st.container(key="home_cta"):
         b1, b2, b3 = st.columns(3)
-        b1.button("Vào Tổng quan ngành", on_click=go_to, args=("Tổng quan ngành",), type="primary", width="stretch",
+        b1.button(T("Vào Tổng quan ngành"), on_click=go_to, args=("Tổng quan ngành",), type="primary", width="stretch",
                   icon=":material/arrow_forward:")
-        b2.button(f"Xem hồ sơ {top.company_id} (ưu tiên số 1)", on_click=go_to, args=("Hồ sơ doanh nghiệp",),
+        b2.button(T("Xem hồ sơ {cid} (ưu tiên số 1)", cid=top.company_id), on_click=go_to, args=("Hồ sơ doanh nghiệp",),
                   kwargs={"co": top.company_id}, width="stretch", icon=":material/domain:")
-        b3.button("Hỏi trợ lý", on_click=open_chat, width="stretch", icon=":material/forum:")
+        b3.button(T("Hỏi trợ lý"), on_click=open_chat, width="stretch", icon=":material/forum:")

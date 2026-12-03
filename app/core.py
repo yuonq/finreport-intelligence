@@ -29,6 +29,7 @@ import metrics as M  # noqa: E402
 import pipeline as P  # noqa: E402
 import qa as QA  # noqa: E402
 import signals as S  # noqa: E402
+from i18n import LDict, T, is_en  # noqa: E402
 
 KEY = ["company_id", "fiscal_year"]
 REQUIRED = list(M.FILES.values())
@@ -56,16 +57,16 @@ SEV = {
 }
 SEV_COLOR = {k: (v["bg"], v["fg"]) for k, v in SEV.items()}      # giữ tên cũ cho code đang dùng
 HEALTH_COLOR = {"HIGH_RISK": "#B42318", "WATCH": "#B54708", "RECOVERING": "#2E6FB7", "HEALTHY": "#0F7A72"}
-HEALTH_VI = {"HIGH_RISK": "Rủi ro cao", "WATCH": "Cần theo dõi", "RECOVERING": "Đang phục hồi", "HEALTHY": "Lành mạnh"}
+HEALTH_VI = LDict({"HIGH_RISK": "Rủi ro cao", "WATCH": "Cần theo dõi", "RECOVERING": "Đang phục hồi", "HEALTHY": "Lành mạnh"})
 # Nhãn tiếng Việt cho mã kịch bản và tag của engine (chỉ để hiển thị; tệp xuất vẫn giữ mã gốc)
-SCEN_VI = {"DEBT_EXPANSION": "Mở rộng nợ vay", "DISTRESS_BASELINE": "Khó khăn tài chính",
+SCEN_VI = LDict({"DEBT_EXPANSION": "Mở rộng nợ vay", "DISTRESS_BASELINE": "Khó khăn tài chính",
            "FINANCIAL_RECOVERY": "Phục hồi tài chính", "INVENTORY_BUILDUP": "Tồn kho tích tụ",
            "LIQUIDITY_STRESS": "Căng thẳng thanh khoản", "MARGIN_DETERIORATION": "Biên lợi nhuận suy giảm",
            "MULTI_FACTOR_STRESS": "Rủi ro đa yếu tố", "NORMAL_STABLE": "Ổn định",
            "OPERATIONAL_IMPROVEMENT": "Cải thiện vận hành", "PROFIT_CASH_DIVERGENCE": "Lợi nhuận lệch dòng tiền",
            "RECEIVABLES_RISK": "Rủi ro phải thu", "REVENUE_GROWTH_WEAK_CASH": "Doanh thu tăng, dòng tiền yếu",
-           "STRONG_PERFORMANCE": "Hoạt động tốt"}
-TAG_VI = {"CFO_PRESSURE": "Áp lực dòng tiền HĐKD", "CFO_WEAKNESS": "Dòng tiền HĐKD yếu", "DELEVERAGING": "Đang giảm nợ",
+           "STRONG_PERFORMANCE": "Hoạt động tốt"})
+TAG_VI = LDict({"CFO_PRESSURE": "Áp lực dòng tiền HĐKD", "CFO_WEAKNESS": "Dòng tiền HĐKD yếu", "DELEVERAGING": "Đang giảm nợ",
           "GROSS_MARGIN_DECLINE": "Biên gộp giảm", "HIGH_LEVERAGE": "Đòn bẩy cao", "INTEREST_BURDEN": "Gánh nặng lãi vay",
           "INVENTORY_RISK": "Rủi ro tồn kho", "LEVERAGE_RISK": "Rủi ro đòn bẩy", "LIQUIDITY_PRESSURE": "Áp lực thanh khoản",
           "LIQUIDITY_STRESS": "Căng thẳng thanh khoản", "LOW_LEVERAGE": "Đòn bẩy thấp", "LOW_MARGIN": "Biên lợi nhuận thấp",
@@ -73,7 +74,7 @@ TAG_VI = {"CFO_PRESSURE": "Áp lực dòng tiền HĐKD", "CFO_WEAKNESS": "Dòng
           "MARGIN_RECOVERY": "Biên lợi nhuận phục hồi", "PROFITABILITY_PRESSURE": "Áp lực lợi nhuận",
           "PROFIT_CASH_DIVERGENCE": "Lợi nhuận lệch dòng tiền", "RECEIVABLES_RISK": "Rủi ro phải thu",
           "STRONG_GROWTH": "Tăng trưởng mạnh", "STRONG_LIQUIDITY": "Thanh khoản tốt",
-          "WORKING_CAPITAL_IMPROVEMENT": "Vốn lưu động cải thiện", "WORKING_CAPITAL_PRESSURE": "Áp lực vốn lưu động"}
+          "WORKING_CAPITAL_IMPROVEMENT": "Vốn lưu động cải thiện", "WORKING_CAPITAL_PRESSURE": "Áp lực vốn lưu động"})
 
 
 def scen_vi(code) -> str:
@@ -97,6 +98,11 @@ METRICS = [
 ]
 MLAB = {m[0]: m for m in METRICS}
 
+
+def mlabel(col: str) -> str:
+    """Tên chỉ tiêu theo ngôn ngữ giao diện."""
+    return T(MLAB[col][1])
+
 SIGNALS = {
     "AR_RISK": ("risk", "S1 · Phải thu", "Phải thu tăng nhanh hơn doanh thu ≥ 15 điểm % và DSO cuối kỳ ≥ 1,3× trung vị ngành (hoặc +20 ngày trong 2 năm)"),
     "INV_RISK": ("risk", "S2 · Tồn kho", "Tồn kho tăng nhanh hơn doanh thu ≥ 15 điểm % và DIO cuối kỳ ≥ 1,25× trung vị ngành (hoặc +20 ngày trong 2 năm)"),
@@ -118,7 +124,7 @@ SIGNALS = {
 }
 SCORES = [("score_cash_quality", "Chất lượng dòng tiền"), ("score_profitability", "Sinh lời"), ("score_leverage", "Đòn bẩy"),
           ("score_receivables", "Phải thu"), ("score_inventory", "Tồn kho"), ("score_liquidity", "Thanh khoản")]
-FIELD_VI = {
+FIELD_VI = LDict({
     "revenue_vnd_mn": "Doanh thu", "cost_of_goods_sold_vnd_mn": "Giá vốn", "gross_profit_vnd_mn": "Lợi nhuận gộp",
     "operating_profit_vnd_mn": "Lợi nhuận hoạt động", "interest_expense_vnd_mn": "Chi phí lãi vay",
     "net_income_vnd_mn": "Lợi nhuận sau thuế", "accounts_receivable_vnd_mn": "Phải thu khách hàng",
@@ -130,14 +136,16 @@ FIELD_VI = {
     "capital_expenditure_vnd_mn": "Chi đầu tư TSCĐ (CAPEX)", "debt_maturing_within_12m_pct": "% nợ đáo hạn ≤ 12 tháng",
     "average_customer_credit_terms_days": "Kỳ hạn tín dụng khách hàng (ngày)",
     "inventory_policy_days_target": "Chính sách tồn kho (ngày)",
-}
+})
 
 
 # ---------------- định dạng số kiểu Việt Nam ----------------
 def vn(v, d: int = 0, plus: bool = False) -> str:
     if v is None or (isinstance(v, float) and (np.isnan(v) or np.isinf(v))):
         return "N/A"
-    s = f"{abs(float(v)):,.{d}f}".replace(",", "§").replace(".", ",").replace("§", ".")
+    s = f"{abs(float(v)):,.{d}f}"
+    if not is_en():   # kiểu Việt Nam: 12.345,6; tiếng Anh giữ 12,345.6
+        s = s.replace(",", "§").replace(".", ",").replace("§", ".")
     sign = "−" if v < 0 and float(s.replace(".", "").replace(",", "")) != 0 else ("+" if plus and v > 0 else "")
     return sign + s
 
@@ -375,7 +383,7 @@ def evidence_table(out_row: pd.Series, base: pd.DataFrame) -> pd.DataFrame:
         except KeyError:
             vals.append(np.nan)
     cells["value"] = vals
-    cells["label"] = cells.field.map(FIELD_VI).fillna(cells.field)
+    cells["label"] = cells.field.map(lambda f: FIELD_VI.get(f, f))   # hàm, không truyền dict: LDict dịch khi đọc
     return cells.sort_values(["file", "field", "year"])
 
 

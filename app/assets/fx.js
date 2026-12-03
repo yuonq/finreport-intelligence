@@ -103,13 +103,14 @@
   }
 
   /* ---------- số đếm lên (trang chủ) ---------- */
-  function fmt(v, d){ var s = v.toFixed(d).split('.'); s[0] = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.'); return s.join(','); }
+  /* data-lang="en": 12,345.6; mặc định kiểu Việt Nam 12.345,6 */
+  function fmt(v, d, en){ var s = v.toFixed(d).split('.'); s[0] = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, en ? ',' : '.'); return s.join(en ? '.' : ','); }
   function counters(){
     D.querySelectorAll('.fr-count:not([data-done])').forEach(function(el){
       el.setAttribute('data-done', '1'); if (RM) return;
       var to = parseFloat(el.dataset.to), d = parseInt(el.dataset.dec || '0', 10), suf = el.dataset.suf || '', t0 = performance.now(), dur = 1500;
       (function step(now){ var k = Math.min(1, (now - t0) / dur), ease = 1 - Math.pow(1 - k, 3);
-        el.textContent = fmt(to * ease, d) + suf; if (k < 1) requestAnimationFrame(step); })(t0);
+        el.textContent = fmt(to * ease, d, el.dataset.lang === 'en') + suf; if (k < 1) requestAnimationFrame(step); })(t0);
     });
   }
   var pend = false;

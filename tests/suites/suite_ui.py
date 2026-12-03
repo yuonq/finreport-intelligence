@@ -230,6 +230,39 @@ for p in PAGES:
     at.run()
     check(f"Chi tiết kỹ thuật · {p}", not at.exception, "; ".join(errs(at)))
 
+# ---- Giao diện tiếng Anh (?lang=en / nút Ngôn ngữ): mọi màn hình chạy ở cả bản gọn và chi tiết kỹ thuật, chữ và số đổi theo
+VI_CHARS = set("ăâđêôơưáàảãạấầẩẫậắằẳẵặéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừửữựýỳỷỹỵ")
+# Phiên mới với lang=en ngay từ đầu (như mở ?lang=en). AppTest gọi format_func của radio ngoài phiên script (T() khi đó
+# không đọc được session_state nên trả tiếng Việt), vì vậy ép ngôn ngữ bằng i18n._OVERRIDE trong lúc kiểm.
+import i18n  # noqa: E402
+
+i18n._OVERRIDE = "en"
+at = AppTest.from_file(APP, default_timeout=180)
+at.session_state["lang"] = "en"
+at.run()
+check("English: khởi động phiên tiếng Anh", not at.exception, "; ".join(errs(at)))
+for tech in (False, True):
+    at.session_state["tech"] = tech
+    for p in PAGES:
+        at.session_state["page"] = p
+        at.run()
+        check(f"English · {'chi tiết' if tech else 'gọn'} · {p}", not at.exception, "; ".join(errs(at)))
+at.session_state["tech"] = False
+at.session_state["page"] = "Tổng quan ngành"
+at.run()
+subs = [str(s.value) for s in at.subheader]
+vi_left = [s for s in subs if VI_CHARS & set(s.lower())]
+check("English: tiêu đề mục ở Tổng quan ngành là tiếng Anh", not at.exception and subs and not vi_left, f"còn tiếng Việt: {vi_left}")
+at.session_state["page"] = "Trung tâm cảnh báo"
+at.session_state["amin"] = "Tất cả"
+at.run()
+items = [str(m.value) for m in at.markdown if str(m.value).startswith("- ")]   # các ý nhận xét của engine
+vi_items = [s for s in items if VI_CHARS & set(s.lower())]
+check("English: Trung tâm cảnh báo có nút và nhận xét tiếng Anh",
+      not at.exception and any(b.label == "Accept alert" for b in at.button) and items and not vi_items,
+      f"{len(items)} ý, còn tiếng Việt: {vi_items[:2]}; " + "; ".join(errs(at)))
+i18n._OVERRIDE = None
+
 ok = sum(c["ok"] for c in checks)
 out = {"ui_smoke": f"{ok}/{len(checks)}", "checks": checks}
 print(f"\nKết quả: {ok}/{len(checks)}")

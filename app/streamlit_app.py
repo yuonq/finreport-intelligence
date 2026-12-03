@@ -18,6 +18,7 @@ import streamlit as st
 
 import core as C
 import ctx
+from i18n import LANGS, T
 from services import _llm_forget, _llm_key_changed, _llm_persist, data_checks, llm_status_box, load
 from ui.components import brand_logo_html, e, footer, hero, is_local, tcap, tech
 from ui.theme import ASSETS, CSS
@@ -41,45 +42,52 @@ ICONS = {"Trang chủ": ":material/home:", "Tổng quan ngành": ":material/spac
          "KPI & xuất file": ":material/insights:"}
 st.markdown(CSS, unsafe_allow_html=True)
 
+# Ngôn ngữ giao diện: ?lang=en ở lần tải đầu của phiên, sau đó theo nút chọn ở thanh bên
+if "lang" not in st.session_state:
+    st.session_state["lang"] = "en" if st.query_params.get("lang") == "en" else "vi"
+
 
 with st.sidebar:
     _logo = brand_logo_html()
     _cls = "brand has-logo" if "brandlogo" in _logo else "brand"
     st.markdown(f'<div class="{_cls}">{_logo}<div><div class="name">FinReport Intelligence</div>'
                 '<div class="sub">Calculate · Verify · Explain</div></div></div>', unsafe_allow_html=True)
-    st.markdown('<span class="chip" style="margin-top:10px;background:linear-gradient(135deg,var(--warning-soft),var(--warning));color:var(--warning-ink)">DỮ LIỆU GIẢ LẬP</span>',
-                unsafe_allow_html=True)
-    st.write("")
-    with st.expander("Nguồn dữ liệu", expanded=False, icon=":material/database:"):
+    st.markdown('<span class="chip" style="margin-top:10px;background:linear-gradient(135deg,var(--warning-soft),var(--warning));color:var(--warning-ink)">'
+                + T("DỮ LIỆU GIẢ LẬP") + '</span>', unsafe_allow_html=True)
+    st.segmented_control("Ngôn ngữ / Language", list(LANGS), key="lang", format_func=LANGS.get,
+                         label_visibility="collapsed", width="stretch")
+    if st.session_state.get("lang") not in LANGS:   # bấm lại nút đang chọn sẽ bỏ chọn: giữ tiếng Việt
+        st.session_state["lang"] = "vi"
+    with st.expander(T("Nguồn dữ liệu"), expanded=False, icon=":material/database:"):
         dflt = C.default_datapack()
         local = is_local()
         modes = ["Thư mục trên máy chủ", "Tải lên tệp .zip"] if local else ["Bộ dữ liệu mặc định", "Tải lên tệp .zip"]
-        mode = st.radio("Chọn bộ dữ liệu", modes, key="src_mode", label_visibility="collapsed")
+        mode = st.radio(T("Chọn bộ dữ liệu"), modes, key="src_mode", label_visibility="collapsed", format_func=T)
         root = None
         if mode == "Thư mục trên máy chủ":
-            path = st.text_input("Đường dẫn bộ dữ liệu (thư mục chứa data/)", value=str(dflt or ""), key="src_path")
+            path = st.text_input(T("Đường dẫn bộ dữ liệu (thư mục chứa data/)"), value=str(dflt or ""), key="src_path")
             if path:
                 root = Path(path).expanduser()
         elif mode == "Bộ dữ liệu mặc định":
             root = dflt
-            tcap("Bản triển khai công khai chỉ dùng bộ dữ liệu đi kèm app hoặc tệp .zip tải lên.")
+            tcap(T("Bản triển khai công khai chỉ dùng bộ dữ liệu đi kèm app hoặc tệp .zip tải lên."))
         else:
-            up = st.file_uploader("Bộ dữ liệu (.zip)", type=["zip"], key="src_zip",
-                                  help=("Zip chứa thư mục data/ (và tùy chọn reference/, templates/), "
-                                        "hoặc chỉ 5 tệp CSV của data.") if tech() else "Tệp .zip chứa bộ dữ liệu (cùng cấu trúc thư mục mẫu).")
+            up = st.file_uploader(T("Bộ dữ liệu (.zip)"), type=["zip"], key="src_zip",
+                                  help=T("Zip chứa thư mục data/ (và tùy chọn reference/, templates/), hoặc chỉ 5 tệp CSV của data.")
+                                  if tech() else T("Tệp .zip chứa bộ dữ liệu (cùng cấu trúc thư mục mẫu)."))
             if up is not None:
                 try:
                     root = C.extract_upload(up.getvalue())
                 except Exception as ex:  # zip hỏng hoặc vượt giới hạn: báo rõ, không dừng app
-                    st.error(f"Không đọc được tệp zip: {ex}")
+                    st.error(T("Không đọc được tệp zip: {ex}", ex=ex))
 ctx.root = root
 
 if root is None or not root.exists() or C.missing_files(root):
-    hero("FinReport Intelligence", "Chưa có bộ dữ liệu", "Mở mục Nguồn dữ liệu ở thanh bên để chọn thư mục hoặc tải lên tệp .zip.")
+    hero("FinReport Intelligence", T("Chưa có bộ dữ liệu"), T("Mở mục Nguồn dữ liệu ở thanh bên để chọn thư mục hoặc tải lên tệp .zip."))
     if root is not None and root.exists():
-        st.error("Bộ dữ liệu thiếu tệp bắt buộc trong data/: " + ", ".join(C.missing_files(root)))
-    st.markdown("Bộ dữ liệu cần 5 tệp: " + ", ".join(f"`{f}`" for f in C.REQUIRED) +
-                ". Tệp câu hỏi, đáp án mẫu và template trong `reference/`, `templates/` là tùy chọn.")
+        st.error(T("Bộ dữ liệu thiếu tệp bắt buộc trong data/: ") + ", ".join(C.missing_files(root)))
+    st.markdown(T("Bộ dữ liệu cần 5 tệp: ") + ", ".join(f"`{f}`" for f in C.REQUIRED) +
+                T(". Tệp câu hỏi, đáp án mẫu và template trong `reference/`, `templates/` là tùy chọn."))
     st.stop()
 
 FP = C.fingerprint(root)
@@ -89,14 +97,14 @@ ctx.FP = FP
 SCHEMA, GAPS = data_checks(str(root), FP)
 ctx.GAPS = GAPS
 if SCHEMA:   # thiếu cột: báo rõ tệp nào thiếu cột nào, không chạy engine
-    hero("FinReport Intelligence", "Bộ dữ liệu sai cấu trúc", "Một số tệp thiếu cột bắt buộc nên engine không chạy được.")
-    st.error("Bộ dữ liệu thiếu cột bắt buộc:\n\n" + "\n".join(f"- `{f}`: thiếu " + ", ".join(f"`{c}`" for c in cols)
+    hero("FinReport Intelligence", T("Bộ dữ liệu sai cấu trúc"), T("Một số tệp thiếu cột bắt buộc nên engine không chạy được."))
+    st.error(T("Bộ dữ liệu thiếu cột bắt buộc:") + "\n\n" + "\n".join(f"- `{f}`: " + T("thiếu") + " " + ", ".join(f"`{c}`" for c in cols)
                                                             for f, cols in SCHEMA))
     st.stop()
 try:
     D = load(str(root), FP)
 except Exception as ex:  # lỗi khác của dữ liệu: báo rõ, không dừng âm thầm
-    st.error(f"Không chạy được engine trên bộ dữ liệu này: {type(ex).__name__}: {ex}")
+    st.error(T("Không chạy được engine trên bộ dữ liệu này: {err}", err=f"{type(ex).__name__}: {ex}"))
     st.stop()
 ctx.D = D
 
@@ -144,28 +152,28 @@ with st.sidebar:
     if st.session_state.get("page") not in PAGES:   # phiên cũ còn giữ màn hình đã bỏ (Hỏi đáp số liệu)
         st.session_state["page"] = PAGES[0]
     with st.container(key="nav"):
-        st.radio("Màn hình", PAGES, key="page", label_visibility="collapsed", format_func=lambda p: f"{ICONS[p]}  {p}")
-    st.selectbox("Năm tài chính", YEARS, key="year")
-    with st.expander("Cài đặt", expanded=False, icon=":material/settings:"):
-        st.toggle("Hiện chi tiết kỹ thuật", key="tech",
-                  help="Tắt: giao diện tối giản, chỉ kết quả chính. Bật: hiện đầy đủ (3 bước Verify, number-guard, mã kịch bản, "
-                       "tên trường gốc, bảng 18 chỉ tiêu, truy vết công thức, bảng so sánh) để giải thích khi cần kiểm tra sâu.")
+        st.radio(T("Màn hình"), PAGES, key="page", label_visibility="collapsed", format_func=lambda p: f"{ICONS[p]}  {T(p)}")
+    st.selectbox(T("Năm tài chính"), YEARS, key="year")
+    with st.expander(T("Cài đặt"), expanded=False, icon=":material/settings:"):
+        st.toggle(T("Hiện chi tiết kỹ thuật"), key="tech",
+                  help=T("Tắt: giao diện tối giản, chỉ kết quả chính. Bật: hiện đầy đủ (3 bước Verify, number-guard, mã kịch bản, "
+                         "tên trường gốc, bảng 18 chỉ tiêu, truy vết công thức, bảng so sánh) để giải thích khi cần kiểm tra sâu."))
         st.session_state.setdefault("sfx", True)
-        st.toggle("Âm thanh", key="sfx", help="Tiếng nhẹ khi chuyển màn hình, chuyển tab, gửi tin cho trợ lý và khi trợ lý trả lời.")
-        st.toggle("Trợ lý mở rộng (Gemini, cần Internet)", key="llm_on", on_change=_llm_persist,
-                  help="Mô hình Gemini giúp trợ lý (nút tròn góc phải dưới) hiểu câu hỏi khó; số liệu vẫn lấy từ engine và được đối chiếu "
-                       "trước khi hiển thị. Tắt hoặc mất mạng thì trợ lý luật offline trả lời.")
+        st.toggle(T("Âm thanh"), key="sfx", help=T("Tiếng nhẹ khi chuyển màn hình, chuyển tab, gửi tin cho trợ lý và khi trợ lý trả lời."))
+        st.toggle(T("Trợ lý mở rộng (Gemini, cần Internet)"), key="llm_on", on_change=_llm_persist,
+                  help=T("Mô hình Gemini giúp trợ lý (nút tròn góc phải dưới) hiểu câu hỏi khó; số liệu vẫn lấy từ engine và được đối chiếu "
+                         "trước khi hiển thị. Tắt hoặc mất mạng thì trợ lý luật offline trả lời."))
         if st.session_state.get("llm_on"):
             if not os.environ.get("GEMINI_API_KEY"):
                 if "llm_key_in" not in st.session_state:
                     st.session_state["llm_key_in"] = st.session_state.get("gemini_key", "")
-                st.text_input("API key Gemini (Google AI Studio)", type="password", key="llm_key_in", on_change=_llm_key_changed,
-                              help="Dán key rồi bấm Enter. Hoặc đặt biến môi trường GEMINI_API_KEY.")
-                st.checkbox("Ghi nhớ trên máy này", value=True, key="llm_remember", on_change=_llm_persist,
-                            help="Lưu key ở %LOCALAPPDATA%\\FinReport\\gemini.json trên máy này (ngoài thư mục project, "
-                                 "không nằm trong repo), nên tải lại trang (F5) hay mở lại app không phải dán lại.")
+                st.text_input(T("API key Gemini (Google AI Studio)"), type="password", key="llm_key_in", on_change=_llm_key_changed,
+                              help=T("Dán key rồi bấm Enter. Hoặc đặt biến môi trường GEMINI_API_KEY."))
+                st.checkbox(T("Ghi nhớ trên máy này"), value=True, key="llm_remember", on_change=_llm_persist,
+                            help=T("Lưu key ở %LOCALAPPDATA%\\FinReport\\gemini.json trên máy này (ngoài thư mục project, "
+                                   "không nằm trong repo), nên tải lại trang (F5) hay mở lại app không phải dán lại."))
                 if LLM.key_file().exists():
-                    st.button("Xóa key đã lưu trên máy", icon=":material/delete:", key="llm_forget", on_click=_llm_forget,
+                    st.button(T("Xóa key đã lưu trên máy"), icon=":material/delete:", key="llm_forget", on_click=_llm_forget,
                               width="stretch")
             llm_status_box()
     v_ok = int((AUD.verify_status == "PASS").sum())
@@ -173,21 +181,21 @@ with st.sidebar:
     val = D["validation"]
     if tech():
         st.markdown(
-            f'<div class="sidecard"><span class="ok"></span><b>Engine sẵn sàng</b> · {C.vn(D["pipeline_ms"])} ms<br>'
-            f'Bộ dữ liệu <span class="mono">{e(Path(D["root"]).name)}</span><br>'
-            f'{len(COS)} doanh nghiệp · {YEARS[0]}–{YEARS[-1]} · triệu VND<br>'
-            f'Kiểm tra dữ liệu {int((val.status == "PASS").sum())}/{len(val)} · Verify {v_ok}/{len(AUD)}<br>'
+            f'<div class="sidecard"><span class="ok"></span><b>{T("Engine sẵn sàng")}</b> · {C.vn(D["pipeline_ms"])} ms<br>'
+            f'{T("Bộ dữ liệu")} <span class="mono">{e(Path(D["root"]).name)}</span><br>'
+            f'{T("{n} doanh nghiệp", n=len(COS))} · {YEARS[0]}–{YEARS[-1]} · {T("triệu VND")}<br>'
+            f'{T("Kiểm tra dữ liệu")} {int((val.status == "PASS").sum())}/{len(val)} · Verify {v_ok}/{len(AUD)}<br>'
             f'Number-guard {g_ok}/{len(AUD)}</div>', unsafe_allow_html=True)
     else:
         all_ok = v_ok == len(AUD) and g_ok == len(AUD) and bool((val.status == "PASS").all())
         st.markdown(
             f'<div class="sidecard"><span class="ok"></span><b>'
-            f'{"Số liệu đã được kiểm chứng" if all_ok else "Có dòng chưa qua kiểm chứng"}</b><br>'
-            f'{len(COS)} doanh nghiệp · {YEARS[0]}–{YEARS[-1]}<br>Đơn vị: triệu VND</div>', unsafe_allow_html=True)
+            f'{T("Số liệu đã được kiểm chứng") if all_ok else T("Có dòng chưa qua kiểm chứng")}</b><br>'
+            f'{T("{n} doanh nghiệp", n=len(COS))} · {YEARS[0]}–{YEARS[-1]}<br>{T("Đơn vị: triệu VND")}</div>', unsafe_allow_html=True)
     if GAPS:
         n_co = len({g["company_id"] for g in GAPS})
-        st.markdown(f'<div class="sidecard warn"><b>⚠ {n_co} doanh nghiệp thiếu dữ liệu</b><br>'
-                    'Xem chi tiết ở màn hình Tổng quan ngành.</div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="sidecard warn"><b>⚠ {T("{n} doanh nghiệp thiếu dữ liệu", n=n_co)}</b><br>'
+                    f'{T("Xem chi tiết ở màn hình Tổng quan ngành.")}</div>', unsafe_allow_html=True)
 
 PAGE, Y = st.session_state["page"], st.session_state["year"]
 ctx.PAGE = PAGE

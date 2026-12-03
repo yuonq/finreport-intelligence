@@ -11,6 +11,7 @@ import streamlit as st
 
 import core as C
 import ctx
+from i18n import T, is_en
 from services import asker_obj, chatbot_obj, llm_history, llm_key, llm_obj
 from ui.components import e, glass, tcap, tech, toggle_chat, vi_text
 from ui.theme import ASSETS, SEV_STYLE
@@ -34,10 +35,10 @@ def render_answer(a, ms, key="qa_ans"):
     if a["intent"] == "LLM":
         st.markdown(a["lines"][0] if tech() else vi_text(a["lines"][0]))
         used = a.get("used", [])
-        st.caption(f"Trợ lý mở rộng (Gemini) · Số lấy từ engine qua {len(used)} lần tra, đã đối chiếu trước khi hiển thị"
+        st.caption(T("Trợ lý mở rộng (Gemini) · Số lấy từ engine qua {n} lần tra, đã đối chiếu trước khi hiển thị", n=len(used))
                    + (f" · {e(str(a.get('model', '')))} · {C.vn(a.get('ms', ms) / 1000, 1)} s" if tech() else ""))
         if used:
-            with st.expander("Số liệu engine đã dùng"):
+            with st.expander(T("Số liệu engine đã dùng")):
                 for u in used:
                     st.markdown(f"**{e(vi_text(u['title']))}**" + (f"  \n`{e(u['call'])}`" if tech() else ""))
                     if u.get("table") is not None and len(u["table"]):
@@ -68,7 +69,7 @@ def render_answer(a, ms, key="qa_ans"):
             if "sửa lỗi gõ" not in n:
                 st.caption(vi_text(n))
         if tech():
-            st.markdown(f'<span class="mono">{e(a["sources"])}</span><br><span class="small">loại câu: {e(a["intent"])} · '
+            st.markdown(f'<span class="mono">{e(a["sources"])}</span><br><span class="small">{T("loại câu")}: {e(a["intent"])} · '
                         f'confidence {C.vn(a["confidence"], 2)} · {C.vn(ms, 1)} ms</span>', unsafe_allow_html=True)
 
 
@@ -77,15 +78,15 @@ def qa_section():
     Hỏi tự do dùng trợ lý nổi (nút tròn góc phải dưới)."""
     G = ctx.D["qa_graded"]
     if G is not None:
-        with st.expander(f"Bộ câu hỏi trong bộ dữ liệu ({len(G)} câu) · đối chiếu đáp án mẫu", icon=":material/checklist:"):
+        with st.expander(T("Bộ câu hỏi trong bộ dữ liệu ({n} câu) · đối chiếu đáp án mẫu", n=len(G)), icon=":material/checklist:"):
             qa_dataset(G)
     if tech():
         unk = C.read_unknown()
         if len(unk):
-            with st.expander(f"Câu trợ lý chưa nhận ra ({len(unk)}) · dùng để bổ sung luật"):
-                st.dataframe(unk.iloc[::-1].rename(columns={"at": "Lúc", "question": "Câu hỏi"}), hide_index=True,
+            with st.expander(T("Câu trợ lý chưa nhận ra ({n}) · dùng để bổ sung luật", n=len(unk))):
+                st.dataframe(unk.iloc[::-1].rename(columns={"at": T("Lúc"), "question": T("Câu hỏi")}), hide_index=True,
                              width="stretch", height=min(35 * len(unk) + 38, 300))
-                st.caption(f"Tệp: {C.unknown_path()}")
+                st.caption(T("Tệp") + f": {C.unknown_path()}")
 
 
 BOT_IMG = ASSETS / "chatbot.png"
@@ -106,13 +107,15 @@ def _img_b64(path: str) -> str:
 def chat_fab():
     """Trợ lý nổi: nút tròn góc phải dưới (ảnh robot), bấm để mở/đóng khung trò chuyện. Có ở mọi màn hình."""
     is_open = bool(st.session_state.get("chat_open"))
+    if is_en():   # nhãn nổi cạnh nút tròn đặt trong style.css (tiếng Việt); bản tiếng Anh ghi đè tại đây
+        st.markdown(f'<style>.st-key-fab_off::before{{content:"{T("Hỏi trợ lý")}"}}</style>', unsafe_allow_html=True)
     if BOT_IMG.exists():
         st.markdown(f'<style>.st-key-fab_off button{{background:url("data:image/png;base64,{_img_b64(str(BOT_IMG))}") '
                     'center/cover no-repeat, var(--navy)!important;}</style>', unsafe_allow_html=True)
     with st.container(key="fab_on" if is_open else "fab_off"):
-        st.button("Đóng trợ lý" if is_open else "Mở trợ lý", key="chat_fab", on_click=toggle_chat,
+        st.button(T("Đóng trợ lý") if is_open else T("Mở trợ lý"), key="chat_fab", on_click=toggle_chat,
                   icon=":material/close:" if is_open else None,
-                  help=None if is_open else "Hỏi trợ lý số liệu (số do engine tính và kiểm chứng)")
+                  help=None if is_open else T("Hỏi trợ lý số liệu (số do engine tính và kiểm chứng)"))
     if is_open:
         with st.container(key="chatpanel"):
             chat_ui()
@@ -143,20 +146,22 @@ def chat_ui():
     top = st.columns([6, 1, 1], vertical_alignment="center", gap="small")
     img = (f'<img alt="" src="data:image/png;base64,{_img_b64(str(BOT_IMG))}">' if BOT_IMG.exists() else "")
     s = st.session_state.get("llm_status") or {}
-    mode = ("Gemini đã kết nối" if st.session_state.get("llm_on") and llm_key() and s.get("ok") else "Offline")
-    status = f"Hỏi nối tiếp · {mode} · Số do engine tính"
-    top[0].markdown(f'<div class="chathead" title="Kéo để di chuyển · Nhấp đúp để phóng to/thu nhỏ">{img}<div>'
-                    f'<b>Trợ lý FinReport</b><span title="{e(status)}">{e(status)}</span></div></div>', unsafe_allow_html=True)
-    if top[1].button("Cuộc trò chuyện mới", icon=":material/restart_alt:", disabled=not hist, key="chat_reset",
-                     help="Cuộc trò chuyện mới"):
+    mode = (T("Gemini đã kết nối") if st.session_state.get("llm_on") and llm_key() and s.get("ok") else "Offline")
+    status = T("Hỏi nối tiếp · {mode} · Số do engine tính", mode=mode)
+    top[0].markdown(f'<div class="chathead" title="{T("Kéo để di chuyển · Nhấp đúp để phóng to/thu nhỏ")}">{img}<div>'
+                    f'<b>{T("Trợ lý FinReport")}</b><span title="{e(status)}">{e(status)}</span></div></div>', unsafe_allow_html=True)
+    if top[1].button(T("Cuộc trò chuyện mới"), icon=":material/restart_alt:", disabled=not hist, key="chat_reset",
+                     help=T("Cuộc trò chuyện mới")):
         hist.clear()
         st.session_state["chat_ctx"] = {}
         st.rerun()
-    top[2].button("Thu nhỏ", icon=":material/remove:", key="chat_close", on_click=toggle_chat, help="Thu nhỏ khung trò chuyện")
+    top[2].button(T("Thu nhỏ"), icon=":material/remove:", key="chat_close", on_click=toggle_chat, help=T("Thu nhỏ khung trò chuyện"))
+    if is_en():   # trợ lý hiểu và trả lời tiếng Việt; số liệu vẫn do engine tính như bản tiếng Việt
+        st.caption(T("Trợ lý hiện chỉ hỏi đáp bằng tiếng Việt. Gõ câu hỏi tiếng Việt hoặc bấm một gợi ý; số liệu trong câu trả lời vẫn do engine tính và kiểm chứng."))
     msgs = st.container(height=440, border=False, key="chatmsgs")
     with msgs:
         _chat_body(bot, hist)
-    q = st.chat_input("Hỏi về doanh nghiệp, chỉ tiêu, cảnh báo…", key="chat_q")
+    q = st.chat_input(T("Hỏi về doanh nghiệp, chỉ tiêu, cảnh báo…"), key="chat_q")
     _chat_answer(bot, hist, q)
 
 
@@ -177,7 +182,7 @@ def _chat_body(bot, hist):
                     render_answer(m["a"], m["ms"], key=f"qa_ans_{i}")
         sugg = hist[-1]["a"].get("suggest", []) if hist[-1]["role"] == "assistant" else []
     if sugg:
-        st.markdown('<div class="small" style="margin:4px 0 2px">Gợi ý câu hỏi tiếp:</div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="small" style="margin:4px 0 2px">{T("Gợi ý câu hỏi tiếp:")}</div>', unsafe_allow_html=True)
         for j, s in enumerate(sugg):   # khung hẹp: mỗi gợi ý một dòng
             st.button(s, key=f"sug_{len(hist)}_{j}", on_click=_chat_pending, args=(s,))
 
@@ -194,7 +199,7 @@ def _chat_answer(bot, hist, q):
             C.log_unknown(q)
         if st.session_state.get("llm_on") and llm_key():
             # trợ lý mở rộng: Gemini hiểu câu hỏi, lấy số qua engine; lỗi hoặc số không khớp → giữ câu trả lời của trợ lý luật
-            with st.spinner("Đang hỏi trợ lý mở rộng (Gemini)…"):
+            with st.spinner(T("Đang hỏi trợ lý mở rộng (Gemini)…")):
                 try:
                     la, why = llm_obj(str(ctx.root), ctx.FP, llm_key()).respond(q, llm_history(hist))
                 except Exception as ex:  # noqa: BLE001 - thiếu thư viện, lỗi không lường trước
@@ -214,40 +219,41 @@ def qa_dataset(G):
     n_ok = int(G.correct.sum()) if "correct" in G else None
     left, right = st.columns([3, 2], gap="medium")
     with left, glass("qa_list"):
-        st.subheader(f"Bộ câu hỏi trong bộ dữ liệu ({len(G)} câu)" +
-                     (f" · {n_ok}/{len(G)} khớp đáp án mẫu" if n_ok is not None else ""))
+        st.subheader(T("Bộ câu hỏi trong bộ dữ liệu ({n} câu)", n=len(G)) +
+                     (T(" · {k}/{n} khớp đáp án mẫu", k=n_ok, n=len(G)) if n_ok is not None else ""))
         types = ["Tất cả"] + sorted(G.question_type.dropna().unique().tolist())
-        tsel = st.selectbox("Loại câu hỏi", types)
+        tsel = st.selectbox(T("Loại câu hỏi"), types, format_func=lambda t: T(t) if t == "Tất cả" else t)
         view = G if tsel == "Tất cả" else G[G.question_type == tsel]
-        tbl = pd.DataFrame({"ID": view.question_id, "Loại": view.question_type, "Câu hỏi": view.question_text_vi,
-                            "Trả lời": view.answer.astype(str).str.slice(0, 60)})
+        c_type, c_q, c_ans, c_ok = T("Loại"), T("Câu hỏi"), T("Trả lời"), T("Khớp đáp án")
+        tbl = pd.DataFrame({"ID": view.question_id, c_type: view.question_type, c_q: view.question_text_vi,
+                            c_ans: view.answer.astype(str).str.slice(0, 60)})
         if not tech():
-            tbl = tbl.drop(columns=["Loại"])
+            tbl = tbl.drop(columns=[c_type])
         if "correct" in view:
-            tbl["Khớp đáp án"] = view.correct.map({True: "✓", False: "✗"}).fillna("—")
+            tbl[c_ok] = view.correct.map({True: "✓", False: "✗"}).fillna("—")
         ev = st.dataframe(tbl, hide_index=True, width="stretch", on_select="rerun", selection_mode="single-row",
                           key=f"qa_sel_{tsel}", height=min(36 * len(tbl) + 40, 460),
                           column_config={"ID": st.column_config.TextColumn(width=48),
-                                         "Loại": st.column_config.TextColumn(width=170),
-                                         "Câu hỏi": st.column_config.TextColumn(width="large"),
-                                         "Trả lời": st.column_config.TextColumn(width="medium"),
-                                         "Khớp đáp án": st.column_config.TextColumn("Khớp", width=48)})
+                                         c_type: st.column_config.TextColumn(width=170),
+                                         c_q: st.column_config.TextColumn(width="large"),
+                                         c_ans: st.column_config.TextColumn(width="medium"),
+                                         c_ok: st.column_config.TextColumn(T("Khớp"), width=48)})
     with right, glass("qa_detail"):
         if view.empty:
-            st.caption("Không có câu hỏi thuộc loại này.")
+            st.caption(T("Không có câu hỏi thuộc loại này."))
             return
         i = ev.selection.rows[0] if ev.selection.rows else 0
         if not ev.selection.rows:
-            tcap("Chọn một dòng trong bảng để xem chi tiết.")
+            tcap(T("Chọn một dòng trong bảng để xem chi tiết."))
         qq = view.iloc[i]
         st.markdown(f"**{e(qq.question_id)}" + (f" · {e(qq.question_type)}" if tech() else "") + "**")
         st.markdown(f"_{e(qq.question_text_vi)}_")
         st.markdown(f"#### {e(pretty_answer(qq.answer))}")
         if pretty_answer(qq.answer) != str(qq.answer):
-            tcap(f"Giá trị ghi vào qa_answers: {qq.answer}")
+            tcap(T("Giá trị ghi vào qa_answers: {v}", v=qq.answer))
         if "correct" in qq and qq.correct is not None and not (isinstance(qq.correct, float) and np.isnan(qq.correct)):
-            (st.success if qq.correct else st.error)(f"Đáp án mẫu: {str(qq.reference).replace(';', '; ')}")
-        st.markdown(f"**Cách tính:** {e(qq.explanation)}")
+            (st.success if qq.correct else st.error)(T("Đáp án mẫu: {v}", v=str(qq.reference).replace(';', '; ')))
+        st.markdown(f"**{T('Cách tính:')}** {e(qq.explanation)}")
         if tech():
             st.markdown(f'<span class="mono">files: {e(qq.evidence_source_files)}<br>fields: '
                         f'{e(qq.evidence_source_fields)}</span><br><span class="small">confidence '

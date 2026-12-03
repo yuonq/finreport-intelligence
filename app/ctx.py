@@ -31,7 +31,8 @@ def med(col, y):
 
 
 def no_row(cid, y) -> None:
-    why = [g["file"] for g in globals().get("GAPS", []) if g["company_id"] == cid and y in g["years"]]
-    st.warning(f"Không có kết quả cho {cid} · {y}"
-               + (f": bộ dữ liệu thiếu dữ liệu trong {', '.join(why)}, hệ thống không tự điền số." if why else ".")
-               + " Chọn doanh nghiệp hoặc năm khác.")
+    from i18n import T
+    why = [g["file"] for g in (globals().get("GAPS") or []) if g["company_id"] == cid and y in g["years"]]
+    st.warning(T("Không có kết quả cho {cid} · {y}", cid=cid, y=y)
+               + (T(": bộ dữ liệu thiếu dữ liệu trong {files}, hệ thống không tự điền số.", files=", ".join(why)) if why else ".")
+               + " " + T("Chọn doanh nghiệp hoặc năm khác."))

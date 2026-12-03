@@ -12,6 +12,7 @@ import streamlit as st
 
 import core as C
 import ctx
+from i18n import T, is_en, num_sep
 from ui.theme import ASSETS, COBALT, FONT, GRID, HEAD_FONT, INK, MUTED, P, SEV_3D, SEV_GRAD
 
 
@@ -53,7 +54,7 @@ def vi_text(s):
     if not isinstance(s, str) or st.session_state.get("tech"):
         return s
     if _CODE_RE is None:
-        vi = {**C.TAG_VI, **C.SCEN_VI, **C.HEALTH_VI}
+        vi = {**dict(C.TAG_VI), **dict(C.SCEN_VI), **dict(C.HEALTH_VI)}   # trợ lý trả lời tiếng Việt: luôn dùng nhãn gốc
         _CODE_RE = (re.compile(r"\b(" + "|".join(sorted(map(re.escape, vi), key=len, reverse=True)) + r")\b( \([^)]*\))?"), vi)
     rx, vi = _CODE_RE
     s = rx.sub(lambda m: vi[m.group(1)], s)
@@ -62,7 +63,27 @@ def vi_text(s):
     return s.replace("risk_score", "điểm rủi ro")
 
 
+def _reason_parts_en(text) -> list[str]:
+    """Nhận xét tiếng Anh của engine -> các ý hiển thị (tách theo «;» ngoài ngoặc, giữ nguyên số)."""
+    body = re.sub(r"^[A-Z_]+ \([A-Z]+\): ", "", str(text)).rstrip(".")
+    parts, depth, cur = [], 0, ""
+    for ch in body:
+        depth += ch == "("
+        depth -= ch == ")"
+        if ch == ";" and depth == 0:
+            parts.append(cur.strip())
+            cur = ""
+            continue
+        cur += ch
+    if cur.strip():
+        parts.append(cur.strip())
+    out = [re.sub(r"(?<![\w.])-(?=\d)", "−", re.sub(r"(\d)x\b", r"\1×", p)) for p in parts]
+    return [p[:1].upper() + p[1:] for p in out]
+
+
 def reasons(text) -> list[str]:
+    if is_en():
+        return _reason_parts_en(text)
     out = C.fmt_reason(text)
     if st.session_state.get("tech"):
         return out
@@ -121,7 +142,7 @@ def tile(label: str, value, note: str = "", delta: str | None = None, up: bool |
 
 def glassfig(fig: go.Figure, height: int, title: str | None = None) -> go.Figure:
     fig.update_layout(height=height, margin=dict(l=8, r=8, t=46 if title else 12, b=8),
-                      paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(255,255,255,0.45)", font=FONT, separators=",.",
+                      paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(255,255,255,0.45)", font=FONT, separators=num_sep(),
                       legend=dict(orientation="h", y=-0.2, bgcolor="rgba(0,0,0,0)"),
                       hoverlabel=dict(bgcolor="rgba(15,23,42,0.92)", bordercolor="rgba(255,255,255,0.25)",
                                       font=dict(color="#F8FAFC", family=FONT["family"])))
@@ -160,7 +181,7 @@ def co_set(c: str) -> None:
     st.session_state["co"] = c
 
 
-def co_select(where, key: str, options=None, label: str = "Doanh nghiệp") -> str:
+def co_select(where, key: str, options=None, label: str | None = None) -> str:
     opts = list(options) if options is not None else ctx.COS
     wk = f"pick_{key}"
     cur = st.session_state.get("co")
@@ -168,7 +189,7 @@ def co_select(where, key: str, options=None, label: str = "Doanh nghiệp") -> s
         st.session_state[wk] = cur
     elif st.session_state.get(wk) not in opts:
         st.session_state[wk] = opts[0]
-    where.selectbox(label, opts, key=wk, on_change=lambda: co_set(st.session_state[wk]),
+    where.selectbox(label or T("Doanh nghiệp"), opts, key=wk, on_change=lambda: co_set(st.session_state[wk]),
                     format_func=lambda c: f"{c} · {ctx.NAME[c]}")
     return st.session_state[wk]
 
@@ -183,9 +204,10 @@ def co_table_cb(key: str, ids: list):
     return cb
 
 
-def co_highlight(df: pd.DataFrame, col: str = "DN"):
+def co_highlight(df: pd.DataFrame, col: str | None = None):
     """Tô đậm dòng của doanh nghiệp đang chọn trong bảng."""
     cur = st.session_state.get("co")
+    col = col or T("DN")
     return lambda rw: ([f"background-color:{P['cobalt-soft']};font-weight:700"] * len(rw) if rw[col] == cur else [""] * len(rw))
 
 
@@ -216,16 +238,16 @@ def gaps_notice():
     """Báo rõ doanh nghiệp/năm không phân tích được vì thiếu trong một tệp (thay vì để chúng biến mất khỏi kết quả)."""
     if not ctx.GAPS:
         return
-    lines = [f"- **{g['company_id']}** ({e(ctx.NAME.get(g['company_id'], ''))}): thiếu trong `{g['file']}` năm "
-             + ", ".join(str(y) for y in g["years"]) for g in ctx.GAPS]
-    st.warning("Một số doanh nghiệp/năm **không được phân tích** vì bộ dữ liệu thiếu dữ liệu. Hệ thống không tự điền số; "
-               "các dòng này không có trong bảng xếp hạng và tệp xuất:\n\n" + "\n".join(lines))
+    lines = [f"- **{g['company_id']}** ({e(ctx.NAME.get(g['company_id'], ''))}): "
+             + T("thiếu trong `{file}` năm {years}", file=g["file"], years=", ".join(str(y) for y in g["years"])) for g in ctx.GAPS]
+    st.warning(T("Một số doanh nghiệp/năm **không được phân tích** vì bộ dữ liệu thiếu dữ liệu. Hệ thống không tự điền số; "
+                 "các dòng này không có trong bảng xếp hạng và tệp xuất:") + "\n\n" + "\n".join(lines))
 
 
 def footer():
-    st.markdown('<div class="disc">Cảnh báo chỉ là tín hiệu hỗ trợ phân tích, không phải kết luận kiểm toán, gian lận hay '
-                'khuyến nghị đầu tư. Doanh nghiệp và số liệu là dữ liệu giả lập.'
-                + (' Engine: FinReport-RuleEngine-v1.0 · QA: FinReport-QA-RuleParser-v1.0 · Giao diện v3 Cobalt Pulse.'
+    st.markdown('<div class="disc">' + T("Cảnh báo chỉ là tín hiệu hỗ trợ phân tích, không phải kết luận kiểm toán, gian lận hay "
+                                         "khuyến nghị đầu tư. Doanh nghiệp và số liệu là dữ liệu giả lập.")
+                + (' Engine: FinReport-RuleEngine-v1.0 · QA: FinReport-QA-RuleParser-v1.0 · ' + T("Giao diện v3 Cobalt Pulse.")
                    if tech() else '') + '</div>', unsafe_allow_html=True)
 
 
@@ -275,15 +297,16 @@ def risk_space_3d(cur: pd.DataFrame) -> go.Figure:
             marker=dict(size=size, color=SEV_3D[sev], opacity=0.92, line=dict(color=P["white"], width=1.5)),
             customdata=np.stack([s.company_id.map(ctx.NAME), s.predicted_primary_scenario.map(C.scen_vi),
                                  [C.vn(v) for v in s.revenue_vnd_mn]], axis=-1),
-            hovertemplate="<b>%{text}</b> · %{customdata[0]}<br>Nợ vay/TTS %{x:.1f}% · CFO/DT %{y:.1f}%<br>"
-                          "Điểm rủi ro %{z:.2f} · %{customdata[1]}<br>Doanh thu %{customdata[2]} tr<extra>" + sev + "</extra>"))
+            hovertemplate="<b>%{text}</b> · %{customdata[0]}<br>" + T("Nợ vay/TTS") + " %{x:.1f}% · " + T("CFO/DT") + " %{y:.1f}%<br>"
+                          + T("Điểm rủi ro") + " %{z:.2f} · %{customdata[1]}<br>" + T("Doanh thu") + " %{customdata[2]} "
+                          + T("tr") + "<extra>" + sev + "</extra>"))
     ax = dict(backgroundcolor="rgba(255,255,255,0.35)", gridcolor="rgba(15,23,42,0.10)", showbackground=True,
               zerolinecolor="rgba(15,23,42,0.25)", color=MUTED)
-    fig.update_layout(scene=dict(xaxis=dict(title="Nợ vay / TTS (%)", **ax), yaxis=dict(title="CFO / Doanh thu (%)", **ax),
-                                 zaxis=dict(title="Điểm rủi ro", range=[0, 1], **ax),
+    fig.update_layout(scene=dict(xaxis=dict(title=T("Nợ vay / TTS (%)"), **ax), yaxis=dict(title=T("CFO / Doanh thu (%)"), **ax),
+                                 zaxis=dict(title=T("Điểm rủi ro"), range=[0, 1], **ax),
                                  camera=dict(eye=dict(x=1.55, y=-1.55, z=0.85)), aspectmode="cube"),
                       height=520, margin=dict(l=0, r=0, t=10, b=0), paper_bgcolor="rgba(0,0,0,0)", font=FONT,
-                      legend=dict(orientation="h", y=1.02, x=0, bgcolor="rgba(0,0,0,0)", title=dict(text="Mức ")),
+                      legend=dict(orientation="h", y=1.02, x=0, bgcolor="rgba(0,0,0,0)", title=dict(text=T("Mức") + " ")),
                       hoverlabel=dict(bgcolor="rgba(15,23,42,0.92)", font=dict(color="#F8FAFC", family=FONT["family"])))
     return fig
 
@@ -303,22 +326,22 @@ def whatif_surface(r, w, dso_t, dio_t, hi_d, hi_i) -> go.Figure:
         colorscale=[[0, C.SEV["CRITICAL"]["mark"]], [0.45, "#FECDCA"], [0.5, P["slate-bg"]], [0.55, "#A6F4C5"], [1, P["success"]]],
         contours=dict(z=dict(show=True, usecolormap=True, project_z=True, width=1)),
         lighting=dict(ambient=0.65, diffuse=0.7, specular=0.25, roughness=0.6),
-        hovertemplate="DSO %{x:.1f} ngày · DIO %{y:.1f} ngày<br>FCF %{z:,.0f} tr<extra></extra>"))
-    fig.add_trace(go.Scatter3d(x=[w["dso0"]], y=[w["dio0"]], z=[w["fcf0"]], mode="markers+text", text=["Gốc"],
+        hovertemplate=T("DSO %{x:.1f} ngày · DIO %{y:.1f} ngày<br>FCF %{z:,.0f} tr") + "<extra></extra>"))
+    fig.add_trace(go.Scatter3d(x=[w["dso0"]], y=[w["dio0"]], z=[w["fcf0"]], mode="markers+text", text=[T("Gốc")],
                                textposition="top center", marker=dict(size=7, color=P["white"], line=dict(color=INK, width=3)),
-                               hovertemplate="Gốc<br>FCF %{z:,.0f} tr<extra></extra>", showlegend=False))
-    fig.add_trace(go.Scatter3d(x=[dso_t], y=[dio_t], z=[w["fcf1"]], mode="markers+text", text=["Mục tiêu"],
+                               hovertemplate=T("Gốc") + "<br>FCF %{z:,.0f} " + T("tr") + "<extra></extra>", showlegend=False))
+    fig.add_trace(go.Scatter3d(x=[dso_t], y=[dio_t], z=[w["fcf1"]], mode="markers+text", text=[T("Mục tiêu")],
                                textposition="top center", marker=dict(size=9, color=COBALT, symbol="diamond",
                                                                       line=dict(color=P["white"], width=2)),
-                               hovertemplate="Mục tiêu<br>FCF %{z:,.0f} tr<extra></extra>", showlegend=False))
+                               hovertemplate=T("Mục tiêu") + "<br>FCF %{z:,.0f} " + T("tr") + "<extra></extra>", showlegend=False))
     ax = dict(backgroundcolor="rgba(255,255,255,0.35)", gridcolor="rgba(15,23,42,0.10)", showbackground=True, color=MUTED)
-    fig.update_layout(scene=dict(xaxis=dict(title="DSO mục tiêu (ngày)", **ax), yaxis=dict(title="DIO mục tiêu (ngày)", **ax),
-                                 zaxis=dict(title="FCF (triệu VND)", tickformat=",.0f", **ax),
+    fig.update_layout(scene=dict(xaxis=dict(title=T("DSO mục tiêu (ngày)"), **ax), yaxis=dict(title=T("DIO mục tiêu (ngày)"), **ax),
+                                 zaxis=dict(title=T("FCF (triệu VND)"), tickformat=",.0f", **ax),
                                  aspectmode="manual", aspectratio=dict(x=1.15, y=1.15, z=0.85),
                                  # nhìn vuông góc với hướng dốc (FCF giảm khi DSO, DIO tăng) để thấy rõ độ nghiêng
                                  camera=dict(eye=dict(x=1.75, y=-1.45, z=0.75))),
                       height=460, margin=dict(l=0, r=0, t=6, b=0), paper_bgcolor="rgba(0,0,0,0)", font=FONT,
-                      separators=",.", hoverlabel=dict(bgcolor="rgba(15,23,42,0.92)", font=dict(color="#F8FAFC")))
+                      separators=num_sep(), hoverlabel=dict(bgcolor="rgba(15,23,42,0.92)", font=dict(color="#F8FAFC")))
     return fig
 
 
@@ -336,6 +359,7 @@ def grid_opts(lo, hi, stp, extra=(), nd=6):
 
 def th_label(lab: str) -> str:
     """Tên ngưỡng ở bản gọn: bỏ mã luật «S3 ·» đầu nhãn, đổi risk_score thành điểm rủi ro."""
+    lab = T(lab)
     if tech():
         return lab
-    return re.sub(r"^S\d+\s*·\s*", "", lab).replace("risk_score", "điểm rủi ro")
+    return re.sub(r"^S\d+\s*·\s*", "", lab).replace("risk_score", T("điểm rủi ro"))

@@ -9,13 +9,14 @@ import streamlit as st
 import core as C
 import chatbot as CB  # noqa: E402  (core đã thêm finreport/ vào sys.path)
 import llm as LLM  # noqa: E402
+from i18n import T
 from ui.components import e
 
 
 # ======================================================================================
 # Nạp dữ liệu
 # ======================================================================================
-@st.cache_data(show_spinner="Đang chạy engine Calculate → Verify → Explain trên bộ dữ liệu…")
+@st.cache_data(show_spinner="Calculate → Verify → Explain…")   # chuỗi cố định lúc nạp module, nên dùng nhãn không phụ thuộc ngôn ngữ
 def load(root_str: str, fp: str) -> dict:
     return C.run_all(Path(root_str))
 
@@ -66,20 +67,20 @@ def llm_status_box() -> None:
     """Kiểm tra key một lần cho mỗi key (models.get, không tốn hạn mức hỏi đáp) và hiện kết quả."""
     key = llm_key()
     if not key:
-        st.caption("Chưa có API key: trợ lý đang dùng luật offline.")
+        st.caption(T("Chưa có API key: trợ lý đang dùng luật offline."))
         return
     s = st.session_state.get("llm_status")
     if not s or s.get("for") != key:
-        with st.spinner("Đang kiểm tra kết nối Gemini…"):
+        with st.spinner(T("Đang kiểm tra kết nối Gemini…")):
             s = {**LLM.check(key), "for": key}
         st.session_state["llm_status"] = s
     if s["ok"]:
-        st.markdown(f'<div class="sidecard"><span class="ok"></span><b>Đã kết nối Gemini</b><br>'
-                    f'{e(s["model"])} · {C.vn(s["ms"], 0)} ms · câu hỏi gửi trợ lý sẽ qua Gemini</div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="sidecard"><span class="ok"></span><b>{T("Đã kết nối Gemini")}</b><br>'
+                    f'{e(s["model"])} · {C.vn(s["ms"], 0)} ms · {T("câu hỏi gửi trợ lý sẽ qua Gemini")}</div>', unsafe_allow_html=True)
     else:
-        st.markdown(f'<div class="sidecard warn"><b>Chưa kết nối được Gemini</b><br>{e(s["msg"])}.<br>'
-                    'Trợ lý vẫn trả lời bằng luật offline.</div>', unsafe_allow_html=True)
-    st.button("Kiểm tra lại kết nối", icon=":material/refresh:", key="llm_recheck",
+        st.markdown(f'<div class="sidecard warn"><b>{T("Chưa kết nối được Gemini")}</b><br>{e(s["msg"])}.<br>'
+                    f'{T("Trợ lý vẫn trả lời bằng luật offline.")}</div>', unsafe_allow_html=True)
+    st.button(T("Kiểm tra lại kết nối"), icon=":material/refresh:", key="llm_recheck",
               on_click=lambda: st.session_state.pop("llm_status", None), width="stretch")
 
 
