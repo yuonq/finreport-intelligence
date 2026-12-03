@@ -1,6 +1,6 @@
-"""Bộ KPI đánh giá: Calculation Accuracy, Alert Precision/Recall/F1, High/Critical Recall,
-Evidence Traceability. Dùng chung cho evaluate.py (dòng lệnh) và giao diện Streamlit.
-Mọi hàm chỉ chấm khi bộ dữ liệu có tệp đáp án tương ứng trong reference; không có thì trả về None.
+"""Evaluation KPIs: Calculation Accuracy, Alert Precision/Recall/F1, High/Critical Recall, Evidence Traceability.
+Shared by evaluate.py (command line) and the Streamlit UI.
+Each function scores only when the dataset ships the matching reference file; otherwise it returns None.
 """
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ import signals as S
 
 SEV = {"LOW": 0, "MEDIUM": 1, "HIGH": 2, "CRITICAL": 3}
 
-# Ba phương án đơn giản dùng làm baseline
+# Three simple rules used as baselines
 BASELINE_NAMES = {
     "BDT_revenue_profit_only": "B-DT: chỉ nhìn doanh thu và lợi nhuận",
     "B0_static_textbook_thresholds": "B0: ngưỡng giáo khoa một chỉ tiêu",
@@ -25,14 +25,14 @@ def tol_by_unit(col: str) -> float:
 
 
 def calc_accuracy(m: pd.DataFrame, sample: pd.DataFrame | None, template_metrics=None):
-    """So từng ô chỉ tiêu với bảng metrics mẫu. Bảng mẫu không kèm sai số cho phép, nên dùng sai số theo đơn vị
-    do dự án đặt (tol_by_unit): % ±0,05; lần ±0,01; ngày ±0,2; triệu VND ±0,5. Cột match (khớp sau làm tròn) là cách đếm chặt hơn."""
+    """Compare every metric cell with the reference table. The reference gives no tolerance, so the project sets one per unit
+    (tol_by_unit): % ±0.05; ratio ±0.01; days ±0.2; VND mn ±0.5. The match column (equal after rounding) is the stricter count."""
     if sample is None or sample.empty:
         return None, None
     cmp_ = M.compare_to_sample(m, sample)
     cmp_["match_tol"] = [abs(a - b) <= tol_by_unit(c) for a, b, c in zip(cmp_.computed, cmp_.reference, cmp_.metric)]
     summary = {"cells": int(len(cmp_)), "match_tol": int(cmp_.match_tol.sum()), "match_strict": int(cmp_.match.sum())}
-    if template_metrics:   # chỉ 18 chỉ tiêu của template kết quả (18 dòng mẫu × 18 chỉ tiêu = 324 ô)
+    if template_metrics:   # only the output template's 18 metrics (18 sample rows × 18 metrics = 324 cells)
         t = cmp_[cmp_.metric.isin(template_metrics)]
         summary.update({"cells_template": int(len(t)), "match_template": int(t.match_tol.sum())})
     return cmp_, summary
@@ -60,7 +60,7 @@ def _tag_prf(pred, gold):
 
 
 def alert_eval(out: pd.DataFrame, f: pd.DataFrame, lab: pd.DataFrame | None):
-    """Chấm hệ thống và 3 baseline trên nhãn tình huống mẫu (in-sample nếu ngưỡng đã chỉnh trên chính bộ này)."""
+    """Score the engine and 3 baselines on the scenario labels (in-sample if the thresholds were tuned on this same set)."""
     if lab is None or lab.empty:
         return None
     lab = lab.fillna("").rename(columns={"alert_tags": "gold_tags"})
@@ -68,7 +68,7 @@ def alert_eval(out: pd.DataFrame, f: pd.DataFrame, lab: pd.DataFrame | None):
     if ev.empty:
         return None
     ours_alert = ev.predicted_severity.map(SEV) >= 1
-    # Hệ thống: ca HIGH/CRITICAL chỉ tính là bắt được khi xếp đúng mức >= HIGH
+    # Engine: a HIGH/CRITICAL case counts as caught only when rated >= HIGH
     hc = ev.severity.map(SEV) >= 2
     ours = _binary(ours_alert, ev)
     ours["hc_hit"] = int((hc & (ev.predicted_severity.map(SEV) >= 2)).sum())
@@ -83,7 +83,7 @@ def alert_eval(out: pd.DataFrame, f: pd.DataFrame, lab: pd.DataFrame | None):
             "alert_detection": ours,
         },
     }
-    # ---- Baselines (không có mức nghiêm trọng: có cảnh báo bất kỳ là tính bắt được)
+    # ---- Baselines (no severity levels: any alert counts as caught)
     f = f.copy()
     ni_prev = f.groupby("company_id").net_income_vnd_mn.shift(1)
     f["_ni_growth"] = (f.net_income_vnd_mn - ni_prev) / ni_prev.abs() * 100
@@ -106,8 +106,8 @@ def alert_eval(out: pd.DataFrame, f: pd.DataFrame, lab: pd.DataFrame | None):
 
 
 def evidence_cells(out: pd.DataFrame, dedupe: bool = False):
-    """Tách evidence_fields thành từng ô (công ty, tệp, trường, năm). Năm dạng 2023-2024 -> 2 ô.
-    dedupe=False giữ đúng cách đếm của trace_test.py (mỗi lần nhắc là một ô); dedupe=True dùng để hiển thị."""
+    """Split evidence_fields into cells (company, file, field, year). A span like 2023-2024 gives 2 cells.
+    dedupe=False keeps trace_test.py's counting (each mention is a cell); dedupe=True is for display."""
     cells = []
     for _, r in out.iterrows():
         e = r.evidence_fields
@@ -128,7 +128,7 @@ def evidence_cells(out: pd.DataFrame, dedupe: bool = False):
 
 
 def traceability(out: pd.DataFrame, raw: dict):
-    """Mỗi ô bằng chứng phải tồn tại trong bộ dữ liệu và có giá trị."""
+    """Every evidence cell must exist in the dataset and hold a value."""
     cells = evidence_cells(out)
     files = {M.FILES[k]: v.set_index(S.KEY) for k, v in raw.items() if k != "company"}
     ok = []

@@ -1,10 +1,10 @@
 """FinReport Intelligence - Data load, validation and metric calculation.
 
-Quy ước:
-- Đơn vị: triệu VND (VND_million), giữ nguyên dấu theo bộ dữ liệu.
-- Các chỉ tiêu cần số dư năm trước (growth, ROA/ROE bình quân, DSO, DIO, DPO)
-  để trống (NaN) cho năm đầu tiên của mỗi doanh nghiệp. KHÔNG sinh dữ liệu 2020.
-- Mỗi chỉ tiêu có định nghĩa công thức + trường nguồn (FORMULAS) để truy vết.
+Conventions:
+- Unit: VND million, signs kept exactly as in the dataset.
+- Metrics that need a prior-year balance (growth, average-based ROA/ROE, DSO, DIO, DPO) are left empty (NaN)
+  in each company's first year. Missing years are never invented.
+- Every metric has a formula and its source fields (FORMULAS) for traceability.
 """
 from __future__ import annotations
 
@@ -56,7 +56,7 @@ FORMULAS = {
                        ["cashflow.csv:net_cash_from_operating_activities_vnd_mn", "income_statement.csv:revenue_vnd_mn"], False),
     "cfo_to_net_income_x": ("CFO / Net Income",
                             ["cashflow.csv:net_cash_from_operating_activities_vnd_mn", "income_statement.csv:net_income_vnd_mn"], False),
-    "free_cash_flow_vnd_mn": ("CFO + Capital Expenditure (CAPEX mang dấu âm)",
+    "free_cash_flow_vnd_mn": ("CFO + Capital Expenditure (CAPEX is stored as a negative number)",
                               ["cashflow.csv:net_cash_from_operating_activities_vnd_mn", "cashflow.csv:capital_expenditure_vnd_mn"], False),
     "dso_days": ("Average AR / Revenue × 365",
                  ["balance_sheet.csv:accounts_receivable_vnd_mn", "income_statement.csv:revenue_vnd_mn"], True),
@@ -75,8 +75,8 @@ FORMULAS = {
 }
 
 
-# Kiểm tra biến động đột biến (dữ liệu vẫn cân đối nhưng bất thường, ví dụ nhập nhầm đơn vị ×1000).
-# Trên bộ dữ liệu mẫu, biến động lớn nhất của các trường này là +47%/năm, nên ngưỡng ×3 không gây báo động giả.
+# Implausible-jump check: statements that still balance but are abnormal, e.g. a unit entered ×1000 by mistake.
+# On the sample dataset the largest year-on-year move in these fields is +47 %, so a ×3 threshold raises no false alarms.
 SPIKE_FACTOR = 3.0
 SPIKE_FIELDS = {
     "is": ["revenue_vnd_mn", "cost_of_goods_sold_vnd_mn"],
@@ -135,7 +135,7 @@ def validate(raw: dict[str, pd.DataFrame], tol: float = 1.0) -> pd.DataFrame:
         if pd.notna(p):
             d = r.beginning_cash_vnd_mn - p
             add("CF continuity: Beginning_t = Ending_t-1", r.company_id, int(r.fiscal_year), abs(d) <= tol, f"diff={d:.0f}")
-    # 3) biến động đột biến: số vẫn cân đối kế toán nhưng gấp/giảm quá SPIKE_FACTOR lần so với năm liền trước
+    # 3) implausible jumps: figures still balance but grew or shrank more than SPIKE_FACTOR times versus the prior year
     for name, fields in SPIKE_FIELDS.items():
         df = raw[name].sort_values(KEY)
         g = df.groupby("company_id")
@@ -147,7 +147,7 @@ def validate(raw: dict[str, pd.DataFrame], tol: float = 1.0) -> pd.DataFrame:
                     continue
                 ratio = r[field] / p
                 ok = 1 / SPIKE_FACTOR < ratio < SPIKE_FACTOR
-                add(f"Outlier: {FILES[name]}:{field} so với năm trước", r.company_id, int(r.fiscal_year), ok,
+                add(f"Outlier: {FILES[name]}:{field} vs prior year", r.company_id, int(r.fiscal_year), ok,
                     f"ratio={ratio:.2f}")
     return pd.DataFrame(rows)
 
@@ -161,7 +161,7 @@ def compute(raw: dict[str, pd.DataFrame]) -> pd.DataFrame:
     g = df.groupby("company_id")
 
     def prev(col):
-        # Lấy giá trị năm liền trước; chỉ hợp lệ nếu năm trước thực sự liền kề (t-1)
+        # Prior-year value; only valid when that year is really t-1 (no gap)
         p = g[col].shift(1)
         consecutive = g["fiscal_year"].shift(1) == df["fiscal_year"] - 1
         return p.where(consecutive)
@@ -205,7 +205,7 @@ def compute(raw: dict[str, pd.DataFrame]) -> pd.DataFrame:
     # Auxiliary (for signals) — kept separate from template columns
     out["net_income_vnd_mn"] = df.net_income_vnd_mn
     out["revenue_vnd_mn"] = rev
-    out["dso_end_days"] = df.accounts_receivable_vnd_mn / rev * 365   # dùng được cả năm 2021
+    out["dso_end_days"] = df.accounts_receivable_vnd_mn / rev * 365   # year-end based, so available in the first year too
     out["dio_end_days"] = df.inventory_vnd_mn / cogs * 365
     out["credit_terms_days"] = df.average_customer_credit_terms_days
     out["inventory_target_days"] = df.inventory_policy_days_target
@@ -215,8 +215,8 @@ def compute(raw: dict[str, pd.DataFrame]) -> pd.DataFrame:
 
 
 def compare_to_sample(metrics: pd.DataFrame, sample: pd.DataFrame, rel_tol=0.005, abs_tol=None) -> pd.DataFrame:
-    """Calculation Accuracy: so khớp từng ô chỉ tiêu với mẫu đáp án công khai.
-    Mặc định đúng nếu |ours - ref| <= max(0.5 * 10^-decimals_of_ref, tiny) (tức khớp sau khi làm tròn)."""
+    """Calculation Accuracy: compare every metric cell with the reference table.
+    By default a cell matches if |ours - ref| <= 0.5 * 10^-decimals_of_ref (i.e. equal after rounding)."""
     abs_tol = abs_tol or {}
     rows = []
     s = sample.merge(metrics, on=KEY, suffixes=("_ref", ""))

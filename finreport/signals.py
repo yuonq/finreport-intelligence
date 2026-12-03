@@ -1,10 +1,10 @@
 """FinReport Intelligence - Signal detection, scoring and scenario classification.
 
-Thiết kế 3 tầng, tất cả đều là luật minh bạch (không học thuộc nhãn):
-  1) Features: xu hướng (YoY, 2 năm) + benchmark đồng ngành theo từng năm (median, tỷ lệ so median).
-     Chỉ dùng dữ liệu <= năm t (không nhìn tương lai). Năm đầu thiếu xu hướng -> chỉ dùng mức & peer.
-  2) Atomic signals: mỗi tín hiệu có điều kiện, giá trị đo được và evidence (file:field@kỳ).
-  3) Scenario layer: tổ hợp tín hiệu -> primary scenario, severity, overall health, risk_score.
+Three layers, all of them transparent rules (nothing is learned from the labels):
+  1) Features: trends (YoY, 2-year) and a per-year peer benchmark (median, ratio to median, percentile, robust z).
+     Only data up to year t is used (no look-ahead). The first year has no trend, so only levels and peers apply.
+  2) Atomic signals: each signal has a condition, a measured value and evidence cells (file:field@period).
+  3) Scenario layer: combinations of signals -> primary scenario, severity, overall health, risk_score.
 """
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ KEY = ["company_id", "fiscal_year"]
 
 
 def ramp(x, lo, hi):
-    """0 khi x<=lo, 1 khi x>=hi, tuyến tính ở giữa. NaN -> 0."""
+    """0 when x <= lo, 1 when x >= hi, linear in between. NaN -> 0."""
     x = np.asarray(x, dtype=float)
     r = np.clip((x - lo) / (hi - lo), 0, 1)
     return np.where(np.isnan(r), 0.0, r)
@@ -34,14 +34,14 @@ def features(m: pd.DataFrame) -> pd.DataFrame:
     for col in ["gross_margin_pct", "operating_margin_pct", "net_margin_pct", "debt_to_assets_pct",
                 "dso_end_days", "dio_end_days", "current_ratio_x", "interest_coverage_x"]:
         f[f"{col}_d1"] = f[col] - lag(col, 1)
-        # thay đổi 2 năm; nếu chưa đủ 2 năm thì dùng 1 năm (không ngoại suy)
+        # 2-year change; with only one year of history, fall back to the 1-year change (no extrapolation)
         f[f"{col}_d2"] = (f[col] - lag(col, 2)).fillna(f[f"{col}_d1"])
 
     f["ar_minus_rev_growth"] = f.accounts_receivable_growth_pct - f.revenue_growth_pct
     f["inv_minus_rev_growth"] = f.inventory_growth_pct - f.revenue_growth_pct
     f["ni_margin_trend"] = f["net_margin_pct_d2"]
 
-    # Peer benchmark theo từng năm (cùng phân ngành)
+    # Peer benchmark per year (same sub-industry)
     for col in ["gross_margin_pct", "operating_margin_pct", "dso_end_days", "dio_end_days",
                 "debt_to_assets_pct", "current_ratio_x", "revenue_growth_pct", "interest_coverage_x"]:
         yr = f.groupby("fiscal_year")[col]
@@ -56,7 +56,7 @@ def features(m: pd.DataFrame) -> pd.DataFrame:
 
 
 # ---------------------------------------------------------------- atomic signals
-# name -> (direction, description_vi, evidence fields)
+# name -> (direction, Vietnamese description used in the commentary, evidence fields)
 SIGNAL_META = {
     "GM_DECLINE": ("risk", "Biên lợi nhuận gộp giảm",
                    "income_statement.csv:gross_profit_vnd_mn;revenue_vnd_mn"),
@@ -94,26 +94,26 @@ SIGNAL_META = {
                      "balance_sheet.csv:short_term_debt_vnd_mn;long_term_debt_vnd_mn;total_assets_vnd_mn"),
 }
 
-TH = dict(  # ngưỡng — có ý nghĩa tài chính, công bố trong blueprint
+TH = dict(  # every threshold in one table; each has a financial meaning and can be changed live in the UI
     gm_d1=-1.5, gm_d2=-3.0, om_d2=-4.0, low_om=3.0,
     cfo_ni=0.80, ar_gap=15.0, ar_peer=1.30, dso_rise=20.0,
     inv_gap=15.0, dio_peer=1.25, dio_rise=20.0,
     debt_g=25.0, da_d1=2.5, icr=4.0, high_da=35.0,
     impr_gm=1.0, delev_g=-2.0, cr_peer_pct=0.75, low_da_pct=0.25,
-    # các ngưỡng trước đây viết trực tiếp trong luật, nay khai báo tập trung (giá trị không đổi)
-    cfo_ni_severe=0.60,   # CFO/LNST: bậc nặng (leo thang HIGH, tiền yếu trong LIQUIDITY_PRESSURE và LIQUIDITY_STRESS)
-    cfo_margin_liq=2.0,   # CFO/doanh thu (%) dưới mức này coi là tiền yếu trong tín hiệu thanh khoản
-    debt_mat=40.0,        # % nợ đáo hạn trong 12 tháng; dữ liệu chỉ có 35, 42, 48 nên mọi mốc trong (35; 42] cho cùng kết quả
-    icr_crit=3.0,         # ICR: bậc nghiêm trọng (kèm D/A ≥ high_da)
-    icr_liq=6.0,          # ICR: bậc theo dõi, chỉ dùng kèm 3 điều kiện khác của LIQUIDITY_STRESS (bắt giai đoạn sớm)
-    da_distress=30.0,     # D/A (%) của DISTRESS_BASELINE và leo thang HIGH khi nợ tăng nhanh
-    risk_high=0.35,       # risk_score: bậc HIGH
-    gm_d2_scn=-4.0,       # biên gộp giảm trong 2 năm: điều kiện MARGIN_DETERIORATION
-    impr_gm_scn=2.0,      # biên gộp tăng trong 2 năm: điều kiện OPERATIONAL_IMPROVEMENT
-    top_pct=0.75,         # top 25% ngành
+    # thresholds that used to be written inline in the rules, now declared here (values unchanged)
+    cfo_ni_severe=0.60,   # CFO/net income: severe level (HIGH escalation, weak cash in LIQUIDITY_PRESSURE and LIQUIDITY_STRESS)
+    cfo_margin_liq=2.0,   # CFO/revenue (%) below this counts as weak cash in the liquidity signal
+    debt_mat=40.0,        # % of debt maturing within 12 months; the data only holds 35, 42 and 48, so any cut-off in (35; 42] gives the same result
+    icr_crit=3.0,         # ICR: critical level (together with D/A >= high_da)
+    icr_liq=6.0,          # ICR: watch level, used only with the 3 other LIQUIDITY_STRESS conditions (catches the early stage)
+    da_distress=30.0,     # D/A (%) for DISTRESS_BASELINE and for HIGH escalation when debt grows fast
+    risk_high=0.35,       # risk_score: HIGH level
+    gm_d2_scn=-4.0,       # 2-year gross-margin fall: MARGIN_DETERIORATION condition
+    impr_gm_scn=2.0,      # 2-year gross-margin rise: OPERATIONAL_IMPROVEMENT condition
+    top_pct=0.75,         # top 25 % of the industry
     cr_min=3.0, low_da_abs=15.0, icr_drop=0.6,
-    cfo_ni_good=1.0,      # CFO/LNST: bậc tốt (tín hiệu tích cực)
-    rev_hot=1.25,         # doanh thu tăng nóng: > 1,25 × trung vị ngành
+    cfo_ni_good=1.0,      # CFO/net income: good level (positive signals)
+    rev_hot=1.25,         # hot revenue growth: > 1.25 × industry median
 )
 
 
@@ -132,7 +132,7 @@ def detect(f: pd.DataFrame, th=TH) -> pd.DataFrame:
     s["DEBT_EXPANSION"] = (f.total_debt_growth_pct >= th["debt_g"]) & (f.debt_to_assets_pct_d1 >= th["da_d1"])
     icr_prev2 = f.interest_coverage_x - f.interest_coverage_x_d2
     s["INTEREST_BURDEN"] = ((f.interest_coverage_x < th["icr"]) & ~(f.interest_coverage_x_d2 > 0)) | \
-                           (f.interest_coverage_x / icr_prev2 <= th["icr_drop"])   # ICR thấp, hoặc giảm >=40% trong 2 năm
+                           (f.interest_coverage_x / icr_prev2 <= th["icr_drop"])   # low ICR, or ICR down >= 40 % over 2 years
     s["HIGH_LEVERAGE"] = f.debt_to_assets_pct >= th["high_da"]
     s["LIQUIDITY_PRESSURE"] = ((ni_pos & (f.cfo_to_net_income_x < th["cfo_ni_severe"])) | s["CFO_NEGATIVE"] |
                                (f.cfo_margin_pct < th["cfo_margin_liq"])) & \
@@ -178,7 +178,7 @@ WEIGHTS = {"cash_quality": 0.22, "profitability": 0.22, "receivables": 0.14,
 
 
 def risk_score(c: pd.DataFrame) -> pd.Series:
-    # 50% trung bình có trọng số + 50% thành phần xấu nhất (một rủi ro đơn lẻ nghiêm trọng vẫn được ghi nhận)
+    # 50 % weighted average + 50 % worst component (one severe isolated risk still shows up)
     wavg = sum(c[k] * w for k, w in WEIGHTS.items())
     worst = c[list(WEIGHTS)].max(axis=1)
     return (0.5 * wavg + 0.5 * worst).clip(0, 1)
@@ -187,7 +187,7 @@ def risk_score(c: pd.DataFrame) -> pd.Series:
 # ---------------------------------------------------------------- scenario layer
 POSITIVE = {"NORMAL_STABLE", "STRONG_PERFORMANCE", "OPERATIONAL_IMPROVEMENT", "FINANCIAL_RECOVERY"}
 RISK_SIGNALS = [k for k, v in SIGNAL_META.items() if v[0] == "risk"]
-MATERIAL_PEER = 1.5   # tag phụ (phải thu/tồn kho) chỉ gắn khi vượt median ngành >= 50%
+MATERIAL_PEER = 1.5   # secondary tags (receivables/inventory) only when >= 50 % above the industry median
 
 
 def _scenario(r, sig, was_distressed, th=TH):
@@ -215,8 +215,8 @@ def _scenario(r, sig, was_distressed, th=TH):
     if sig.AR_RISK and not sig.INV_RISK and r.revenue_growth_pct < r.revenue_growth_pct_peer_med * th["rev_hot"]:
         return "RECEIVABLES_RISK"
     if sig.CFO_WEAK and (sig.AR_RISK or sig.INV_RISK or wc_build):
-        # Lợi nhuận thuộc top ngành nhưng tiền không về -> PROFIT_CASH_DIVERGENCE
-        # Doanh thu tăng nóng, biên trung bình, tiền không về -> REVENUE_GROWTH_WEAK_CASH
+        # top-of-industry margin but cash does not come in -> PROFIT_CASH_DIVERGENCE
+        # hot revenue growth, average margin, cash does not come in -> REVENUE_GROWTH_WEAK_CASH
         return "PROFIT_CASH_DIVERGENCE" if r.operating_margin_pct_peer_pct >= th["top_pct"] else "REVENUE_GROWTH_WEAK_CASH"
     if improving and r.gross_margin_pct_d2 >= th["impr_gm_scn"]:
         return "OPERATIONAL_IMPROVEMENT"
@@ -232,7 +232,7 @@ def _scenario(r, sig, was_distressed, th=TH):
 
 
 def _severity(r, sig, scenario, risk, th=TH):
-    """Thang leo thang (escalation ladder) — mỗi bậc có lý do tài chính rõ ràng."""
+    """Escalation ladder: each step has an explicit financial reason (returned as Vietnamese text for the UI)."""
     if scenario in POSITIVE:
         return "LOW", "Không có tín hiệu rủi ro chính"
     n_risk = int(sig[RISK_SIGNALS].sum())
@@ -258,7 +258,7 @@ def _health(scenario, severity, n_risk):
     if severity == "CRITICAL":
         return "HIGH_RISK"
     if severity == "HIGH" and scenario in {"MARGIN_DETERIORATION", "LIQUIDITY_STRESS", "MULTI_FACTOR_STRESS"}:
-        return "HIGH_RISK"   # suy giảm cấu trúc: khả năng sinh lời / thanh khoản / đa yếu tố
+        return "HIGH_RISK"   # structural decline: profitability / liquidity / multi-factor
     if severity == "LOW" and n_risk == 0:
         return "HEALTHY"
     return "WATCH"
@@ -283,7 +283,7 @@ def classify(f: pd.DataFrame, s: pd.DataFrame, risk: pd.Series, th=TH) -> pd.Dat
 
 
 def tags_for(scenario: str, sig: pd.Series, r: pd.Series) -> list[str]:
-    """Tín hiệu nguyên tử -> tag theo taxonomy công khai. Chỉ tín hiệu đã bật mới thành tag."""
+    """Atomic signals -> tags from the public taxonomy. Only signals that are on become tags."""
     on = {k for k, v in sig.items() if v}
     ar_mat = r.dso_end_days_peer_rel >= MATERIAL_PEER
     inv_mat = r.dio_end_days_peer_rel >= MATERIAL_PEER

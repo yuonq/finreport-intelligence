@@ -1,13 +1,15 @@
-"""Trợ lý mở rộng (tùy chọn, cần Internet): mô hình Gemini (Google AI Studio, gói miễn phí) hiểu câu hỏi khó và diễn đạt câu trả lời.
+"""Extended assistant (optional, needs Internet): a Gemini model (Google AI Studio, free tier) understands hard questions
+and phrases the answer.
 
-Nguyên tắc giữ nguyên quy trình Calculate → Verify → Explain:
-- Mô hình không tự tính hay nhớ số: mọi con số lấy qua 2 công cụ gọi vào engine (hoi_engine, so_lieu_doanh_nghiep).
-- Number-guard cho câu trả lời: mọi con số trong câu trả lời phải trùng (sau làm tròn hiển thị) một con số engine đã trả về
-  trong lượt này, hoặc có trong câu hỏi/hướng dẫn. Có số lạ → không hiển thị câu trả lời của mô hình, dùng trợ lý luật.
-- Lỗi mạng, sai API key, hết hạn mức, bị chặn → trả về None kèm lý do; giao diện dùng trợ lý luật offline.
-Gọi REST API của Gemini bằng thư viện requests (đã có trong runtime), không cần SDK riêng.
-API key lấy từ biến môi trường GEMINI_API_KEY hoặc ô nhập ở thanh bên; nếu chọn «Ghi nhớ trên máy này» thì lưu ở
-%LOCALAPPDATA%/FinReport/gemini.json (ngoài thư mục project).
+It keeps the Calculate -> Verify -> Explain flow:
+- The model never computes or remembers numbers: every figure comes through 2 tools that call the engine
+  (hoi_engine, so_lieu_doanh_nghiep).
+- Number-guard on the answer: every number must equal (after display rounding) a number the engine returned in this
+  turn, or appear in the question/instructions. Any unknown number -> the model's answer is not shown; the rule bot answers.
+- Network error, wrong API key, quota exhausted, blocked -> returns None with the reason; the UI uses the offline rule bot.
+Calls the Gemini REST API with requests (already in the runtime), no SDK needed.
+The API key comes from the GEMINI_API_KEY environment variable or the sidebar field; with «Ghi nhớ trên máy này»
+(remember on this machine) it is stored in %LOCALAPPDATA%/FinReport/gemini.json (outside the project folder).
 """
 from __future__ import annotations
 
@@ -21,7 +23,7 @@ import pandas as pd
 
 import app_guide as G
 
-# model chính và model dự phòng (mỗi model có hạn mức miễn phí riêng; model chính hết lượt/lỗi máy chủ thì thử model sau)
+# primary and fallback models (each has its own free quota; if the primary is out of quota or errors, try the next)
 MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]
 BASE_URL = "https://generativelanguage.googleapis.com/v1beta"
 MAX_TOOL_ROUNDS = 6
@@ -94,12 +96,12 @@ diễn đạt. Khi được hỏi cách dùng app, trả lời theo hướng d�
 """
 
 
-# ---------------------------------------------------------------- number-guard cho câu trả lời
+# ---------------------------------------------------------------- number-guard for answers
 _NUM = re.compile(r"(?<![\w.,])[-−+]?\d{1,3}(?:\.\d{3})+(?:,\d+)?(?![\w])|(?<![\w.,])[-−+]?\d+(?:,\d+)?(?![\w])")
 
 
 def numbers(text: str) -> list[tuple[str, float, int]]:
-    """Các con số định dạng Việt Nam trong văn bản: (chuỗi gốc, giá trị, số chữ số thập phân). Bỏ qua số dính chữ (C012)."""
+    """Vietnamese-formatted numbers in a text: (raw string, value, decimals). Numbers glued to letters (C012) are skipped."""
     out = []
     for m in _NUM.finditer(text or ""):
         s = m.group(0)
@@ -113,8 +115,8 @@ def numbers(text: str) -> list[tuple[str, float, int]]:
 
 
 def unverified(answer: str, sources: list[str]) -> list[str]:
-    """Con số trong câu trả lời không khớp (theo độ chính xác hiển thị) số nào trong nguồn. Số nguyên 0–10 được bỏ qua
-    (đánh số bước, «3 doanh nghiệp» đã có trong bảng engine)."""
+    """Numbers in the answer that match (at display precision) no number in the sources. Integers 0-10 are ignored
+    (step numbers, «3 doanh nghiệp» already in the engine table)."""
     pool = {abs(v) for src in sources for _, v, _ in numbers(src)}
     bad = []
     for s, v, d in numbers(answer):
@@ -127,7 +129,7 @@ def unverified(answer: str, sources: list[str]) -> list[str]:
 
 
 def _fmt_table(df: pd.DataFrame | None, n=40) -> str:
-    """Bảng của engine gửi cho mô hình, số đã định dạng Việt Nam như trên màn hình (để mô hình chép nguyên, không tự làm tròn)."""
+    """Engine table sent to the model, numbers formatted as on screen (so the model copies them instead of rounding)."""
     if df is None or not len(df):
         return ""
     from ask import vn
@@ -135,7 +137,7 @@ def _fmt_table(df: pd.DataFrame | None, n=40) -> str:
     for c in t.columns:
         if pd.api.types.is_numeric_dtype(t[c]) and not pd.api.types.is_bool_dtype(t[c]):
             t[c] = [("" if pd.isna(v) else vn(float(v), 0 if abs(float(v)) >= 1000 else 2)) for v in t[c]]
-    # phân cách « | » thay cho dấu phẩy CSV: dấu phẩy là dấu thập phân kiểu Việt Nam, để lẫn sẽ đọc sai số
+    # « | » separator instead of CSV commas: the comma is the Vietnamese decimal mark, mixing them would misread numbers
     rows = [" | ".join(map(str, t.columns))] + [" | ".join("" if pd.isna(x) else str(x) for x in r) for r in t.itertuples(index=False)]
     return "\n".join(rows)
 
@@ -144,7 +146,7 @@ _CODE = re.compile(r"\bC(\d{1,4})\b")
 
 
 def fix_codes(answer: str, ids: list[str]) -> tuple[str, list[str]]:
-    """Chuẩn hóa mã doanh nghiệp mô hình viết thiếu số 0 (C07 → C007) khi mã đầy đủ tồn tại; trả về các mã không có thật."""
+    """Normalise company ids the model wrote without leading zeros (C07 -> C007) when the full id exists; return ids that do not exist."""
     valid = set(ids)
 
     def rep(m):
@@ -155,16 +157,16 @@ def fix_codes(answer: str, ids: list[str]) -> tuple[str, list[str]]:
     return out, bad
 
 
-# ---------------- lưu key trên máy và kiểm tra kết nối ----------------
+# ---------------- store the key locally and test the connection ----------------
 def key_file() -> Path:
-    """Tệp lưu key trên máy này, NGOÀI thư mục project (không nằm trong repo). Đổi được bằng FINREPORT_KEYFILE."""
+    """Key file on this machine, OUTSIDE the project folder (never in the repo). Override with FINREPORT_KEYFILE."""
     if os.environ.get("FINREPORT_KEYFILE"):
         return Path(os.environ["FINREPORT_KEYFILE"])
     return Path(os.environ.get("LOCALAPPDATA") or Path.home()) / "FinReport" / "gemini.json"
 
 
 def load_saved() -> dict:
-    """{"key": str, "on": bool} đã lưu, hoặc {} nếu chưa có / tệp hỏng."""
+    """The stored {"key": str, "on": bool}, or {} when missing or unreadable."""
     try:
         d = json.loads(key_file().read_text(encoding="utf-8"))
         return {"key": str(d.get("key", "")).strip(), "on": bool(d.get("on", False))} if isinstance(d, dict) else {}
@@ -190,8 +192,8 @@ def forget_key() -> None:
 
 
 def check(api_key: str, models: list[str] | None = None, timeout: float = 6.0, get=None) -> dict:
-    """Kiểm tra key bằng models.get (không sinh văn bản, không tốn hạn mức hỏi đáp).
-    Trả {"ok": bool, "msg": str, "model": str, "ms": float}."""
+    """Check the key with models.get (no text generated, no Q&A quota used).
+    Returns {"ok": bool, "msg": str, "model": str, "ms": float}."""
     import requests
     get = get or requests.get
     base = os.environ.get("GEMINI_BASE_URL", BASE_URL)
@@ -221,11 +223,11 @@ class Extended:
         self.models = list(models or MODELS)
         self.timeout = timeout
         self.requests = requests
-        self.post = post or requests.post          # thay được bằng bản giả khi kiểm thử
+        self.post = post or requests.post          # replaceable by a fake in tests
         self.base = os.environ.get("GEMINI_BASE_URL", BASE_URL)
         self.system = _system(bot)
 
-    # ---------------- công cụ ----------------
+    # ---------------- tools ----------------
     def tool(self, name: str, args: dict, used: list) -> str:
         if name == "hoi_engine":
             q = str(args.get("cau_hoi", ""))[:300]
@@ -270,9 +272,9 @@ class Extended:
         from ask import vn
         return vn(v, 2) if col.endswith(("_pct", "_x")) or col == "risk_score" else vn(v, 1) if col.endswith("_days") else vn(v, 0)
 
-    # ---------------- gọi API ----------------
+    # ---------------- API calls ----------------
     def _call(self, model: str, contents: list) -> tuple[dict | None, str, bool]:
-        """Một lượt generateContent. Trả (json, lỗi, có_nên_thử_model_khác)."""
+        """One generateContent call. Returns (json, error, should_try_next_model)."""
         body = {"systemInstruction": {"parts": [{"text": self.system}]}, "contents": contents, "tools": TOOLS,
                 "generationConfig": {"temperature": 0.2, "maxOutputTokens": 2048}}
         try:
@@ -301,7 +303,7 @@ class Extended:
         return None, f"lỗi API ({r.status_code})", False
 
     def respond(self, text: str, history: list[tuple[str, str]] | None = None) -> tuple[dict | None, str]:
-        """Trả (câu trả lời, "") hoặc (None, lý do không dùng được). history: [(role, text)] các lượt trước, đã rút gọn."""
+        """Return (answer, "") or (None, reason it cannot be used). history: [(role, text)] of earlier turns, trimmed."""
         base = []
         for role, txt in (history or [])[-6:]:
             if txt:
@@ -332,12 +334,12 @@ class Extended:
                 if cand.get("finishReason") in ("SAFETY", "PROHIBITED_CONTENT", "BLOCKLIST", "RECITATION"):
                     return None, "mô hình từ chối trả lời câu này", False
                 break
-            contents.append({"role": "model", "parts": parts})       # giữ nguyên (kể cả thoughtSignature) như API yêu cầu
+            contents.append({"role": "model", "parts": parts})       # kept as is (including thoughtSignature), as the API requires
             resp = []
             for fc in calls:
                 try:
                     out = self.tool(fc.get("name", ""), dict(fc.get("args") or {}), used)
-                except Exception as ex:  # noqa: BLE001 - lỗi công cụ trả về cho mô hình, không làm dừng app
+                except Exception as ex:  # noqa: BLE001 - tool errors go back to the model, they must not stop the app
                     out = f"Lỗi: {ex}"
                 fr = {"name": fc.get("name", ""), "response": {"result": out}}
                 if fc.get("id"):
@@ -349,8 +351,8 @@ class Extended:
         answer = "\n".join(p.get("text", "") for p in parts if "text" in p and not p.get("thought")).strip()
         if not answer:
             return None, "mô hình không trả lời", False
-        # number-guard: nguồn hợp lệ = lịch sử + câu hỏi (trước lượt này) + kết quả công cụ lượt này + lời dặn hệ thống.
-        # Chữ mô hình tự viết trong lượt này KHÔNG được tính là nguồn (tránh số bịa tự hợp thức hóa).
+        # number-guard: valid sources = history + question (before this turn) + this turn's tool results + system prompt.
+        # Text the model wrote itself in this turn does NOT count as a source (so an invented number cannot validate itself).
         srcs = [p["text"] for c in contents[:n0] for p in c["parts"] if "text" in p]
         srcs += [str(p["functionResponse"]["response"].get("result", "")) for c in contents[n0:] for p in c["parts"]
                  if "functionResponse" in p]

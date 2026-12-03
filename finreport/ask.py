@@ -1,8 +1,8 @@
-"""Hỏi đáp gõ tự do trên giao diện.
+"""Free-text Q&A box in the UI.
 
-Câu hỏi tiếng Việt bất kỳ được nhận diện bằng luật (mã/tên/mã chứng khoán doanh nghiệp, năm, chỉ tiêu, từ khóa ý định)
-rồi trả lời từ bảng chỉ tiêu đã Verify và kết quả cảnh báo của engine. Không dùng mô hình ngôn ngữ, không tự sinh số.
-Câu không ghi năm dùng năm gần nhất và ghi rõ điều đó trong câu trả lời.
+Any Vietnamese question is parsed by rules (company id/name/ticker, year, metric, intent keywords) and answered from the
+verified metric table and the engine's alerts. No language model is used and no number is generated.
+A question without a year uses the latest year and says so in the answer.
 """
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ import pandas as pd
 import metrics as M
 from qa import METRIC_PATTERNS, QUANTITY_PATTERNS, QAEngine, detect_metric, detect_quantities, norm
 
-# 11 chỉ tiêu trong 18 chỉ tiêu của template, dùng cho tổng quan và so sánh: (cột, nhãn, chiều tốt: +1 cao hơn tốt, -1 thấp hơn tốt)
+# 11 of the template's 18 metrics, used for overviews and comparisons: (column, label, good direction: +1 higher is better, -1 lower is better)
 KEY_METRICS = [
     ("revenue_growth_pct", "Tăng trưởng doanh thu", +1), ("gross_margin_pct", "Biên lợi nhuận gộp", +1),
     ("net_margin_pct", "Biên lợi nhuận ròng", +1), ("roe_pct", "ROE", +1),
@@ -54,7 +54,7 @@ W_HEALTHY = r"lanh manh nhat|khoe nhat|tot nhat|on dinh nhat|manh nhat|an toan n
 W_CHANGE = r"thay doi|bao nhieu diem|tang hay giam|tang giam"
 W_GROWTH = r"tang truong|growth|tang bao nhieu phan tram"
 
-# Cách gọi khác của cùng một chỉ tiêu -> cách gọi engine nhận (trên chữ đã bỏ dấu)
+# Synonyms of a metric -> the wording the engine recognises (on accent-free text)
 SYNONYMS = [
     (r"ky thu tien( binh quan)?|so ngay phai thu|thoi gian thu tien|vong thu tien", "dso"),
     (r"so ngay luu kho|ky luu kho|thoi gian ton kho|so ngay hang ton kho", "so ngay ton kho"),
@@ -75,19 +75,19 @@ SYNONYMS = [
     (r"lai rong|loi nhuan rong(?! bien)", "loi nhuan sau thue"),
     (r"loi nhuan(?! (gop|hoat dong|tu hoat dong|sau thue|truoc thue|tren|thuan|rong))", "loi nhuan sau thue"),
 ]
-# Điều kiện tỷ lệ chen giữa hai vế ("nợ vay trên 40% tổng tài sản"): viết lại thành chỉ tiêu tỷ lệ + điều kiện,
-# nếu không "nợ vay" bị hiểu là số tiền và "40%" thành 40 triệu VND (11/11/2026)
+# A ratio condition split across the sentence ("nợ vay trên 40% tổng tài sản" = debt above 40 % of total assets) is
+# rewritten as the ratio metric plus a condition; otherwise "nợ vay" reads as an amount and "40%" as VND 40 mn (11/11/2026)
 _OP = r"(tren|duoi|vuot qua|vuot|lon hon|nho hon|cao hon|thap hon|it hon|nhieu hon)"
 RATIO_REWRITE = [
     (r"\bno( vay)? " + _OP + r" (\d+(?:[.,]\d+)?) ?% (cua |so voi |tren )?(tong )?tai san\b", r"no vay / tong tai san \2 \3%"),
     (r"\bno( vay)? " + _OP + r" (\d+(?:[.,]\d+)?) ?% (cua |so voi |tren )?(tong )?von chu( so huu)?\b",
      lambda m: f"no vay / von chu {m.group(2)} {float(m.group(3).replace(',', '.')) / 100:g} lan"),
 ]
-# Cụm từ hay gặp trong câu hỏi, dùng làm đích sửa lỗi gõ (ngoài các cụm lấy từ luật nhận diện)
+# Common phrases in questions, used as typo-correction targets (besides the phrases taken from the parsing rules)
 EXTRA_PHRASES = ["tai chinh", "tinh hinh", "doanh nghiep", "cong ty", "so sanh", "rui ro", "doanh thu", "loi nhuan",
                  "qua cac nam", "toan nganh", "hang ton kho", "phai thu", "dong tien", "tang truong", "suc khoe", "ty suat"]
 PREFIX_PHRASES = {"inventor"}
-# Trường gốc trong bộ dữ liệu hay được hỏi trực tiếp (cụm từ, trường, tệp, nhãn); xét sau 18 chỉ tiêu, trước đại lượng chung
+# Raw dataset fields people ask about directly (phrase, field, file, label); checked after the 18 metrics, before generic amounts
 RAW_FIELDS = [
     (r"tien mat|tien va tuong duong tien|tien va cac khoan tuong duong", "cash_and_cash_equivalents_vnd_mn", "balance_sheet.csv", "Tiền và tương đương tiền"),
     (r"(no )?vay ngan han|no vay ngan han", "short_term_debt_vnd_mn", "balance_sheet.csv", "Vay ngắn hạn"),
@@ -121,11 +121,11 @@ W_WHY = r"vi sao|tai sao|giai thich|ly do|co van de|van de gi|nguy co|bat thuong
 W_IMPROVE = r"cai thien|tien bo|tot len|khoi sac"
 W_WORSEN = r"xau di|di xuong|suy yeu|te di"
 W_ADVICE = r"(nen|co nen) (dau tu|mua|ban|rot von|cho vay)|nen cho (\w+ ){1,3}vay|dau tu vao (cong ty|doanh nghiep) nao|de (dau tu|mua|cho vay|rot von)|khuyen nghi|mua co phieu"
-W_NODATA = r"\bceo\b|giam doc|chu tich|lanh dao|nhan su|so nhan vien|gia co phieu|thi gia|von hoa|\bebitda\b|\beps\b|\bp/?e\b"   # luật gốc cố ý khớp tiền tố (inventory, inventories): không coi là lỗi gõ
+W_NODATA = r"\bceo\b|giam doc|chu tich|lanh dao|nhan su|so nhan vien|gia co phieu|thi gia|von hoa|\bebitda\b|\beps\b|\bp/?e\b"   # the base rules match prefixes on purpose (inventory, inventories): not treated as typos
 
 
 def _dist(a: str, b: str) -> int:
-    """Khoảng cách Damerau–Levenshtein (thêm, bớt, thay, đảo hai ký tự liền nhau)."""
+    """Damerau-Levenshtein distance (insert, delete, substitute, swap two adjacent characters)."""
     d = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]
     for i in range(len(a) + 1):
         d[i][0] = i
@@ -144,7 +144,7 @@ _CONFUSE = [set("drgv"), set("sx"), set("ln"), set("ck"), set("ct")]
 
 
 def _word_ok(u: str, v: str) -> bool:
-    """Từng chữ trong cụm: sai tối đa 1 ký tự và chữ cái đầu khớp (hoặc là cặp hay gõ lẫn: d/r/gi/v, s/x, l/n, c/k, c/t... )."""
+    """Each word of the phrase: at most 1 character off and the first letter matches (or is a commonly confused pair: d/r/gi/v, s/x, l/n, c/k, c/t...)."""
     if u == v:
         return True
     if _dist(u, v) > 1:
@@ -165,7 +165,7 @@ def _phrases_from(patterns) -> list[str]:
 
 
 def reason_parts(text: str) -> list[str]:
-    """alert_reason của engine -> các ý tiếng Việt (giữ nội dung, đổi cách viết số sang kiểu Việt Nam)."""
+    """Engine alert_reason -> Vietnamese bullet points (same content, numbers rewritten in Vietnamese format)."""
     body = re.sub(r"^[A-Z_]+ \([A-Z]+\): ", "", str(text)).rstrip(".")
     parts, depth, cur = [], 0, ""
     for ch in body:
@@ -232,10 +232,10 @@ class Asker:
         ph = list(self.alias) + EXTRA_PHRASES + _phrases_from(pats)
         self.phrases = sorted({p for p in ph if len(p.replace(" ", "")) >= 5}, key=lambda p: -len(p))
 
-    # ---------------- nhận diện ----------------
+    # ---------------- parsing ----------------
     def fix_typos(self, t: str):
-        """Sửa lỗi gõ trên câu đã bỏ dấu: một cụm chữ chỉ được sửa khi gần như trùng khớp một cụm đã biết
-        (tên doanh nghiệp, tên chỉ tiêu, từ khóa). Trả về câu đã sửa và danh sách (chữ gốc, chữ sửa)."""
+        """Fix typos on the accent-free question: a phrase is corrected only when it almost matches a known phrase
+        (company name, metric name, keyword). Returns the corrected question and a list of (original, corrected)."""
         for pat, rep in RATIO_REWRITE:
             t = re.sub(pat, rep, t)
         for pat, rep in SYNONYMS:
@@ -247,7 +247,7 @@ class Asker:
         while i < len(words):
             done = False
             exact = next((k for k in range(maxn, 0, -1) if " ".join(words[i:i + k]) in known and len(words[i:i + k]) == k), 0)
-            if exact:   # cụm đúng chính tả: giữ nguyên, không để phần đuôi của nó bị sửa nhầm
+            if exact:   # correctly spelled phrase: keep it, so its tail is not 'corrected' by mistake
                 out.extend(words[i:i + exact]); i += exact
                 continue
             if not re.search(r"\d", words[i]):
@@ -318,7 +318,7 @@ class Asker:
     def name(self, c):
         return f"{c} ({self.eng.names[c]})"
 
-    # ---------------- trả lời ----------------
+    # ---------------- answering ----------------
     def ask(self, text: str) -> dict:
         t0 = norm(text)
         if not t0.strip():
@@ -361,7 +361,7 @@ class Asker:
         trend = bool(re.search(W_TREND, t)) or (len(yrs) >= 2 and not re.search(W_CHANGE, t) and len(cids) <= 1 and col is not None
                                                  and not re.search(W_GROWTH, t))
 
-        # ngoài phạm vi dữ liệu
+        # outside the dataset's scope
         if re.search(W_ADVICE, t):
             if len(cids) == 1:
                 r = self.overview(cids[0], y, note)
@@ -393,7 +393,7 @@ class Asker:
             if trend:
                 return self.trend(cid, col, yrs, note)
             return self.single(cid, text, t, mtr, qty, yrs, y, note)
-        # không có doanh nghiệp
+        # no company mentioned
         if re.search(r"so sanh|\bvs\b|\bso voi\b", t) and not col:
             return self.need_names(note)
         loss = bool(re.search(r"(?<!\w)lỗ(?!\w)", original.lower()) or re.search(r"\b(bi lo|thua lo|lam an lo|lo rong)\b", t))
@@ -408,11 +408,11 @@ class Asker:
             return self.growth_ranking(col, y, down=bool(re.search(r"giam", t)), note=note)
         if loss and (col is None or col == "net_income_vnd_mn"):
             return self.filter_list("net_income_vnd_mn", y, "<", 0.0, note)
-        if ni_s == ">" and not cfo_s and (col is None or col == "net_income_vnd_mn"):   # "bao nhiêu doanh nghiệp có lãi"
+        if ni_s == ">" and not cfo_s and (col is None or col == "net_income_vnd_mn"):   # "bao nhiêu doanh nghiệp có lãi" (how many companies are profitable)
             return self.filter_list("net_income_vnd_mn", y, ">", 0.0, note)
         if col and (cm or re.search(r"\bam\b|duoi 0", t)):
             if cm and cm.group(3) == "%" and col.endswith("_vnd_mn"):
-                # điều kiện theo % nhưng chỉ tiêu là số tiền: không đoán, hỏi lại thay vì lọc sai
+                # condition in % but the metric is an amount: do not guess, ask back instead of filtering wrongly
                 return self.help(f"Điều kiện tính theo % nhưng «{LABEL.get(col, col)}» là số tiền (triệu VND). Hãy hỏi theo "
                                  "tỷ lệ, ví dụ «doanh nghiệp nào có nợ vay / tổng tài sản trên 40%».")
             if cm:
@@ -439,7 +439,7 @@ class Asker:
             return self.industry_overview(y, note)
         return self.help("Chưa nhận ra doanh nghiệp, chỉ tiêu hay nội dung cần hỏi.")
 
-    # ----- ngoài phạm vi -----
+    # ----- out of scope -----
     def out_of_scope(self, title, lines, table=None, note=None):
         return {"intent": "OUT_OF_SCOPE", "title": title, "lines": lines, "table": table, "notes": note or [], "sources": "",
                 "confidence": 0.0}
@@ -477,7 +477,7 @@ class Asker:
         return {"intent": "COMPANY_PROFILE", "title": f"Thông tin {self.name(cid)}", "lines": [], "table": pd.DataFrame(rows),
                 "notes": note, "sources": "nguồn: company_info.csv, financial_notes.csv", "confidence": 0.98}
 
-    # ----- lọc, đếm, thay đổi -----
+    # ----- filter, count, change -----
     def filter_list(self, col, y, op, x, note):
         sub = self.m[self.m.fiscal_year == y][list(dict.fromkeys(["company_id", col, "net_income_vnd_mn"]))].dropna(subset=[col])
         if col == "cfo_to_net_income_x":
@@ -592,7 +592,7 @@ class Asker:
                           "• Doanh nghiệp nào rủi ro nhất năm 2025 · ROE cao nhất năm 2024"],
                 "table": None, "notes": [], "sources": "", "confidence": 0.0}
 
-    # ----- một doanh nghiệp -----
+    # ----- one company -----
     def overview(self, cid, y, note, focus=None, t=""):
         r, o = self.row(cid, y), self.orow(cid, y)
         rows = []
@@ -712,7 +712,7 @@ class Asker:
                 "sources": "nguồn: " + ", ".join(dict.fromkeys(x.split(":")[0] for x in M.FORMULAS[col][1])) if col in M.FORMULAS else "",
                 "confidence": 0.95}
 
-    # ----- nhiều doanh nghiệp -----
+    # ----- several companies -----
     def better(self, col, a, b, ra, rb):
         if col == "cfo_to_net_income_x":
             na, nb = ra.net_income_vnd_mn <= 0, rb.net_income_vnd_mn <= 0
@@ -805,7 +805,7 @@ class Asker:
                 "lines": lines, "table": pd.DataFrame(rows), "notes": note,
                 "sources": "nguồn: " + (", ".join(x for x in f[1]) if f else col), "confidence": 0.95}
 
-    # ----- toàn ngành -----
+    # ----- whole industry -----
     def ranking(self, col, y, low, t, note):
         sub = self.m[self.m.fiscal_year == y][list(dict.fromkeys(["company_id", col, "net_income_vnd_mn"]))].copy()
         if col == "cfo_to_net_income_x":

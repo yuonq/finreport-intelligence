@@ -1,7 +1,7 @@
-"""Hướng dẫn sử dụng app cho trợ lý hỏi đáp (một nguồn duy nhất: bot luật offline và trợ lý mở rộng đều đọc từ đây).
+"""In-app user guide for the Q&A assistants (single source: the offline rule bot and the extended assistant both read it).
 
-Mỗi chủ đề: (khóa, mẫu nhận diện trên câu đã chuẩn hóa không dấu, tiêu đề, các bước). Tên nút/tab ghi đúng như trên giao diện.
-Sửa giao diện thì sửa luôn ở đây.
+Each topic: (key, pattern matched on the normalised accent-free question, title, steps). Button and tab names are written
+exactly as in the UI (Vietnamese), so update this file whenever the UI changes.
 """
 from __future__ import annotations
 
@@ -93,7 +93,7 @@ TOPICS = [
 
 
 def as_text() -> str:
-    """Toàn bộ hướng dẫn dạng văn bản (đưa vào lời dặn hệ thống của trợ lý mở rộng)."""
+    """The whole guide as plain text (added to the extended assistant's system prompt)."""
     out = []
     for _, _, title, steps in TOPICS:
         out.append(f"## {title}\n" + "\n".join(f"- {s}" for s in steps))

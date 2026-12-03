@@ -1,7 +1,7 @@
-"""FinReport Intelligence - Numerical QA engine (rule-based semantic parser, không hard-code question_id).
+"""FinReport Intelligence - Numerical QA engine (rule-based semantic parser, no hard-coded question_id).
 
-Mỗi câu hỏi: parse (question_type + text + metadata target/source) -> intent -> tính từ bảng chỉ tiêu
-đã kiểm chứng -> answer + evidence (file/field/kỳ) + explanation + confidence.
+Each question: parse (question_type + text + target/source metadata) -> intent -> compute from the verified metric
+table -> answer + evidence (file/field/period) + explanation + confidence.
 Usage: python -I qa.py <datapack_dir> <questions.csv> <out_csv> [answer_key.csv]
 """
 from __future__ import annotations
@@ -24,10 +24,10 @@ MODEL_NAME = "FinReport-QA-RuleParser-v1.0"
 def norm(t: str) -> str:
     t = str(t).lower().replace("đ", "d")
     t = unicodedata.normalize("NFD", t)
-    return "".join(ch for ch in t if unicodedata.category(ch) != "Mn")   # bỏ dấu tiếng Việt
+    return "".join(ch for ch in t if unicodedata.category(ch) != "Mn")   # strip Vietnamese accents
 
 
-# Ratio/metric intents (thứ tự quan trọng: cụm dài trước)
+# Ratio/metric intents (order matters: longer phrases first)
 METRIC_PATTERNS = [
     (r"cfo\s*/\s*(net income|loi nhuan|lnst)", "cfo_to_net_income_x"),
     (r"cfo margin|bien (dong tien|cfo)", "cfo_margin_pct"),
@@ -46,7 +46,7 @@ METRIC_PATTERNS = [
     (r"\bdpo\b|so ngay tra tien", "dpo_days"),
     (r"working capital|von luu dong", "working_capital_vnd_mn"),
 ]
-# Đại lượng gốc cho tăng trưởng / so sánh (field, file)
+# Raw amounts for growth / comparison (field, file)
 QUANTITY_PATTERNS = [
     (r"tong no vay|no vay|total debt", ("total_debt_vnd_mn", "balance_sheet.csv", "short_term_debt_vnd_mn;long_term_debt_vnd_mn")),
     (r"phai thu|receivable", ("accounts_receivable_vnd_mn", "balance_sheet.csv", "accounts_receivable_vnd_mn")),
@@ -121,7 +121,7 @@ class QAEngine:
 
     def metric_for(self, q):
         mtr = detect_metric(q.question_text_vi)
-        if mtr is None and isinstance(q.source_fields, str):   # suy ra từ tổ hợp trường nguồn
+        if mtr is None and isinstance(q.source_fields, str):   # inferred from the combination of source fields
             sf = set(q.source_fields.split(";"))
             for k, (fields, _) in METRIC_SOURCES.items():
                 if {f.split(":")[1] for f in fields} == sf:
@@ -285,7 +285,7 @@ if __name__ == "__main__":
         t1 = time.perf_counter()
         try:
             ans, f, fl, ex, cf = eng.answer(q)
-        except Exception as e:   # không bỏ trống: ghi nhận lỗi, confidence thấp -> chuyển human review
+        except Exception as e:   # never leave blank: record the error, low confidence -> human review
             ans, f, fl, ex, cf = "", q.source_files, q.source_fields, f"Không parse được câu hỏi ({e}); cần analyst xem.", 0.0
         rows.append({"question_id": q.question_id, "answer": ans, "evidence_source_files": f,
                      "evidence_source_fields": fl, "explanation": ex, "confidence": cf, "model_name": MODEL_NAME,

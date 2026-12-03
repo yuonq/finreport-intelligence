@@ -29,7 +29,7 @@ cmp_.to_csv(outdir / "calc_accuracy_detail.csv", index=False, encoding="utf-8-si
 v = M.validate(raw)
 K["integrity_checks_pass"] = f"{(v.status == 'PASS').sum()}/{len(v)}"
 
-# ---- 2. Pipeline output vs labels (in-sample: ngưỡng hiệu chỉnh trên chính 18 nhãn này)
+# ---- 2. Pipeline output vs labels (in-sample: thresholds were tuned on these same 18 labels)
 out, audit, validation, f, s, comp, total_ms = P.run(root)
 K["pipeline_total_ms_60_rows"] = round(total_ms, 1)
 K["pipeline_mean_ms_per_company_year"] = round(out.processing_time_ms.mean(), 2)
@@ -38,10 +38,10 @@ ae = KP.alert_eval(out, f, lab)
 K["labels_n"] = ae["labels_n"]
 K["ours"] = ae["ours"]
 
-# ---- 3. Baselines đơn giản để so sánh: B-DT, B0, B1
+# ---- 3. Simple baselines for comparison: B-DT, B0, B1
 K["baselines"] = ae["baselines"]
 
-# ---- 4. Early warning: năm đầu tiên hệ thống cảnh báo (>=MEDIUM) vs năm đầu tiên nhãn HIGH/CRITICAL công khai
+# ---- 4. Early warning: first year the system alerts (>= MEDIUM) vs first year labelled HIGH/CRITICAL
 ew = []
 for cid, d in out.groupby("company_id"):
     flag = d[d.predicted_severity.map(SEV) >= 1].fiscal_year.min()
@@ -58,7 +58,7 @@ K["evidence_traceability"] = {
     "alerts_with_evidence_fields": f"{out.evidence_fields.notna().sum()}/{len(out)}",
     "evidence_refs_resolvable": None,
 }
-# kiểm tra mọi file:field trong evidence tồn tại thật trong bộ dữ liệu
+# check that every file:field in the evidence really exists in the dataset
 cols = {M.FILES[k]: set(v.columns) for k, v in raw.items()}
 bad, total = 0, 0
 for e in out.evidence_fields:

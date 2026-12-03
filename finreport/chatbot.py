@@ -1,16 +1,16 @@
-"""Chatbot hỏi đáp số liệu (bọc ngoài ask.Asker, không thay đổi Asker).
+"""Conversational Q&A over the figures (wraps ask.Asker without changing it).
 
-Thêm so với ô hỏi một câu:
-- Nhớ ngữ cảnh hội thoại: doanh nghiệp, chỉ tiêu, năm của câu trước ("còn năm 2023 thì sao?", "so với C001?",
-  "vì sao?", "của C005?").
-- Loại câu trả lời mới: chào hỏi và giới thiệu khả năng; định nghĩa và ý nghĩa chỉ tiêu; ngưỡng cảnh báo của engine;
-  danh sách doanh nghiệp; điểm mạnh và điểm yếu; tín hiệu engine bật; gợi ý cải thiện kèm số tiền giải phóng khi đưa
-  DSO và số ngày tồn kho về trung vị ngành; what-if vốn lưu động gõ bằng lời ("nếu C012 giảm DSO xuống 60 ngày").
-- Gợi ý câu hỏi tiếp theo sau mỗi câu trả lời.
+On top of the single-question box:
+- Remembers the conversation context: company, metric and year of the previous question ("còn năm 2023 thì sao?",
+  "so với C001?", "vì sao?", "của C005?").
+- New answer types: greeting and capabilities; metric definitions and meaning; engine alert thresholds; company list;
+  strengths and weaknesses; signals the engine raised; improvement hints with the cash released by bringing DSO and
+  inventory days to the industry median; working-capital what-if typed in words ("nếu C012 giảm DSO xuống 60 ngày").
+- Suggested follow-up questions after every answer.
 
-Vẫn tất định, chạy offline, không dùng mô hình ngôn ngữ: mọi con số lấy từ bảng chỉ tiêu đã Verify, kết quả engine
-và ngưỡng khai báo trong signals.TH. Trạng thái hội thoại (ctx) do giao diện giữ và truyền vào, nên một đối tượng
-ChatBot dùng chung được cho nhiều phiên.
+Still deterministic, offline and free of language models: every number comes from the verified metric table, the engine
+output and the thresholds declared in signals.TH. The conversation state (ctx) is kept by the UI and passed in, so one
+ChatBot object can serve many sessions.
 """
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ import signals as S
 from ask import (DIRECTION, HEALTH_VI, KEY_METRICS, LABEL, RAW_FIELDS, SEV_VI, Asker, fmt, reason_text, vn)
 from qa import detect_metric, detect_quantities, norm
 
-# ---- ý nghĩa chỉ tiêu (giải thích cho người không chuyên)
+# ---- what each metric means (plain-language explanation)
 MEANING = {
     "revenue_growth_pct": "Tốc độ tăng doanh thu so với năm trước.",
     "gross_margin_pct": "Phần doanh thu còn lại sau giá vốn hàng bán; phản ánh khả năng định giá và kiểm soát chi phí sản xuất.",
@@ -54,7 +54,7 @@ def _n(v, d=1):
     return vn(abs(v), d)
 
 
-# ---- ngưỡng của engine theo chỉ tiêu: (khóa TH, mô tả; {v} là giá trị tuyệt đối của ngưỡng)
+# ---- engine thresholds per metric: (TH key, description; {v} is the threshold's absolute value)
 THRESH = {
     "gross_margin_pct": [("gm_d1", "Biên gộp giảm từ {v} điểm % trong 1 năm → tín hiệu GM_DECLINE"),
                          ("gm_d2", "hoặc giảm từ {v} điểm % trong 2 năm → GM_DECLINE"),
@@ -85,7 +85,7 @@ THRESH = {
 THRESH["debt_to_equity_x"] = THRESH["debt_to_assets_pct"]
 THRESH["roe_pct"] = THRESH["net_margin_pct"]
 
-# ---- gợi ý quản trị khi một chỉ tiêu kém hơn trung vị ngành
+# ---- management hints when a metric is worse than the industry median
 ACTIONS = {
     "dso_days": "Siết chính sách bán chịu: rút ngắn hạn thanh toán, chiết khấu khi trả sớm, theo dõi tuổi nợ và thu hồi các khoản quá hạn.",
     "inventory_days": "Giảm tồn kho: xử lý hàng chậm luân chuyển, đặt hàng theo nhu cầu thực, rà soát kế hoạch sản xuất.",
@@ -100,7 +100,7 @@ ACTIONS = {
     "revenue_growth_pct": "Tìm động lực tăng trưởng có lãi: mở kênh bán, sản phẩm mới; tránh tăng doanh thu bằng cách nới bán chịu.",
 }
 
-# cách gọi chắc chắn được nhận diện của từng chỉ tiêu (dùng khi điền ngữ cảnh vào câu hỏi tiếp theo)
+# a wording of each metric that is sure to be recognised (used when filling context into a follow-up question)
 ALIAS = {"dso_days": "DSO", "inventory_days": "số ngày tồn kho", "cfo_to_net_income_x": "CFO/LNST",
          "interest_coverage_x": "ICR", "debt_to_assets_pct": "nợ vay / tổng tài sản", "roe_pct": "ROE", "roa_pct": "ROA",
          "current_ratio_x": "current ratio", "free_cash_flow_vnd_mn": "free cash flow", "dpo_days": "DPO"}
@@ -116,15 +116,15 @@ W_WHATIF = r"\bneu\b|gia su|gia dinh|what if|whatif|mo phong"
 W_INDUSTRY = r"doanh nghiep nao|cong ty nao|toan nganh|ca nganh|cac doanh nghiep|tat ca|nhung doanh nghiep|bao nhieu doanh nghiep|" \
              r"cao nhat|thap nhat|xep hang|rui ro nhat|lanh manh nhat|danh sach|trung vi nganh|binh quan nganh|trung binh nganh"
 W_FOLLOW = r"^con\b|thi sao|the con|\bcon .*(thi sao|nua)|nua khong|^vay\b|^the\b|nam truoc|nam ngoai|qua cac nam|xu huong|ra sao$"
-# câu hỏi về chính hệ thống ("có dùng AI không?", "số liệu lấy từ đâu?"); không bắt chữ "ai" đứng riêng vì "ai" còn nghĩa là "người nào"
+# questions about the system itself ("có dùng AI không?", "số liệu lấy từ đâu?"); a bare "ai" is not matched because it also means "who"
 W_ABOUT = r"(dung|su dung|ung dung|cong nghe|co phai) (ai|tri tue nhan tao|mo hinh ngon ngu|llm|chatgpt|gpt)\b|tri tue nhan tao|" \
           r"mo hinh ngon ngu|\bllm\b|chatgpt|(he thong|ban|app|ung dung) hoat dong (the nao|ra sao|nhu the nao)|" \
           r"(so lieu|du lieu|con so) (lay )?tu dau|lam sao (biet|dam bao)|co chinh xac khong|co dang tin"
-# câu đòi kết luận pháp lý/tồn tại: trả lời kèm câu giới hạn
+# questions asking for a legal or going-concern verdict: answer with a limitation note
 W_VERDICT = r"gian lan|lua dao|lam gia|thao tung|pha san|vo no|vi pham"
-# câu đòi khuyến nghị cho vay/đầu tư: vẫn trả lời bằng số liệu, kèm câu giới hạn
+# questions asking for a lending/investment recommendation: still answer with figures, plus a limitation note
 W_ADVICE = r"cho vay|cap tin dung|giai ngan|nen dau tu|co nen dau tu|mua co phieu|ban co phieu|rot von"
-# câu hỏi thường gặp về phương pháp
+# frequently asked questions about the method
 W_TRUST = r"lam sao .{0,30}(biet|dam bao|kiem tra)|(so lieu|du lieu|ket qua|con so|tinh toan) .{0,15}(dung|chinh xac) (khong|chua)|" \
           r"do chinh xac|sai so|co the sai|co sai khong|co bao gio sai|tin (tuong )?duoc khong|kiem chung (the nao|ra sao|nhu the nao)"
 W_MEDIAN = r"trung vi .{0,40}(trung binh|binh quan)|(trung binh|binh quan) .{0,40}trung vi|(vi sao|tai sao|sao lai) .{0,25}trung vi"
@@ -145,7 +145,7 @@ W_OFFTOPIC = r"thoi tiet|bong da|the thao|am nhac|bai hat|phim\b|nau an|mon an|g
              r"chung khoan hom nay|ty gia|du lich|tinh yeu|ke chuyen|lam tho|viet tho"
 W_SECTOR = r"thuoc nganh|nganh gi|linh vuc gi|kinh doanh gi|san xuat gi|hoat dong trong (nganh|linh vuc)"
 
-# câu mẫu dùng cho gợi ý «Có phải bạn muốn hỏi…» khi chưa nhận ra câu hỏi ({c}: doanh nghiệp, {y}: năm)
+# example questions for the «Có phải bạn muốn hỏi…» (did you mean…) hint when a question is not recognised ({c}: company, {y}: year)
 BANK = ["Tình hình tài chính {c}", "Điểm mạnh và điểm yếu của {c}", "{c} nên làm gì để cải thiện?",
         "Engine bật những tín hiệu nào cho {c}?", "Nếu {c} đưa DSO về trung vị ngành thì sao?", "DSO của {c} năm {y}",
         "ROE của {c} qua các năm", "Doanh thu của {c} năm {y}", "Lợi nhuận sau thuế của {c} năm {y}",
@@ -172,7 +172,7 @@ class ChatBot:
                     self.phrase[col] = cand
                     break
 
-    # ---------------- tiện ích ----------------
+    # ---------------- helpers ----------------
     def normalize(self, text: str) -> str:
         t0 = norm(text)
         t1 = re.sub(r"\s*/\s*", " / ", re.sub(r"[^\w/%.,\s]|(?<!\d)[.,]|[.,](?!\d)", " ", t0))
@@ -205,19 +205,19 @@ class ChatBot:
         return {"intent": intent, "title": title, "lines": lines or [], "table": table, "notes": notes or [],
                 "sources": sources, "confidence": conf}
 
-    # ---------------- điều phối ----------------
+    # ---------------- dispatch ----------------
     def respond(self, text: str, ctx: dict | None = None) -> tuple[dict, dict]:
-        """Trả lời một câu trong hội thoại. ctx: {"cids", "col", "year"} của câu trước. Trả về (câu trả lời, ctx mới)."""
+        """Answer one turn. ctx: {"cids", "col", "year"} of the previous question. Returns (answer, new ctx)."""
         a, new = self._respond(text, ctx)
         t = self.normalize(text or "")
-        # câu hỏi về gian lận/phá sản: nói rõ giới hạn trước khi đưa tín hiệu rủi ro
+        # fraud/bankruptcy questions: state the limitation before giving the risk signals
         if re.search(W_VERDICT, t) and a.get("intent") not in ("HELP", "OUT_OF_SCOPE"):
             a["lines"] = ["Hệ thống không kết luận gian lận, phá sản hay vi phạm; dưới đây là tín hiệu rủi ro tài chính từ số liệu "
                           "để người phân tích xem xét."] + list(a.get("lines") or [])
         elif re.search(W_ADVICE, t) and a.get("intent") not in ("HELP", "OUT_OF_SCOPE", "OUT_OF_SCOPE_ADVICE"):
             a["lines"] = ["Hệ thống không đưa khuyến nghị cho vay hay đầu tư; dưới đây là sức khỏe tài chính từ số liệu để người "
                           "phân tích tự đánh giá."] + list(a.get("lines") or [])
-        # chưa nhận ra câu hỏi: gợi ý các câu gần nhất mà trợ lý trả lời được, thay vì chỉ báo «chưa nhận ra»
+        # question not recognised: suggest the closest questions the assistant can answer instead of a bare «not recognised»
         if a.get("intent") == "HELP" and (text or "").strip():
             near = self.closest(t, (ctx or {}).get("cids") or [])
             a["lines"] = ["Có phải bạn muốn hỏi một trong các câu dưới đây? Bấm vào gợi ý để hỏi ngay."] + list(a.get("lines") or [])
@@ -226,7 +226,7 @@ class ChatBot:
         return a, new
 
     def closest(self, t: str, cids: list) -> list[str]:
-        """3 câu mẫu gần câu hỏi nhất (trùng từ khóa đã chuẩn hóa, có trọng số theo độ hiếm của từ), điền doanh nghiệp/năm."""
+        """The 3 example questions closest to the input (shared normalised keywords weighted by rarity), with company/year filled in."""
         import difflib
         c = (self.a.companies(t, t) or cids or [self.a.out[self.a.out.fiscal_year == self.years[-1]]
                                                  .sort_values("priority_rank").company_id.iloc[0]])[0]
@@ -243,7 +243,7 @@ class ChatBot:
             hit = sum(1.0 / df.get(w, 1) for w in words & sw)
             scored.append((hit + 0.3 * difflib.SequenceMatcher(None, t, ns).ratio(), -i, s))
         scored.sort(reverse=True)
-        if scored[0][0] < 0.35:   # không giống câu nào: gợi ý các câu tiêu biểu
+        if scored[0][0] < 0.35:   # nothing similar: suggest typical questions
             return [cands[0], cands[13], cands[24]]
         return [s for *_, s in scored[:3]]
 
@@ -258,23 +258,23 @@ class ChatBot:
         if r is not None:
             return r
 
-        # "So sánh C005 và C007" không nêu chỉ tiêu -> so sánh tổng thể (thay vì tự chọn một chỉ tiêu)
+        # "So sánh C005 và C007" with no metric -> overall comparison (instead of picking a metric)
         if len(cids) >= 2 and col is None and re.search(r"so sanh|\bvs\b|doi chieu", t) \
                 and not re.search(r"tinh hinh|tong quan|suc khoe", t):
             return self._respond("So sánh tình hình tài chính " + " và ".join(cids[:4]) +
                                  (f" năm {yrs[-1]}" if yrs else ""), ctx)
-        # "điểm rủi ro tính thế nào?" -> giải thích công thức risk_score của engine
+        # "điểm rủi ro tính thế nào?" (how is the risk score computed) -> explain the engine's risk_score formula
         if not cids and re.search(r"diem rui ro|risk score|risk_score|muc canh bao", t) \
                 and re.search(W_DEFINE + r"|giai thich|tinh (ra )?sao|xep muc", t):
             return self.finish(self.risk_score_def(), ctx, ctx.get("cids", []), None, [])
-        # "tồn kho của C004 tăng bao nhiêu?" -> mức thay đổi so với năm trước (không phải số dư)
+        # "tồn kho của C004 tăng bao nhiêu?" (how much did inventory grow) -> change vs prior year, not the balance
         if len(cids) == 1 and col and len(yrs) <= 1 and re.search(r"(tang|giam) (them )?bao nhieu|thay doi bao nhieu", t) \
                 and not re.search(r"phan tram|%", t):
             y1 = yrs[-1] if yrs else self.years[-1]
             r = self.change_value(cids[0], col, y1)
             if r is not None:
                 return self.finish(r, ctx, cids, col, [y1])
-        # "tóm tắt ngành", "ngành thế nào?" -> tổng quan toàn ngành (không lấy doanh nghiệp của câu trước)
+        # "tóm tắt ngành", "ngành thế nào?" -> industry overview (do not reuse the previous company)
         if not cids and col is None and re.search(r"\bnganh\b", t) and not re.search(W_INDUSTRY, t) \
                 and re.search(r"tom tat|tinh hinh|tong quan|the nao|ra sao|suc khoe|danh gia|nhan xet", t):
             return self._respond(f"Tình hình tài chính toàn ngành năm {yrs[-1] if yrs else self.years[-1]}", ctx)
@@ -290,18 +290,18 @@ class ChatBot:
         if not cids and re.search(W_LIST, t):
             return self.finish(self.company_list(yrs[-1] if yrs else self.years[-1]), ctx, [], None, yrs)
 
-        # ---- điền ngữ cảnh của câu trước
+        # ---- fill in the previous question's context
         add, used = [], []
         industry = bool(re.search(W_INDUSTRY, t))
         prev_c, prev_col, prev_y = ctx.get("cids") or [], ctx.get("col"), ctx.get("year")
         follow = bool(re.search(W_FOLLOW, t)) or len(t.split()) <= 5
         why = bool(re.search(r"vi sao|tai sao|giai thich|ly do|nguyen nhan", t))
         first = None
-        # chỉ mượn doanh nghiệp của câu trước khi câu này là câu nối tiếp (ngắn, "còn…", "vì sao") hoặc hỏi một chỉ tiêu;
-        # câu dài, đầy đủ mà không nêu doanh nghiệp thì không gán doanh nghiệp cũ vào
+        # borrow the previous company only for a follow-up (short, "còn…", "vì sao") or a single-metric question;
+        # a long, complete question without a company does not inherit the old one
         about_co = bool(re.search("|".join([W_RECO, W_SW, W_SIGNAL, W_WHATIF, r"tinh hinh|tong quan|suc khoe"]), t))
         if not cids and prev_c and not industry and (follow or why or about_co or col is not None):
-            pick = prev_c[:1] if why else prev_c[:2]   # "vì sao?" sau câu so sánh: giải thích doanh nghiệp chính
+            pick = prev_c[:1] if why else prev_c[:2]   # "vì sao?" (why) after a comparison: explain the main company
             add += pick; used.append(" và ".join(pick))
         elif len(cids) == 1 and prev_c and cids[0] not in prev_c and re.search(r"\bso voi\b|so sanh|\bvs\b|\bvoi\b", t):
             add.append(prev_c[0]); used.append(f"so sánh với {prev_c[0]}"); first = prev_c[0]
@@ -311,7 +311,7 @@ class ChatBot:
         if not yrs and prev_y and (add or used):
             mm = re.search(r"nam (truoc|ngoai)", t)
             if re.search(r"so voi nam (truoc|ngoai)", t) and prev_y - 1 in self.years:
-                # "so với năm trước thì sao" sau câu hỏi năm 2023: so 2022 với 2023 (trước đây rơi về 2 năm gần nhất)
+                # "so với năm trước thì sao" after a 2023 question: compare 2022 with 2023 (used to fall back to the last 2 years)
                 add.append(f"thay đổi năm {prev_y - 1} và năm {prev_y}"); used.append(f"năm {prev_y - 1} so với {prev_y}")
             elif mm and not re.search(r"so voi nam", t) and prev_y - 1 in self.years:
                 add.append(f"năm {prev_y - 1}"); used.append(f"năm {prev_y - 1}")
@@ -321,7 +321,7 @@ class ChatBot:
         if add:
             t = self.normalize(aug)
             cids, col, yrs = self.a.companies(aug, t), self.metric(t), self.years_in(t)
-            if first in cids:   # giữ doanh nghiệp của câu trước làm doanh nghiệp chính
+            if first in cids:   # keep the previous company as the main one
                 cids = [first] + [c for c in cids if c != first]
         notes = [f"Hiểu theo ngữ cảnh câu trước: {', '.join(used)}."] if used else []
 
@@ -345,7 +345,7 @@ class ChatBot:
                 return self.finish(r, ctx, cids, col, [y])
         a = self.a.ask(aug)
         a["notes"] = notes + list(a.get("notes", []))
-        if not cids:   # câu toàn ngành: doanh nghiệp đứng đầu câu trả lời thành ngữ cảnh cho câu sau ("vì sao?")
+        if not cids:   # industry-wide question: the top company in the answer becomes the context for the next one ("vì sao?")
             m = re.search(r"\bC\d{3}\b", a["title"])
             cids = [m.group(0)] if m and a["intent"] not in ("HELP", "OUT_OF_SCOPE") else []
         return self.finish(a, ctx, cids, col, yrs)
@@ -356,7 +356,7 @@ class ChatBot:
         a["suggest"] = self.suggest(a, new)
         return a, new
 
-    # ---------------- gợi ý câu tiếp theo ----------------
+    # ---------------- follow-up suggestions ----------------
     def suggest(self, a: dict, ctx: dict) -> list[str]:
         y = ctx.get("year") or self.years[-1]
         cids, col = ctx.get("cids") or [], ctx.get("col")
@@ -397,12 +397,12 @@ class ChatBot:
                 seen.add(s); res.append(s)
         return res[:4]
 
-    # ---------------- câu hỏi thường gặp về phương pháp ----------------
+    # ---------------- method FAQ ----------------
     def extra(self, raw, t, cids, col, yrs, ctx):
-        """Trả (câu trả lời, ctx) cho các nhóm câu mới, hoặc None để đi tiếp luồng cũ."""
+        """Return (answer, ctx) for the newer question groups, or None to continue with the original flow."""
         y = yrs[-1] if yrs and yrs[-1] in self.years else self.years[-1]
         keep = ctx.get("cids", [])
-        if not cids:   # hướng dẫn sử dụng app (đổi ngưỡng được kèm chỉ tiêu: «đổi ngưỡng ICR thế nào»)
+        if not cids:   # app user guide (changing a threshold may name a metric: «đổi ngưỡng ICR thế nào»)
             for key, pat, title, steps in G.TOPICS:
                 if (col is None or key == "threshold") and re.search(pat, t):
                     r = self.pack("GUIDE", title, [f"{i}. {s}" for i, s in enumerate(steps, 1)], sources="finreport/app_guide.py",
@@ -419,7 +419,7 @@ class ChatBot:
             return self.finish(self.why_median(), ctx, keep, None, [])
         if not cids and re.search(W_METHOD, t):
             return self.finish(self.method(), ctx, keep, None, [])
-        # «engine bật những tín hiệu nào» sau câu về một doanh nghiệp: hỏi tín hiệu của doanh nghiệp đó, không phải danh sách chung
+        # «engine bật những tín hiệu nào» after a question on one company: that company's signals, not the general list
         if not cids and re.search(W_SIGLIST, t) and not (keep and re.search(r"\bbat\b|\bcua\b|dang co|hien co|\bco tin hieu", t)):
             return self.finish(self.signal_list(), ctx, keep, None, [])
         if not cids and col is None and re.search(W_METLIST, t):
@@ -575,7 +575,7 @@ class ChatBot:
                           f"Hỏi “Tình hình tài chính {c} năm {int(last.fiscal_year)}” để xem lý do của một năm."], tab,
                          sources="alerts_output: risk_score, predicted_severity", conf=1.0)
 
-    # ---------------- các loại câu trả lời mới ----------------
+    # ---------------- newer answer types ----------------
     def smalltalk(self, t: str):
         if re.search(r"\b(cam on|thanks|thank you|tks|cam ta)\b", t):
             return self.pack("SMALLTALK", "Rất vui được hỗ trợ!",
@@ -609,7 +609,7 @@ class ChatBot:
         return None
 
     def change_value(self, c, col, y):
-        """Mức thay đổi của một chỉ tiêu/trường gốc từ năm y-1 sang năm y (số tuyệt đối và %), lấy từ bảng đã Verify."""
+        """Change of a metric or raw field from year y-1 to year y (absolute and %), taken from the verified table."""
         a, b = self.frow(c, y - 1), self.frow(c, y)
         if a is None or b is None or col not in b.index or pd.isna(a[col]) or pd.isna(b[col]):
             return None
@@ -627,7 +627,7 @@ class ChatBot:
         return self.pack("CHANGE_CALCULATION", title, lines, sources=f"{col}: {c} {y - 1}, {y}", conf=0.95)
 
     def risk_score_def(self) -> dict:
-        """Giải thích điểm rủi ro (risk_score) từ chính trọng số khai báo trong signals.WEIGHTS."""
+        """Explain risk_score from the weights declared in signals.WEIGHTS."""
         lab = {"cash_quality": "Chất lượng dòng tiền", "profitability": "Sinh lời", "receivables": "Phải thu",
                "inventory": "Tồn kho", "leverage": "Đòn bẩy", "liquidity": "Thanh khoản"}
         w = getattr(S, "WEIGHTS", {})
@@ -750,7 +750,7 @@ class ChatBot:
                          sources=f"evidence: {o.evidence_fields}", conf=float(o.confidence))
 
     def _wi(self, fr, dso_t, dio_t):
-        """Cùng công thức với app/core.whatif: đưa DSO/DIO cuối kỳ về mục tiêu, doanh thu và giá vốn giữ nguyên."""
+        """Same formula as app/core.whatif: move period-end DSO/DIO to the target, revenue and COGS unchanged."""
         rel_ar = fr.accounts_receivable_vnd_mn - dso_t * fr.revenue_vnd_mn / 365
         rel_inv = fr.inventory_vnd_mn - dio_t * fr.cost_of_goods_sold_vnd_mn / 365
         return rel_ar, rel_inv, fr.free_cash_flow_vnd_mn + rel_ar + rel_inv
@@ -811,7 +811,7 @@ class ChatBot:
                 return None
             x = float(m.group(2).replace(",", "."))
             verb, unit = m.group(1) or "", m.group(3) or ""
-            if not verb:   # động từ đứng trước chỉ tiêu: «giảm DSO 30 ngày», «giảm số ngày tồn kho 20 ngày» = giảm thêm, không phải mức mới
+            if not verb:   # verb before the metric: «giảm DSO 30 ngày», «giảm số ngày tồn kho 20 ngày» = reduce by, not a new level
                 pv = re.search(r"(giam|tang|bot|them|rut ngan|keo dai)\s*$", pre)
                 verb = pv.group(1) if pv else ""
             if unit == "%":

@@ -1,8 +1,8 @@
-"""Đo Evidence Traceability ở mức ô dữ liệu, đúng với cam kết "truy về tệp – trường – công ty – năm".
+"""Measure Evidence Traceability at cell level, matching the promise "traceable to file - field - company - year".
 
-(1) Cảnh báo: tách evidence_fields của 60 dòng thành từng ô (company_id × tệp × trường × năm) và kiểm tra
-    ô đó có trong bộ dữ liệu và có giá trị; (2) số trong nhận xét: lấy kết quả number-guard trong audit_trail;
-(3) Numerical QA: tệp và trường nguồn tồn tại; với câu tra cứu trực tiếp, giá trị trả lời bằng đúng ô nguồn.
+(1) Alerts: split the evidence_fields of the 60 rows into cells (company_id × file × field × year) and check that
+    each cell exists in the dataset and holds a value; (2) numbers in the commentary: the number-guard result in
+    audit_trail; (3) Numerical QA: source file and field exist; for direct look-ups the answer equals the source cell.
 Usage: python -I trace_test.py <datapack_dir> <out_dir>
 """
 from __future__ import annotations
@@ -43,7 +43,7 @@ for _, r in sub.iterrows():
                     if not ok:
                         bad.append(f"{r.company_id}-{r.fiscal_year}:{fl}:{fd}@{y}")
 
-# QA: tệp/trường tồn tại; câu tra cứu trực tiếp khớp ô nguồn
+# QA: file/field exist; direct look-ups match the source cell
 qa_ok, lookups, lookup_ok = 0, 0, 0
 pat = re.compile(r"Tra cứu trực tiếp ([\w.]+):(C\d+):(\d{4}):(\w+) = (-?\d+(?:\.\d+)?)")
 for _, q in qa.iterrows():
