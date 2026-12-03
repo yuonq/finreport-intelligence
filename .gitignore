@@ -11,11 +11,12 @@ venv/
 gemini.json
 
 # Generated outputs: regenerate with `python tests/run_all.py`.
-# The robustness study takes minutes to run, so its results are kept.
+# The robustness and holdout studies take minutes to run, so their results are kept.
 outputs/*
 !outputs/.gitkeep
 !outputs/robustness.json
 !outputs/robustness_thresholds.csv
+!outputs/holdout.json
 
 # Uploaded datasets extracted at runtime
 _finreport_root/
@@ -28,3 +29,7 @@ Thumbs.db
 
 # SQL analysis database (regenerate with `python analysis/run_analysis.py`)
 analysis/finreport.sqlite
+
+# Power BI project: local settings and data cache (regenerate with Home > Refresh)
+analysis/powerbi/**/.pbi/localSettings.json
+analysis/powerbi/**/.pbi/cache.abf
