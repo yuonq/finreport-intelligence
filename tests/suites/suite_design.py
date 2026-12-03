@@ -58,7 +58,7 @@ brand = [h for h in re.findall(r"#[0-9A-Fa-f]{6}\b", css)
          if h.upper() in {P["cobalt"].upper(), P["navy"].upper(), P["danger"].upper()}]
 check("CSS: không viết cứng màu thương hiệu / màu nguy (phải dùng var(--…))", not brand, str(brand))
 ui_files = [p for p in [*APP.glob("*.py"), *APP.glob("ui/*.py"), *APP.glob("views/*.py"), *APP.glob("assets/*.js")]
-            if p.name != "core.py"]
+            if p.name not in {"core.py", "presentation.py"}]   # core.SEV is defined in presentation.py
 code = "\n".join(p.read_text(encoding="utf-8") for p in ui_files)
 dup = re.findall(r"#(?:F97066|DC6803|FEC84B|D3EBE8|F79009|FDBA74)\b", code)
 check("Màu mức cảnh báo chỉ khai báo ở core.SEV (không lặp trong giao diện)", not dup, str(dup))

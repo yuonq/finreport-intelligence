@@ -103,7 +103,7 @@ Priority uses MoSCoW (Must, Should, Could).
 | US-01 | Number-guard on commentary | `finreport/guard.py` | `test_guard_blocks_a_tampered_number`, `test_guard_blocks_label_mismatch` |
 | US-02 | Priority ranking | `finreport/pipeline.py`, screen **Alert centre** | `test_priority_rank_is_a_permutation_within_each_year`, `test_higher_severity_is_ranked_first` |
 | US-03 | Evidence cells | `finreport/kpi.py` (`traceability`) | Evidence traceability KPI 677 / 677 |
-| US-04 | Accept/reject with audit log | `app/views/alerts.py`, `app/core.py` (decision log) | UI suite (`tests/suites/suite_ui.py`) |
+| US-04 | Accept/reject with audit log | `app/views/alerts.py`, `app/decision_log.py` | UI suite (`tests/suites/suite_ui.py`) |
 | US-05 | Integrity and implausible-jump checks | `finreport/metrics.py` (`validate`) | `test_broken_accounting_identity_is_flagged`, `test_balanced_but_implausible_jump_is_flagged` |
 | US-06 | Industry overview | `app/views/overview.py`; SQL queries 7–8 | UI suite; `analysis/README.md` |
 | US-07 | Working-capital what-if | `app/views/whatif.py` | What-if suite: 180 cases against an independent calculation |
