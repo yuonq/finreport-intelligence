@@ -187,9 +187,9 @@ def _chat_answer(bot, hist, q):
     if q and q.strip():
         t0 = time.perf_counter()
         try:
-            a, ctx = bot.respond(q, st.session_state.get("chat_ctx"))
+            a, nctx = bot.respond(q, st.session_state.get("chat_ctx"))
         except Exception as ex:  # không để lỗi kỹ thuật lộ ra màn hình
-            a, ctx = asker_obj(str(ctx.root), ctx.FP).help(f"Chưa trả lời được câu này ({type(ex).__name__}).") | {"suggest": []}, {}
+            a, nctx = asker_obj(str(ctx.root), ctx.FP).help(f"Chưa trả lời được câu này ({type(ex).__name__}).") | {"suggest": []}, {}
         if a.get("intent") == "HELP":   # câu trợ lý luật chưa nhận ra: ghi lại để bổ sung luật sau
             C.log_unknown(q)
         if st.session_state.get("llm_on") and llm_key():
@@ -205,7 +205,7 @@ def _chat_answer(bot, hist, q):
                 a = {**a, "llm_note": f"Trợ lý mở rộng không dùng được ({why}); câu trả lời dưới đây từ trợ lý luật offline."}
         hist.append({"role": "user", "text": q})
         hist.append({"role": "assistant", "a": a, "ms": (time.perf_counter() - t0) * 1000})
-        st.session_state["chat_ctx"] = ctx
+        st.session_state["chat_ctx"] = nctx   # tên riêng: không che module ctx (cần ctx.root, ctx.FP ở trên)
         st.rerun()
 
 
