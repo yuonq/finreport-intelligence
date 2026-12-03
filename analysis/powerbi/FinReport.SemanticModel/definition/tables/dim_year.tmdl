@@ -1,0 +1,12 @@
+table dim_year
+
+	column fiscal_year
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [fiscal_year]
+
+	partition dim_year = calculated
+		mode: import
+		source = DISTINCT ( SELECTCOLUMNS ( fact_company_year, "fiscal_year", fact_company_year[fiscal_year] ) )

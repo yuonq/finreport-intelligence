@@ -1,0 +1,20 @@
+relationship fact_company_year_company_id_dim_company
+	fromColumn: fact_company_year.company_id
+	toColumn: dim_company.company_id
+
+relationship fact_company_year_fiscal_year_dim_year
+	fromColumn: fact_company_year.fiscal_year
+	toColumn: dim_year.fiscal_year
+
+relationship fact_company_year_severity_dim_severity
+	fromColumn: fact_company_year.severity
+	toColumn: dim_severity.severity
+
+relationship fact_labels_company_id_dim_company
+	fromColumn: fact_labels.company_id
+	toColumn: dim_company.company_id
+
+relationship fact_labels_fiscal_year_dim_year
+	fromColumn: fact_labels.fiscal_year
+	toColumn: dim_year.fiscal_year
+

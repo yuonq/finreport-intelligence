@@ -1,0 +1,159 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "cases",
+  "position": {
+    "x": 560,
+    "y": 204,
+    "z": 0,
+    "width": 696,
+    "height": 492,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_company"
+                    }
+                  },
+                  "Property": "company_name"
+                }
+              },
+              "queryRef": "dim_company.company_name",
+              "nativeQueryRef": "company_name",
+              "displayName": "Company"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_labels"
+                    }
+                  },
+                  "Property": "fiscal_year"
+                }
+              },
+              "queryRef": "fact_labels.fiscal_year",
+              "nativeQueryRef": "fiscal_year",
+              "displayName": "Year"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_labels"
+                    }
+                  },
+                  "Property": "label_scenario"
+                }
+              },
+              "queryRef": "fact_labels.label_scenario",
+              "nativeQueryRef": "label_scenario",
+              "displayName": "Labelled scenario"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_labels"
+                    }
+                  },
+                  "Property": "label_severity"
+                }
+              },
+              "queryRef": "fact_labels.label_severity",
+              "nativeQueryRef": "label_severity",
+              "displayName": "Label"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_labels"
+                    }
+                  },
+                  "Property": "engine_severity"
+                }
+              },
+              "queryRef": "fact_labels.engine_severity",
+              "nativeQueryRef": "engine_severity",
+              "displayName": "Engine"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_labels"
+                  }
+                },
+                "Property": "label_severity"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'The 18 labelled cases'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Label from the dataset vs the engine''s severity'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

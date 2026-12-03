@@ -1,0 +1,16 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["DataFolder", "dim_company", "dim_severity", "fact_company_year", "fact_labels"]
+
+ref table dim_company
+ref table dim_severity
+ref table fact_company_year
+ref table fact_labels
+ref table dim_year
+ref table _Measures

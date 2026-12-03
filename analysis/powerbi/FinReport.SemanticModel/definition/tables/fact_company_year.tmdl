@@ -1,0 +1,148 @@
+table fact_company_year
+
+	column company_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: company_id
+
+	column fiscal_year
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: fiscal_year
+		formatString: 0
+
+	column revenue_vnd_mn
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: revenue_vnd_mn
+
+	column gross_profit_vnd_mn
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: gross_profit_vnd_mn
+
+	column net_income_vnd_mn
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: net_income_vnd_mn
+
+	column cfo_vnd_mn
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: cfo_vnd_mn
+
+	column total_assets_vnd_mn
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: total_assets_vnd_mn
+
+	column total_equity_vnd_mn
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: total_equity_vnd_mn
+
+	column revenue_growth_pct
+		dataType: double
+		summarizeBy: none
+		sourceColumn: revenue_growth_pct
+
+	column gross_margin_pct
+		dataType: double
+		summarizeBy: none
+		sourceColumn: gross_margin_pct
+
+	column net_margin_pct
+		dataType: double
+		summarizeBy: none
+		sourceColumn: net_margin_pct
+
+	column roe_pct
+		dataType: double
+		summarizeBy: none
+		sourceColumn: roe_pct
+
+	column current_ratio_x
+		dataType: double
+		summarizeBy: none
+		sourceColumn: current_ratio_x
+
+	column debt_to_assets_pct
+		dataType: double
+		summarizeBy: none
+		sourceColumn: debt_to_assets_pct
+
+	column interest_coverage_x
+		dataType: double
+		summarizeBy: none
+		sourceColumn: interest_coverage_x
+
+	column dso_days
+		dataType: double
+		summarizeBy: none
+		sourceColumn: dso_days
+
+	column inventory_days
+		dataType: double
+		summarizeBy: none
+		sourceColumn: inventory_days
+
+	column dpo_days
+		dataType: double
+		summarizeBy: none
+		sourceColumn: dpo_days
+
+	column cfo_to_net_income_x
+		dataType: double
+		summarizeBy: none
+		sourceColumn: cfo_to_net_income_x
+
+	column free_cash_flow_vnd_mn
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: free_cash_flow_vnd_mn
+
+	column risk_score
+		dataType: double
+		summarizeBy: none
+		sourceColumn: risk_score
+
+	column severity
+		dataType: string
+		summarizeBy: none
+		sourceColumn: severity
+
+	column scenario
+		dataType: string
+		summarizeBy: none
+		sourceColumn: scenario
+
+	column health
+		dataType: string
+		summarizeBy: none
+		sourceColumn: health
+
+	column priority_rank
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: priority_rank
+
+	column alert_reason
+		dataType: string
+		summarizeBy: none
+		sourceColumn: alert_reason
+
+	column alert_reason_en
+		dataType: string
+		summarizeBy: none
+		sourceColumn: alert_reason_en
+
+	partition fact_company_year = m
+		mode: import
+		source =
+				let
+				    Raw = if Text.StartsWith(DataFolder, "http") then Web.Contents(DataFolder & "fact_company_year.csv") else File.Contents(DataFolder & "fact_company_year.csv"),
+				    Source = Csv.Document(Raw, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"company_id", type text}, {"fiscal_year", Int64.Type}, {"revenue_vnd_mn", type number}, {"gross_profit_vnd_mn", type number}, {"net_income_vnd_mn", type number}, {"cfo_vnd_mn", type number}, {"total_assets_vnd_mn", type number}, {"total_equity_vnd_mn", type number}, {"revenue_growth_pct", type number}, {"gross_margin_pct", type number}, {"net_margin_pct", type number}, {"roe_pct", type number}, {"current_ratio_x", type number}, {"debt_to_assets_pct", type number}, {"interest_coverage_x", type number}, {"dso_days", type number}, {"inventory_days", type number}, {"dpo_days", type number}, {"cfo_to_net_income_x", type number}, {"free_cash_flow_vnd_mn", type number}, {"risk_score", type number}, {"severity", type text}, {"scenario", type text}, {"health", type text}, {"priority_rank", Int64.Type}, {"alert_reason", type text}, {"alert_reason_en", type text}}, "en-US")
+				in
+				    Typed

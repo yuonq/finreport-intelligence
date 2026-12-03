@@ -1,0 +1,48 @@
+table dim_company
+
+	column company_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: company_id
+
+	column company_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: company_name
+
+	column ticker
+		dataType: string
+		summarizeBy: none
+		sourceColumn: ticker
+
+	column subindustry
+		dataType: string
+		summarizeBy: none
+		sourceColumn: subindustry
+
+	column headquarters
+		dataType: string
+		summarizeBy: none
+		sourceColumn: headquarters
+
+	column founded_year
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: founded_year
+		formatString: 0
+
+	column company_size_band
+		dataType: string
+		summarizeBy: none
+		sourceColumn: company_size_band
+
+	partition dim_company = m
+		mode: import
+		source =
+				let
+				    Raw = if Text.StartsWith(DataFolder, "http") then Web.Contents(DataFolder & "dim_company.csv") else File.Contents(DataFolder & "dim_company.csv"),
+				    Source = Csv.Document(Raw, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"company_id", type text}, {"company_name", type text}, {"ticker", type text}, {"subindustry", type text}, {"headquarters", type text}, {"founded_year", Int64.Type}, {"company_size_band", type text}}, "en-US")
+				in
+				    Typed

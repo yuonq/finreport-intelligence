@@ -139,7 +139,7 @@ def export_powerbi(con: sqlite3.Connection, out_dir: Path) -> None:
                    e.debt_to_assets_pct, e.interest_coverage_x, e.dso_days, e.inventory_days, e.dpo_days,
                    e.cfo_to_net_income_x, e.free_cash_flow_vnd_mn,
                    e.risk_score, e.predicted_severity AS severity, e.predicted_primary_scenario AS scenario,
-                   e.predicted_overall_health AS health, e.priority_rank, e.alert_reason
+                   e.predicted_overall_health AS health, e.priority_rank, e.alert_reason, e.alert_reason_en
             FROM engine_output e
             JOIN income_statement i USING (company_id, fiscal_year)
             JOIN cashflow cf        USING (company_id, fiscal_year)
@@ -147,6 +147,9 @@ def export_powerbi(con: sqlite3.Connection, out_dir: Path) -> None:
         "fact_labels": """
             SELECT l.company_id, l.fiscal_year, l.primary_scenario AS label_scenario, l.severity AS label_severity,
                    e.predicted_severity AS engine_severity,
+                   CASE l.severity WHEN 'LOW' THEN 0 WHEN 'MEDIUM' THEN 1 WHEN 'HIGH' THEN 2 ELSE 3 END AS label_severity_order,
+                   CASE e.predicted_severity WHEN 'LOW' THEN 0 WHEN 'MEDIUM' THEN 1 WHEN 'HIGH' THEN 2 ELSE 3 END
+                       AS engine_severity_order,
                    CASE WHEN l.severity = e.predicted_severity THEN 1 ELSE 0 END AS exact_match
             FROM scenario_labels l JOIN engine_output e USING (company_id, fiscal_year)""",
     }

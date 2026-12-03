@@ -1,0 +1,104 @@
+table _Measures
+
+	measure 'Revenue (VND bn)' = DIVIDE ( SUM ( fact_company_year[revenue_vnd_mn] ), 1000 )
+		formatString: #,0
+
+	measure 'Net Income (VND bn)' = DIVIDE ( SUM ( fact_company_year[net_income_vnd_mn] ), 1000 )
+		formatString: #,0
+
+	measure 'Revenue YoY %' =
+			VAR cur = [Revenue (VND bn)]
+			VAR prev =
+			    CALCULATE ( [Revenue (VND bn)], FILTER ( ALL ( dim_year ), dim_year[fiscal_year] = MAX ( dim_year[fiscal_year] ) - 1 ) )
+			RETURN DIVIDE ( cur - prev, prev )
+		formatString: 0.0%
+
+	measure 'Net Income YoY %' =
+			VAR cur = [Net Income (VND bn)]
+			VAR prev =
+			    CALCULATE ( [Net Income (VND bn)], FILTER ( ALL ( dim_year ), dim_year[fiscal_year] = MAX ( dim_year[fiscal_year] ) - 1 ) )
+			RETURN DIVIDE ( cur - prev, prev )
+		formatString: 0.0%
+
+	measure 'Net Margin %' = DIVIDE ( SUM ( fact_company_year[net_income_vnd_mn] ), SUM ( fact_company_year[revenue_vnd_mn] ) )
+		formatString: 0.0%
+
+	measure 'Gross Margin %' = DIVIDE ( SUM ( fact_company_year[gross_profit_vnd_mn] ), SUM ( fact_company_year[revenue_vnd_mn] ) )
+		formatString: 0.0%
+
+	measure 'Industry Median Gross Margin %' = CALCULATE ( MEDIAN ( fact_company_year[gross_margin_pct] ), ALL ( dim_company ) ) / 100
+		formatString: 0.0%
+
+	measure 'Gross Margin Gap vs Median (pp)' = ( [Gross Margin %] - [Industry Median Gross Margin %] ) * 100
+		formatString: 0.0
+
+	measure 'Cash Conversion (CFO / Net Income)' =
+			VAR ni = SUM ( fact_company_year[net_income_vnd_mn] )
+			RETURN IF ( ni > 0, DIVIDE ( SUM ( fact_company_year[cfo_vnd_mn] ), ni ) )      // blank when loss-making (not meaningful)
+		formatString: 0.00
+
+	measure 'Cash Conversion Cycle (days)' = AVERAGE ( fact_company_year[dso_days] ) + AVERAGE ( fact_company_year[inventory_days] ) - AVERAGE ( fact_company_year[dpo_days] )
+		formatString: 0.0
+
+	measure 'Avg DSO (days)' = AVERAGE ( fact_company_year[dso_days] )
+		formatString: 0.0
+
+	measure 'Avg Inventory Days' = AVERAGE ( fact_company_year[inventory_days] )
+		formatString: 0.0
+
+	measure 'Avg Debt to Assets %' = DIVIDE ( AVERAGE ( fact_company_year[debt_to_assets_pct] ), 100 )
+		formatString: 0.0%
+
+	measure 'Latest Alert Reason' =
+			VAR y = MAX ( fact_company_year[fiscal_year] )
+			RETURN CALCULATE ( MAX ( fact_company_year[alert_reason_en] ), fact_company_year[fiscal_year] = y )
+
+	measure Companies = DISTINCTCOUNT ( fact_company_year[company_id] )
+		formatString: 0
+
+	measure 'Companies on Alert' = CALCULATE ( [Companies], fact_company_year[severity] IN { "MEDIUM", "HIGH", "CRITICAL" } )
+		formatString: 0
+
+	measure 'Critical Companies' = CALCULATE ( [Companies], fact_company_year[severity] = "CRITICAL" )
+		formatString: 0
+
+	measure 'Alert Rate %' = DIVIDE ( [Companies on Alert], [Companies] )
+		formatString: 0.0%
+
+	measure 'Avg Risk Score' = AVERAGE ( fact_company_year[risk_score] )
+		formatString: 0.00
+
+	measure 'Top Priority Company' =
+			VAR ranked =
+			    ADDCOLUMNS ( VALUES ( dim_company[company_name] ), "@rank", CALCULATE ( MIN ( fact_company_year[priority_rank] ) ) )
+			VAR best = TOPN ( 1, FILTER ( ranked, NOT ISBLANK ( [@rank] ) ), [@rank], ASC )
+			RETURN CONCATENATEX ( best, dim_company[company_name], ", " )
+
+	measure 'Labelled Cases' = COUNTROWS ( fact_labels )
+		formatString: 0
+
+	measure 'Exact Severity Match %' = DIVIDE ( SUM ( fact_labels[exact_match] ), [Labelled Cases] )
+		formatString: 0.0%
+
+	measure 'Alert Precision' =
+			VAR tp = CALCULATE ( [Labelled Cases], fact_labels[label_severity] <> "LOW", fact_labels[engine_severity] <> "LOW" )
+			VAR fp = CALCULATE ( [Labelled Cases], fact_labels[label_severity] = "LOW", fact_labels[engine_severity] <> "LOW" )
+			RETURN DIVIDE ( tp, tp + fp )
+		formatString: 0.00
+
+	measure 'Alert Recall' =
+			VAR tp = CALCULATE ( [Labelled Cases], fact_labels[label_severity] <> "LOW", fact_labels[engine_severity] <> "LOW" )
+			VAR missed = CALCULATE ( [Labelled Cases], fact_labels[label_severity] <> "LOW", fact_labels[engine_severity] = "LOW" )
+			RETURN DIVIDE ( tp, tp + missed )   // "fn" is a reserved word in DAX
+		formatString: 0.00
+
+	column Column
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Column]
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW ( "Column", 0 )
