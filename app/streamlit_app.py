@@ -45,6 +45,15 @@ st.markdown(CSS, unsafe_allow_html=True)
 # Ngôn ngữ giao diện: ?lang=en ở lần tải đầu của phiên, sau đó theo nút chọn ở thanh bên
 if "lang" not in st.session_state:
     st.session_state["lang"] = "en" if st.query_params.get("lang") == "en" else "vi"
+st.session_state.setdefault("_lang_last", st.session_state["lang"])
+
+
+def _keep_lang() -> None:
+    """Bấm lại nút đang chọn sẽ bỏ chọn (None): giữ ngôn ngữ trước đó. Phải chạy trong callback,
+    vì sau khi widget đã tạo thì không được gán st.session_state["lang"] nữa."""
+    if st.session_state.get("lang") not in LANGS:
+        st.session_state["lang"] = st.session_state.get("_lang_last", "vi")
+    st.session_state["_lang_last"] = st.session_state["lang"]
 
 
 with st.sidebar:
@@ -54,9 +63,7 @@ with st.sidebar:
                 '<div class="sub">Calculate · Verify · Explain</div></div></div>', unsafe_allow_html=True)
     chip = st.empty()   # nhãn giả lập / dữ liệu thật: điền sau khi biết bộ dữ liệu
     st.segmented_control("Ngôn ngữ / Language", list(LANGS), key="lang", format_func=LANGS.get,
-                         label_visibility="collapsed", width="stretch")
-    if st.session_state.get("lang") not in LANGS:   # bấm lại nút đang chọn sẽ bỏ chọn: giữ tiếng Việt
-        st.session_state["lang"] = "vi"
+                         label_visibility="collapsed", width="stretch", on_change=_keep_lang)
     with st.expander(T("Nguồn dữ liệu"), expanded=False, icon=":material/database:"):
         dflt = C.default_datapack()
         local = is_local()
@@ -70,11 +77,14 @@ with st.sidebar:
         mode = st.radio(T("Chọn bộ dữ liệu"), modes, key="src_mode", label_visibility="collapsed", format_func=T)
         root = None
         if mode == "Bộ dữ liệu đi kèm":
-            if "src_pack" not in st.session_state:   # ?data=real ở lần tải đầu mở thẳng bộ dữ liệu thật
-                real = [k for k, v in packs.items() if v.name == "datapack_real"]
-                st.session_state["src_pack"] = (real[0] if real and st.query_params.get("data") == "real"
-                                                else pack_of.get(dflt, next(iter(packs))))
-            lab = st.selectbox(T("Bộ dữ liệu"), list(packs), key="src_pack", format_func=T)
+            if "src_pack" not in st.session_state:   # mặc định: bộ đầu tiên (dữ liệu thật); ?data=synthetic / ?data=real chọn thẳng
+                by_dir = {v.name: k for k, v in packs.items()}
+                want = {"synthetic": "datapack", "real": "datapack_real"}.get(st.query_params.get("data", ""))
+                env = os.environ.get("FINREPORT_DATAPACK")
+                st.session_state["src_pack"] = (by_dir.get(want) or (pack_of.get(dflt) if env else None)
+                                                or next(iter(packs)))
+            # radio thay cho ô chọn: nhãn xuống dòng được, không bị cắt trong thanh bên hẹp
+            lab = st.radio(T("Bộ dữ liệu"), list(packs), key="src_pack", format_func=T)
             root = packs[lab]
             if not local:
                 tcap(T("Bản triển khai công khai chỉ dùng bộ dữ liệu đi kèm app hoặc tệp .zip tải lên."))

@@ -47,6 +47,7 @@ def btn(at, label):
 
 
 at = AppTest.from_file(APP, default_timeout=180)
+at.query_params["data"] = "synthetic"   # bộ giả lập: có đáp án mẫu (mặc định là dữ liệu thật)
 at.run()
 check("Khởi động app", not at.exception, "; ".join(errs(at)))
 years = [int(y) for y in at.selectbox(key="year").options]
@@ -136,6 +137,7 @@ check("Trợ lý mở rộng: nhập key thì tự kiểm tra kết nối và b�
       f"báo trạng thái={status}; " + "; ".join(errs(at)))
 # tải lại trang (F5) = phiên mới: key và công tắc được nạp lại từ tệp đã lưu
 at2 = AppTest.from_file(APP, default_timeout=180)
+at2.query_params["data"] = "synthetic"   # bộ giả lập: có đáp án mẫu (mặc định là dữ liệu thật)
 at2.run()
 kept = at2.session_state["gemini_key"] == "khoa-gia-de-kiem-thu" and bool(at2.session_state["llm_on"]) if KEYF.exists() else False
 check("Trợ lý mở rộng: key được ghi nhớ sau khi tải lại trang (F5)", not at2.exception and kept,
@@ -237,6 +239,7 @@ import i18n  # noqa: E402
 
 i18n._OVERRIDE = "en"
 at = AppTest.from_file(APP, default_timeout=180)
+at.query_params["data"] = "synthetic"   # bộ giả lập: có đáp án mẫu (mặc định là dữ liệu thật)
 at.session_state["lang"] = "en"
 at.run()
 check("English: khởi động phiên tiếng Anh", not at.exception, "; ".join(errs(at)))

@@ -30,7 +30,7 @@ async function shot(slug) {
   const send = (method, params = {}) => new Promise((r) => { const i = ++id; pend.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
   await send("Emulation.setDeviceMetricsOverride", { width: 1600, height: 1000, deviceScaleFactor: 1, mobile: false });
   await send("Page.enable");
-  await send("Page.navigate", { url: `${base}/?page=${slug}&lang=${lang}` });
+  await send("Page.navigate", { url: `${base}/?page=${slug}&lang=${lang}&data=synthetic` });
   // chờ Streamlit chạy xong: không còn spinner/«Running», có nội dung chính
   for (let i = 0; i < 120; i++) {
     await sleep(500);

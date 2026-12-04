@@ -20,8 +20,9 @@ from finreport import pipeline as P
 from finreport import qa as QA
 from finreport import signals as S
 
-# Bộ dữ liệu đi kèm app: (thư mục, nhãn hiển thị). Thư mục nào không có thì không hiện.
-BUNDLED = [("datapack", "Giả lập · 12 doanh nghiệp"), ("datapack_real", "Doanh nghiệp niêm yết thật · 279 doanh nghiệp")]
+# Bộ dữ liệu đi kèm app: (thư mục, nhãn hiển thị), bộ đầu tiên là mặc định. Thư mục nào không có thì không hiện.
+# Dữ liệu thật đứng đầu; bộ giả lập (có đáp án mẫu để chấm KPI) mở bằng ?data=synthetic.
+BUNDLED = [("datapack_real", "Niêm yết thật · 279 DN"), ("datapack", "Giả lập · 12 DN")]
 
 
 def bundled_packs() -> dict[str, Path]:
