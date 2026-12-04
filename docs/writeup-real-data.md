@@ -104,13 +104,13 @@ The re-fit could easily have turned into fitting the test, so I wrote the protoc
 years and test on later ones (2023 → 2024, then 2023–2024 → 2025). The objective is F1 of "HIGH or worse" on the
 training years, and the first result is the one I report. Both fits chose the same profile.
 
-On 2024, a year the fit never saw:
+On 2024, a year the fit never saw (corrected run, 31 positives):
 
 | Predictor | Precision | Recall | F1 |
 |---|---|---|---|
-| Round 1, CRITICAL | 0.17 | 0.52 | 0.26 |
-| Round 2, CRITICAL | 0.22 | 0.76 | 0.34 |
-| **Net loss** | **0.55** | 0.38 | **0.45** |
+| Round 1, CRITICAL | 0.18 | 0.52 | 0.27 |
+| Round 2, CRITICAL | 0.24 | 0.77 | 0.36 |
+| **Net loss** | **0.57** | 0.39 | **0.46** |
 
 Recall went up a lot: three quarters of the companies the exchange later acted on were rated CRITICAL, against half
 before. The LOW tier stopped hiding companies already in trouble (3.5 % positive, down from 9.4 %). 2025 moved the

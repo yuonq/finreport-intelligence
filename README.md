@@ -1,27 +1,40 @@
 # FinReport Intelligence
 
-**Explainable early-warning system for corporate financial health: every number is calculated, independently verified, then explained, and every alert points back to the exact source cell.**
+**Explainable early-warning system for corporate financial health, tested on 279 real Vietnamese listed companies: every number is calculated, independently verified, then explained, and every alert points back to the exact source cell.**
 
 [![CI](https://github.com/yuonq/finreport-intelligence/actions/workflows/ci.yml/badge.svg)](https://github.com/yuonq/finreport-intelligence/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.11%E2%80%933.13-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-## TL;DR
+## In 30 seconds
 
-- **What:** an early-warning tool that reads four financial statements for 12 companies over 5 years, flags financial-health risks and explains each alert in plain language. Every number is recomputed a second time, and each sentence is checked against the computed values before it is shown.
-- **Results (synthetic data, stated with caveats [below](#results)):** 324/324 ratios match the reference, 30/30 Q&A answers are correct, 12/12 high-risk cases are caught (simple baselines catch 50–83 %), and 677/677 evidence cells trace back to the source data. On 50 freshly generated datasets the engine never saw (thresholds frozen), F1 is 0.98 and 96 % of high-risk cases are caught, against 0.63–0.76 F1 for simple baselines. The full engine runs in about 0.3 s.
-- **Real companies (thresholds frozen):** on 279 Vietnamese listed companies (2022–2025) scored against later exchange warnings, control and delisting notices, the alert levels do **not** transfer: severity ≥ HIGH flags 68 % of company-years with no lift over chance, and a plain net-loss rule beats every alert level. A second round (level rules for losses and negative equity, thresholds re-fitted on earlier years, tested on later ones) lifts CRITICAL recall on an unseen year from 0.52 to 0.76, but precision stays well below the net-loss rule; the engine's real added value is ranking profitable companies (AUC 0.74). Full story: [case study](docs/case-study.md).
-- **Skills shown:** financial-statement analysis (liquidity, leverage, working capital, cash quality) · Python and pandas · rule-based risk modelling with an honest evaluation (baselines, leave-one-out, threshold noise) · SQL (CTEs, window functions) · Power BI (star schema, DAX, PBIP report) · business analysis (personas, user stories, traceability) · Streamlit UI in Vietnamese and English · testing and CI (74 tests, Ubuntu + Windows).
+- **Problem.** Credit analysts reconcile four financial statements across years and companies by hand. Early warning signs (receivables and inventory swelling, operating cash flow fading, debt climbing) are easy to miss while revenue still grows.
+- **Approach.** A deterministic rule engine recomputes 23 ratios from the raw statements and raises alerts from 17 risk signals. It writes commentary in which every figure is checked against the computed value, and every alert points to its source cells.
+- **Real result.** On 279 Vietnamese listed companies (837 company-years, thresholds frozen), the alert levels did no better than chance; a plain net-loss rule did (lift 5.8×). What held up in pre-registered tests, including about 1,000 new companies, is ranking profitable companies by risk (AUC 0.64–0.74).
+- **Lesson.** Rules tuned on synthetic data did not transfer to real companies. Testing against real exchange notices, and reporting the negative result, changed the product: the app now leads with net loss, then a review-first list of profitable companies.
 
-**Live demo:** <https://finreport-intelligence-djnueebdxvjjec4gkovzrd.streamlit.app/> (free hosting: if the app is asleep, it wakes in about 30 seconds)
+**Live demo:** <https://finreport-intelligence-djnueebdxvjjec4gkovzrd.streamlit.app/> (free hosting: if the app is asleep, it wakes in about 30 seconds) · **Full story:** [real-data case study](docs/case-study.md)
+
+## Tóm tắt (Tiếng Việt)
+
+- **Bài toán.** Chuyên viên tín dụng đối chiếu thủ công bốn báo cáo tài chính qua nhiều năm, nhiều doanh nghiệp. Dấu hiệu sớm (phải thu, tồn kho phình ra, dòng tiền kinh doanh yếu đi, nợ vay tăng) dễ bị bỏ sót khi doanh thu vẫn tăng.
+- **Cách làm.** Bộ quy tắc tất định tính lại 23 chỉ số từ báo cáo gốc và phát cảnh báo từ 17 tín hiệu rủi ro. Mỗi con số trong nhận xét được đối chiếu với giá trị đã tính, mỗi cảnh báo dẫn về đúng ô dữ liệu nguồn.
+- **Kết quả thật.** Trên 279 doanh nghiệp niêm yết Việt Nam (837 năm-doanh nghiệp, giữ nguyên ngưỡng), các mức cảnh báo không tốt hơn ngẫu nhiên; quy tắc đơn giản "doanh nghiệp lỗ" tốt hơn (lift 5,8×). Điều đứng vững qua các kiểm định đăng ký trước, kể cả trên khoảng 1.000 doanh nghiệp mới, là khả năng xếp hạng rủi ro trong nhóm doanh nghiệp có lãi (AUC 0,64–0,74).
+- **Bài học.** Ngưỡng hiệu chỉnh trên dữ liệu tổng hợp không áp dụng được cho doanh nghiệp thật. Kiểm định với cảnh báo thực tế của sở giao dịch và công bố cả kết quả âm đã thay đổi sản phẩm: ứng dụng nay ưu tiên tín hiệu lỗ, sau đó là danh sách doanh nghiệp có lãi cần xem trước.
+
+Giao diện demo mặc định bằng tiếng Việt. Không phải khuyến nghị đầu tư.
+
+## Key numbers
+
+- **Real data (279 listed companies, 2022–2025).** Alert severity ≥ HIGH flags 68 % of company-years with no lift; the net-loss rule reaches precision 0.54 / recall 0.47. Round 2 (thresholds re-fitted on earlier years) lifts CRITICAL recall on unseen 2024 from 0.52 to 0.77, but precision stays at 0.24 against 0.57 for the net-loss rule. Details in [Results](#results).
+- **Synthetic data (design check, not accuracy).** The project's own generator injects the scenarios the rules detect, so these scores show the engine recovers designed patterns: 324/324 ratios match the reference, 30/30 Q&A answers are correct, and F1 is 0.98 on 50 freshly generated datasets with thresholds frozen (simple baselines: 0.63–0.76).
+- **Engineering.** 113 unit tests and 7 integration suites, CI on Ubuntu and Windows; the full engine runs in about 0.3 s.
+
+**Skills shown:** financial-statement analysis (liquidity, leverage, working capital, cash quality) · Python and pandas · rule-based risk modelling with an honest evaluation (baselines, leave-one-out, pre-registered out-of-sample tests) · SQL (CTEs, window functions) · Power BI (star schema, DAX, PBIP report) · business analysis (personas, user stories, traceability) · Streamlit UI in Vietnamese and English · testing and CI.
 
 **Project documents:** [Real-data case study](docs/case-study.md) · [Write-up: what failed and what I changed](docs/writeup-real-data.md) · [Business analysis](docs/business-analysis.md) (problem, personas, process, user stories, traceability) · [SQL analysis](analysis/README.md) (10 business questions) · [Power BI report](analysis/powerbi/README.md) · [Deploy a demo](docs/deploy.md)
 
 ![Industry overview](docs/screenshots/overview.png)
-
-Credit and financial analysts reconcile four statements × five years × a dozen companies by hand. Formulas slip, peer comparison is tedious, and written commentary rarely says which numbers it rests on, so it cannot be checked. Early warning signs (receivables and inventory swelling, operating cash flow fading, debt climbing, margins thinning) are easy to miss while revenue still grows. On the 18 labelled cases in the sample data, looking only at revenue and profit catches **8 of 12** high-risk company-years.
-
-FinReport Intelligence is a deterministic rule engine with a local web UI. It recomputes every ratio from raw statements, detects combinations of risk signals against the industry median, and writes commentary in Vietnamese and English in which **each number is guarded**: if a figure in the text does not match the computed value, the commentary is blocked. The analyst always makes the final call (accept/reject, with an audit log).
 
 > The UI and the engine commentary are bilingual: switch between Tiếng Việt and English in the sidebar, or open the app with `?lang=en`. The Q&A assistant answers in Vietnamese only. The default sample companies and figures are **synthetic**; `datapack_real/` holds published data of real listed companies (see [Data](#data)).
 
@@ -143,7 +156,7 @@ The same run exports a star schema (`dim_company`, `dim_severity`, `fact_company
 
 ```bash
 pip install -r requirements-dev.txt
-pytest                 # 67 unit tests + 7 integration suites (≈ 5 min)
+pytest                 # 113 unit tests + 7 integration suites (≈ 5 min)
 pytest -m "not slow"   # skip the two full-UI suites
 pytest tests/unit --cov=finreport --cov=tools   # coverage
 ruff check .
