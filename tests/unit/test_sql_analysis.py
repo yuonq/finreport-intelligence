@@ -1,12 +1,10 @@
 """The SQL analysis layer must run on the bundled dataset and agree with the engine's own KPIs."""
 from __future__ import annotations
 
-import sys
 from pathlib import Path
 
 import pytest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "analysis"))
 import run_analysis as R  # noqa: E402
 
 
@@ -30,7 +28,7 @@ def test_every_query_runs_and_is_documented(results: dict) -> None:
 
 
 def test_sql_confusion_matrix_matches_kpi(results: dict, engine: dict, sample) -> None:
-    import kpi as KP
+    from finreport import kpi as KP
 
     ours = KP.alert_eval(engine["out"], engine["features"], sample("scenario_labels.csv"))["ours"]["alert_detection"]
     row = results["09_engine_vs_labels"]["result"].iloc[0]

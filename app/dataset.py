@@ -15,9 +15,44 @@ import numpy as np
 import pandas as pd
 
 from presentation import FIELD_VI, KEY, REQUIRED, ROOT, M  # noqa: F401  (M: engine metrics module)
-import kpi as KP  # noqa: E402
-import pipeline as P  # noqa: E402
-import qa as QA  # noqa: E402
+from finreport import kpi as KP
+from finreport import pipeline as P
+from finreport import qa as QA
+from finreport import signals as S
+
+# Bộ dữ liệu đi kèm app: (thư mục, nhãn hiển thị). Thư mục nào không có thì không hiện.
+BUNDLED = [("datapack", "Giả lập · 12 doanh nghiệp"), ("datapack_real", "Doanh nghiệp niêm yết thật · 279 doanh nghiệp")]
+
+
+def bundled_packs() -> dict[str, Path]:
+    """Nhãn -> thư mục của các bộ dữ liệu đi kèm app (có đủ data/income_statement.csv)."""
+    return {lab: (ROOT / d).resolve() for d, lab in BUNDLED if (ROOT / d / "data" / "income_statement.csv").exists()}
+
+
+def scorecard(root: Path) -> dict | None:
+    """Điểm scorecard đã tính sẵn (tools/round4.py scores) đi kèm bộ dữ liệu thật; None nếu bộ dữ liệu không có."""
+    f, m = Path(root) / "reference" / "scorecard_scores.csv", Path(root) / "reference" / "scorecard_meta.json"
+    if not (f.is_file() and m.is_file()):
+        return None
+    import json
+    return {"scores": pd.read_csv(f, encoding="utf-8-sig"), "meta": json.loads(m.read_text(encoding="utf-8"))}
+
+
+def is_real(root: Path) -> bool:
+    """Bộ dữ liệu thật: company_info.data_is_synthetic là FALSE (bộ giả lập ghi TRUE; thiếu cột thì coi là giả lập)."""
+    try:
+        co = pd.read_csv(Path(root) / "data" / M.FILES["company"], encoding="utf-8-sig")
+    except Exception:
+        return False
+    if "data_is_synthetic" not in co.columns or co.empty:
+        return False
+    return bool((co.data_is_synthetic.astype(str).str.upper() == "FALSE").all())
+
+
+def profile(root: Path) -> tuple[str, dict]:
+    """Bộ ngưỡng theo bộ dữ liệu: dữ liệu thật dùng TH_VN (luật mức tuyệt đối, so sánh trong ngành, ngưỡng hiệu chỉnh
+    trên 2023-2024); còn lại dùng TH. Trả về (tên, bảng ngưỡng); S.TH được đọc lúc gọi nên chỉnh tay trên UI vẫn áp dụng."""
+    return ("TH_VN", S.TH_VN) if is_real(root) else ("TH", S.TH)
 
 # ---------------- tìm và nạp bộ dữ liệu ----------------
 def default_datapack() -> Path | None:
@@ -161,7 +196,8 @@ def rd(p: Path | None):
 def run_all(root: Path) -> dict:
     """Chạy toàn bộ engine trên bộ dữ liệu và gom kết quả cho giao diện."""
     t0 = time.perf_counter()
-    out, audit, validation, f, s, comp, total_ms = P.run(root)
+    prof, th = profile(root)
+    out, audit, validation, f, s, comp, total_ms = P.run(root, th)
     raw = M.load(root / "data")
     tmpl_p = locate(root, "alerts_template*.csv")
     sub = out
@@ -211,10 +247,12 @@ def run_all(root: Path) -> dict:
             .merge(raw["cf"].drop(columns=[c for c in ["net_income_vnd_mn"] if c in raw["cf"].columns]), on=KEY)
             .merge(raw["notes"], on=KEY))
     full = (out.merge(audit, on=KEY).merge(base, on=KEY, suffixes=("", "_raw"))
-            .merge(f[KEY + [c for c in f.columns if c.endswith(("_peer_med", "_end_days", "_growth_pct", "_d1", "_d2"))
+            .merge(f[KEY + [c for c in f.columns if (c.endswith(("_peer_med", "_end_days", "_growth_pct", "_d1", "_d2"))
+                                                     or c == "peer_group")
                             and c not in out.columns and c not in base.columns]], on=KEY))
     return {
-        "root": str(root), "sub": sub, "out": out, "audit": audit, "validation": validation, "features": f,
+        "scorecard": scorecard(root) if prof == "TH_VN" else None,
+        "root": str(root), "profile": prof, "th": th, "real": prof == "TH_VN", "sub": sub, "out": out, "audit": audit, "validation": validation, "features": f,
         "full": full, "raw": raw, "base": base, "companies": raw["company"], "qa_out": qa_out, "qa_graded": qa_graded,
         "calc": calc, "calc_detail": calc_detail, "alerts": alerts, "trace": trace, "trace_cells": trace_cells,
         "pipeline_ms": total_ms, "total_ms": (time.perf_counter() - t0) * 1000,

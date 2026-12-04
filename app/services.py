@@ -7,8 +7,8 @@ from pathlib import Path
 import streamlit as st
 
 import core as C
-import chatbot as CB  # noqa: E402  (core đã thêm finreport/ vào sys.path)
-import llm as LLM  # noqa: E402
+from finreport import chatbot as CB
+from finreport import llm as LLM
 from i18n import T
 from ui.components import e
 
@@ -29,7 +29,8 @@ def asker_obj(root_str: str, fp: str):
 @st.cache_resource(show_spinner=False)
 def chatbot_obj(root_str: str, fp: str):
     """Chatbot không giữ trạng thái hội thoại (ngữ cảnh nằm trong session_state), nên dùng chung được giữa các phiên."""
-    return CB.ChatBot(asker_obj(root_str, fp), load(root_str, fp)["full"])
+    d = load(root_str, fp)
+    return CB.ChatBot(asker_obj(root_str, fp), d["full"], d["th"])
 
 
 @st.cache_data(show_spinner=False)
@@ -86,7 +87,7 @@ def llm_status_box() -> None:
 
 @st.cache_resource(show_spinner=False)
 def llm_obj(root_s: str, fp: str, key: str):
-    import llm as LLM
+    from finreport import llm as LLM
     return LLM.Extended(chatbot_obj(root_s, fp), key)
 
 

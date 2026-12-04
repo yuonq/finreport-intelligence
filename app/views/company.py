@@ -36,6 +36,7 @@ def page_company():
     if r is None:
         no_row(cid, ctx.Y)
         return
+    scorecard_line(cid, r)   # dữ liệu thật: tín hiệu nên tin trước (lỗ ròng, xác suất) đứng trên mức cảnh báo
     bullets = reasons(r[reason_col()])   # giữ đủ lý do ở cả hai chế độ: engine xếp theo nhóm chỉ tiêu, không theo mức quan trọng
     st.markdown(
         f'<div class="banner" style="--acc:{C.SEV_COLOR.get(r.predicted_severity, (P["cobalt"],))[0]}">{chip(r.predicted_severity)} '
@@ -199,6 +200,37 @@ def page_company():
                      "N/M: không có ý nghĩa vì lợi nhuận ≤ 0.", y=yrs[0]))
     with tabs[3], glass("co_trace"):
         trace_metric(cid, r)
+
+
+def scorecard_line(cid, r):
+    """Dữ liệu thật: tín hiệu chính đứng trước mức cảnh báo. Lỗ ròng (tín hiệu mạnh nhất trong các kiểm tra), hoặc
+    xác suất của scorecard vòng 4 với DN đang có lãi (docs/round4-results.md)."""
+    sr = ctx.sc_row(cid, ctx.Y)
+    if sr is None:
+        return
+    meta = ctx.D["scorecard"]["meta"]
+    ev = meta.get("engine_new_companies", {})
+    pct = lambda x, d=0: C.vn(x * 100, d) + " %"  # noqa: E731
+    box = '<div class="banner" style="--acc:var(--teal);margin-bottom:.5rem"><b>{t}</b><br><span class="small">{s}</span></div>'
+    if r.net_income_vnd_mn < 0:
+        sub = T("Trong kiểm tra trên khoảng 1.000 DN mới, DN lỗ ròng bị sàn xử lý trong 12 tháng ở {p} số trường hợp. "
+                "Mức cảnh báo bên dưới là tín hiệu phụ.", p=pct(ev["net_loss_precision"])) if ev else ""
+        st.markdown(box.format(t=T("Lỗ ròng năm {y}: tín hiệu rủi ro mạnh nhất", y=ctx.Y), s=sub), unsafe_allow_html=True)
+        return
+    if int(sr.in_population) != 1:
+        st.markdown(box.format(t=T("Đang bị sàn xử lý"), s=T("Ngoài phạm vi scorecard. Xem lý do ở mức cảnh báo bên dưới.")),
+                    unsafe_allow_html=True)
+        return
+    lab = meta.get("labels_vi", {})
+    fac = [x.split(":") for x in str(sr.top_factors).split(" | ") if ":" in x] if isinstance(sr.top_factors, str) else []
+    why = ", ".join(f"{T(lab.get(k, k))} ({v})" for k, v in fac)
+    sub = (T("Tỷ lệ nền {b}", b=pct(meta["base_rate_train"], 1))
+           + (" · " + T("yếu tố đẩy lên: {why}", why=e(why)) if why else "")
+           + (" · " + T("kiểm tra trên khoảng 1.000 DN chưa dùng để xây dựng: AUC {a} (docs/round4-results.md)",
+                        a=C.vn(meta["test_new_companies"]["auc"], 2)) if "test_new_companies" in meta else "")
+           + " · " + T("Mức cảnh báo bên dưới là tín hiệu phụ."))
+    st.markdown(box.format(t=T("Scorecard: xác suất bị sàn xử lý trong 12 tháng <b>{p}</b>", p=pct(sr.probability_12m, 1)),
+                           s=sub), unsafe_allow_html=True)
 
 
 def trace_metric(cid, r):

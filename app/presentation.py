@@ -8,10 +8,12 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-if str(ROOT / "finreport") not in sys.path:
-    sys.path.insert(0, str(ROOT / "finreport"))
-import ask as A  # noqa: E402
-import metrics as M  # noqa: E402
+try:   # installed with `pip install -e .`; a checkout that only installed requirements.txt (Streamlit Cloud) falls back here
+    import finreport  # noqa: F401
+except ModuleNotFoundError:
+    sys.path.insert(0, str(ROOT))
+from finreport import ask as A  # noqa: E402
+from finreport import metrics as M  # noqa: E402
 from i18n import LDict, T, is_en  # noqa: E402
 
 KEY = ["company_id", "fiscal_year"]

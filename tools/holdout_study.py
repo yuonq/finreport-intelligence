@@ -34,11 +34,10 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "finreport")]
 
 import generate_datapack as GD  # noqa: E402
-import kpi as KP  # noqa: E402
-import pipeline as P  # noqa: E402
+from finreport import kpi as KP
+from finreport import pipeline as P
 
 HEALTHY = {"NORMAL_STABLE", "STRONG_PERFORMANCE", "OPERATIONAL_IMPROVEMENT"}
 DOWN = {"CRITICAL": "HIGH", "HIGH": "MEDIUM", "MEDIUM": "MEDIUM", "LOW": "LOW"}

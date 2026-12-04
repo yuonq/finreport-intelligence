@@ -7,10 +7,9 @@ from pathlib import Path
 
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).parent))
-import metrics as M  # noqa: E402
-import pipeline as P  # noqa: E402
-import kpi as KP  # noqa: E402
+from . import metrics as M
+from . import pipeline as P
+from . import kpi as KP
 
 root, outdir = Path(sys.argv[1]), Path(sys.argv[2])
 rd = lambda p: pd.read_csv(p, encoding="utf-8-sig")

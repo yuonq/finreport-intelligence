@@ -111,6 +111,70 @@ def robustness_panel():
                     "dung": T("Đúng"), "so_nguong_khac_goc": T("Số ngưỡng dò lại khác gốc")}), hide_index=True, width="stretch")
 
 
+def real_validation_panel():
+    """Bộ dữ liệu thật: hiện kết quả kiểm định so với quyết định của sàn (tools/real_validation.py, real_calibration.py).
+    Số liệu đọc từ outputs/*.json; nói rõ cả chỗ engine thua quy tắc «lỗ ròng»."""
+    if not ctx.D.get("real"):
+        return
+    try:
+        V = json.loads((C.ROOT / "outputs" / "real_validation.json").read_text(encoding="utf-8"))["vn_profile"]
+        K = json.loads((C.ROOT / "outputs" / "real_calibration.json").read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return
+    a, ci = V["all"], V["bootstrap_95ci"]
+    t24 = K["splits"]["fit 2023 -> test 2024"]["test"]["calibrated"]
+    cr, nl, bn = a["engine_critical"], a["baseline_net_loss"], t24["beyond_net_loss"]
+    st.write("")
+    with glass("kpi_real"):
+        st.subheader(T("Kết quả trên dữ liệu thật: engine có cảnh báo trước quyết định của sàn không?"))
+        c = st.columns(3)
+        c[0].metric(T("Xếp hạng rủi ro (AUC)"), C.vn(a["auc_risk_score"], 2))
+        c[0].caption(T("Khoảng tin cậy 95%: {lo}–{hi} · {n} doanh nghiệp-năm, {p} ca bị sàn xử lý",
+                       lo=C.vn(ci["auc_risk_score"][0], 2), hi=C.vn(ci["auc_risk_score"][1], 2), n=a["rows"], p=a["positives"]))
+        c[1].metric(T("Mức CRITICAL: đúng / bắt được"), f"{C.vn(cr['precision'], 2)} / {C.vn(cr['recall'], 2)}")
+        c[1].caption(T("Quy tắc «lỗ ròng» đơn giản: {p} / {r}. Engine bắt được nhiều ca hơn nhưng báo nhầm nhiều hơn.",
+                       p=C.vn(nl["precision"], 2), r=C.vn(nl["recall"], 2)))
+        c[2].metric(T("Trong nhóm DN đang có lãi (AUC)"), C.vn(bn["auc_risk_score"], 2))
+        c[2].caption(T("Năm 2024, chưa dùng để hiệu chỉnh · {p}/{n} ca. Đây là chỗ quy tắc «lỗ ròng» không nói gì.",
+                       p=bn["positives"], n=bn["rows"]))
+        try:   # kiểm tra ngoài mẫu đã đăng ký trước (năm tài chính 2018-2021, docs/history-test-results.md)
+            H = json.loads((C.ROOT / "outputs" / "history_test.json").read_text(encoding="utf-8"))["profiles"]["TH_VN"]
+        except Exception:  # noqa: BLE001
+            H = None
+        if H:
+            hp, hc = H["primary_12m"], H["intervals_12m"]
+            st.markdown(f"**{T('Kiểm tra ngoài mẫu đăng ký trước, năm tài chính 2018–2021')}**")
+            h = st.columns(3)
+            h[0].metric(T("AUC, mọi DN"), C.vn(hp["auc_all"], 2))
+            h[0].caption(T("{lo}–{hi} · {n} DN-năm, {p} ca", lo=C.vn(hc["auc_all"][0], 2), hi=C.vn(hc["auc_all"][1], 2),
+                           n=hp["rows"], p=hp["positives"]))
+            h[1].metric(T("AUC, DN đang có lãi"), C.vn(hp["auc_profitable"], 2))
+            h[1].caption(T("{lo}–{hi}: cận dưới trên 0,5, giả thuyết được ủng hộ", lo=C.vn(hc["auc_profitable"][0], 2),
+                           hi=C.vn(hc["auc_profitable"][1], 2)))
+            h[2].metric(T("F1: CRITICAL / lỗ ròng"), f"{C.vn(hp['critical']['f1'], 2)} / {C.vn(hp['net_loss']['f1'], 2)}")
+            h[2].caption(T("Quy tắc lỗ ròng vẫn tốt hơn khi dùng làm báo động"))
+        try:   # vòng 4: ~1.000 DN mới chưa từng dùng (docs/round4-results.md)
+            E4 = json.loads((C.ROOT / "outputs" / "round4_engine.json").read_text(encoding="utf-8"))
+            S4 = json.loads((C.ROOT / "outputs" / "round4_test.json").read_text(encoding="utf-8"))["primary_12m"]
+        except Exception:  # noqa: BLE001
+            E4 = S4 = None
+        if E4 and S4:
+            ep, ec = E4["primary_12m"], E4["intervals_12m"]
+            st.markdown(f"**{T('Kiểm tra đăng ký trước trên DN mới (vòng 4), năm tài chính 2018–2024')}**")
+            g = st.columns(3)
+            g[0].metric(T("Engine, DN đang có lãi (AUC)"), C.vn(ep["auc_profitable"], 2))
+            g[0].caption(T("{lo}–{hi} · {p} ca trong {n} DN-năm có lãi", lo=C.vn(ec["auc_profitable"][0], 2),
+                           hi=C.vn(ec["auc_profitable"][1], 2), p=ep["profitable_positives"], n=ep["profitable_rows"]))
+            g[1].metric(T("Scorecard, DN có lãi chưa bị xử lý (AUC)"), C.vn(S4["auc"]["scorecard"], 2),
+                        delta=C.vn(S4["auc_diff_scorecard_minus"]["engine_round2"]["diff"], 3, plus=True) + " " + T("so với engine"))
+            g[1].caption(T("{lo}–{hi} · huấn luyện trên 279 DN, kiểm tra trên DN mới",
+                           lo=C.vn(S4["auc_ci"]["scorecard"][0], 2), hi=C.vn(S4["auc_ci"]["scorecard"][1], 2)))
+            g[2].metric(T("Altman Z″ trên cùng các dòng (AUC)"), C.vn(S4["auc"]["altman_z2"], 2))
+            g[2].caption(T("Brier scorecard {b} so với tỷ lệ nền {r}", b=C.vn(S4["brier"], 4), r=C.vn(S4["brier_base_rate"], 4)))
+        tcap(T("Dùng điểm rủi ro như danh sách cần xem trước, không phải kết luận. Chi tiết và giới hạn: docs/case-study.md, docs/history-test-results.md, docs/round4-results.md. "
+               "Không phải khuyến nghị đầu tư."))
+
+
 def page_kpi():
     hero(T("KPI & xuất file"), T("Chấm lại trên bộ dữ liệu đang chọn"))
     gaps_notice()
@@ -188,6 +252,7 @@ def page_kpi():
                              "nên đây là kết quả trong mẫu; cần một bộ dữ liệu độc lập để đo khách quan."))
 
         robustness_panel()
+    real_validation_panel()
 
     st.write("")
     val = ctx.D["validation"]

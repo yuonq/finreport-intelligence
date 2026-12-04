@@ -14,8 +14,7 @@ from pathlib import Path
 
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).parent))
-import metrics as M  # noqa: E402
+from . import metrics as M
 
 root, outdir = Path(sys.argv[1]), Path(sys.argv[2])
 raw = M.load(root / "data")

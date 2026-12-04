@@ -4,8 +4,8 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-import guard as G
-import signals as S
+from finreport import guard as G
+from finreport import signals as S
 
 SEVERITIES = {"LOW", "MEDIUM", "HIGH", "CRITICAL"}
 

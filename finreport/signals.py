@@ -40,11 +40,14 @@ def features(m: pd.DataFrame) -> pd.DataFrame:
     f["ar_minus_rev_growth"] = f.accounts_receivable_growth_pct - f.revenue_growth_pct
     f["inv_minus_rev_growth"] = f.inventory_growth_pct - f.revenue_growth_pct
     f["ni_margin_trend"] = f["net_margin_pct_d2"]
+    f["net_income_prev_vnd_mn"] = lag("net_income_vnd_mn", 1)
 
-    # Peer benchmark per year (same sub-industry)
+    # Peer benchmark per year; per (year, peer_group) when compute() output carries a peer_group column
+    # (TH_VN: one industry at a time, see peer_groups). The synthetic dataset is one sub-industry, so no column.
+    by = ["fiscal_year", "peer_group"] if "peer_group" in f.columns else "fiscal_year"
     for col in ["gross_margin_pct", "operating_margin_pct", "dso_end_days", "dio_end_days",
                 "debt_to_assets_pct", "current_ratio_x", "revenue_growth_pct", "interest_coverage_x"]:
-        yr = f.groupby("fiscal_year")[col]
+        yr = f.groupby(by)[col]
         f[f"{col}_peer_med"] = yr.transform("median")
         f[f"{col}_peer_rel"] = f[col] / f[f"{col}_peer_med"]
         f[f"{col}_peer_pct"] = yr.rank(pct=True)
@@ -115,6 +118,45 @@ TH = dict(  # every threshold in one table; each has a financial meaning and can
     cfo_ni_good=1.0,      # CFO/net income: good level (positive signals)
     rev_hot=1.25,         # hot revenue growth: > 1.25 × industry median
 )
+
+
+# Profile for listed Vietnamese companies (datapack_real/). TH above stays the default and is unchanged, so every
+# result on the synthetic dataset is unchanged. TH_VN adds level rules (losses, negative equity, accumulated losses:
+# what the exchange acts on) that override a "positive" scenario, and re-calibrated values for a few thresholds.
+# The values marked "calibrated" come from tools/real_calibration.py, fitted on fiscal years 2023-2024 only;
+# fiscal year 2025 is kept for the test (outputs/real_calibration.json).
+LEVEL_TEXT = {  # code -> (Vietnamese, English); no figures, so the number-guard has nothing to check
+    "NET_LOSS": ("lỗ ròng", "net loss"),
+    "CONSEC_LOSS": ("lỗ hai năm liên tiếp", "losses two years in a row"),
+    "NEG_EQUITY": ("vốn chủ sở hữu âm", "negative equity"),
+    "ACCUM_LOSS": ("lỗ lũy kế (LNST chưa phân phối âm)", "accumulated losses (negative retained earnings)"),
+}
+# calibrated (fit 2023-2024, objective F1 of severity >= HIGH): icr 4 -> 3, risk_high 0.35 -> 0.65, accumulated-loss
+# rule on; debt_mat 40 and high_da 35 were kept by the fit. The fit surface is almost flat: the level rules carry the gain.
+TH_VN = {**TH, "level_rules": True, "accum_loss": True, "icr": 3.0, "risk_high": 0.65, "peer_by_industry": True}
+MIN_PEER_GROUP = 8   # industries with fewer companies are pooled into one "other" peer group
+
+
+def peer_groups(company: pd.DataFrame, min_group: int = MIN_PEER_GROUP) -> pd.Series:
+    """Peer group per company: its industry, or "other" when the industry has fewer than min_group companies."""
+    size = company.industry.map(company.industry.value_counts())
+    return company.industry.where(size >= min_group, "other")
+
+
+def level_flags(r, th=TH) -> list[str]:
+    """Level rules, active only in profiles with th["level_rules"] (TH_VN). Returns LEVEL_TEXT codes."""
+    if not th.get("level_rules"):
+        return []
+    out = []
+    if r.net_income_vnd_mn < 0:
+        out.append("NET_LOSS")
+        if getattr(r, "net_income_prev_vnd_mn", np.nan) < 0:
+            out.append("CONSEC_LOSS")
+    if getattr(r, "total_equity_vnd_mn", np.nan) <= 0:
+        out.append("NEG_EQUITY")
+    if th.get("accum_loss") and getattr(r, "retained_earnings_vnd_mn", np.nan) < 0:
+        out.append("ACCUM_LOSS")
+    return out
 
 
 def detect(f: pd.DataFrame, th=TH) -> pd.DataFrame:
@@ -233,9 +275,12 @@ def _scenario(r, sig, was_distressed, th=TH):
 
 def _severity(r, sig, scenario, risk, th=TH):
     """Escalation ladder: each step has an explicit financial reason (returned as Vietnamese text for the UI)."""
+    lv = level_flags(r, th)
+    if lv:                              # TH_VN only: a level rule is never switched off by a positive scenario
+        return "CRITICAL", "Mức tuyệt đối: " + "; ".join(LEVEL_TEXT[k][0] for k in lv)
     if scenario in POSITIVE:
         return "LOW", "Không có tín hiệu rủi ro chính"
-    n_risk = int(sig[RISK_SIGNALS].sum())
+    n_risk = sum(bool(sig[k]) for k in RISK_SIGNALS)
     if r.net_income_vnd_mn < 0 or sig.CFO_NEGATIVE:
         return "CRITICAL", "Lỗ ròng hoặc CFO âm"
     if r.interest_coverage_x < th["icr_crit"] and r.debt_to_assets_pct >= th["high_da"]:
@@ -251,6 +296,8 @@ def _severity(r, sig, scenario, risk, th=TH):
 
 
 def _health(scenario, severity, n_risk):
+    if severity == "CRITICAL" and scenario in POSITIVE:
+        return "HIGH_RISK"   # only reachable through a level rule (TH_VN); positive scenarios are LOW otherwise
     if scenario == "FINANCIAL_RECOVERY":
         return "RECOVERING"
     if scenario in POSITIVE:
@@ -268,16 +315,28 @@ SEV_FLOOR = {"CRITICAL": 0.72, "HIGH": 0.42, "MEDIUM": 0.20, "LOW": 0.0}
 SEV_ORDER = {"CRITICAL": 0, "HIGH": 1, "MEDIUM": 2, "LOW": 3}
 
 
+class _Rec(dict):
+    """A row as a dict with attribute access (r.col): same reads as a pandas row, about 10x faster in the loop below."""
+    def __getattr__(self, k):
+        try:
+            return self[k]
+        except KeyError:
+            raise AttributeError(k) from None
+
+
 def classify(f: pd.DataFrame, s: pd.DataFrame, risk: pd.Series, th=TH) -> pd.DataFrame:
     rows, seen = [], {}
+    recs = dict(zip(f.index, map(_Rec, f.to_dict("records"))))
+    sigs = dict(zip(s.index, map(_Rec, s.to_dict("records"))))
     for i in f.index:
-        r, sig = f.loc[i], s.loc[i]
+        r, sig = recs[i], sigs[i]
         sc = _scenario(r, sig, seen.get(r.company_id, False), th)
         seen[r.company_id] = seen.get(r.company_id, False) or bool(sig.LOW_MARGIN and r.debt_to_assets_pct >= th["da_distress"])
         sev, sev_reason = _severity(r, sig, sc, risk[i], th)
-        n_risk = int(sig[RISK_SIGNALS].sum())
-        rs = float(risk[i]) if sc in POSITIVE else max(float(risk[i]), SEV_FLOOR[sev])
+        n_risk = sum(bool(sig[k]) for k in RISK_SIGNALS)
+        rs = float(risk[i]) if (sc in POSITIVE and sev == "LOW") else max(float(risk[i]), SEV_FLOOR[sev])
         rows.append({"scenario": sc, "severity": sev, "severity_reason": sev_reason,
+                     "level_flags": ";".join(level_flags(r, th)),
                      "health": _health(sc, sev, n_risk), "risk_score": round(rs, 4), "n_risk_signals": n_risk})
     return pd.DataFrame(rows, index=f.index)
 

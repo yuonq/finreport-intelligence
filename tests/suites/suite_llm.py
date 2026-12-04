@@ -12,11 +12,10 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path[:0] = [str(ROOT / "app"), str(ROOT / "finreport")]
 import core as C  # noqa: E402
-import llm as L  # noqa: E402
+from finreport import llm as L
 import requests  # noqa: E402
-from chatbot import ChatBot  # noqa: E402
+from finreport.chatbot import ChatBot
 
 dp = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "datapack"
 D = C.run_all(dp)

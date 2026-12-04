@@ -12,10 +12,8 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "finreport"))
-sys.path.insert(0, str(ROOT / "app"))
 import core as C  # noqa: E402
-from chatbot import ChatBot  # noqa: E402
+from finreport.chatbot import ChatBot
 
 dp = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "datapack"
 D = C.run_all(dp)
@@ -151,7 +149,7 @@ checks.append({"q": "gợi ý khi chưa nhận ra đều trả lời được", 
                "suggest": sug, "ms": 0, "err": str(bad)})
 print(f"  [{'OK' if ok_s else 'XX'}]  gợi ý khi chưa nhận ra: {sug}")
 # mọi câu trong ngân hàng gợi ý cũng phải được trả lời
-import chatbot as CBm  # noqa: E402
+from finreport import chatbot as CBm
 bank_bad = [s for s in (x.format(c="C012", y=Y) for x in CBm.BANK) if bot.respond(s)[0]["intent"] == "HELP"]
 checks.append({"q": f"{len(CBm.BANK)} câu gợi ý mẫu đều trả lời được", "ok": not bank_bad, "intent": "", "title": str(bank_bad),
                "suggest": [], "ms": 0, "err": ""})

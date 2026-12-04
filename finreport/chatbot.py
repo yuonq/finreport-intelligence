@@ -19,11 +19,11 @@ import re
 import numpy as np
 import pandas as pd
 
-import app_guide as G
-import metrics as M
-import signals as S
-from ask import (DIRECTION, HEALTH_VI, KEY_METRICS, LABEL, RAW_FIELDS, SEV_VI, Asker, fmt, reason_text, vn)
-from qa import detect_metric, detect_quantities, norm
+from . import app_guide as G
+from . import metrics as M
+from . import signals as S
+from .ask import (DIRECTION, HEALTH_VI, KEY_METRICS, LABEL, RAW_FIELDS, SEV_VI, Asker, fmt, reason_text, vn)
+from .qa import detect_metric, detect_quantities, norm
 
 # ---- what each metric means (plain-language explanation)
 MEANING = {
@@ -162,8 +162,10 @@ STOP = {"cua", "la", "co", "khong", "nao", "the", "thi", "va", "voi", "nam", "ch
 
 
 class ChatBot:
-    def __init__(self, asker: Asker, full: pd.DataFrame):
+    def __init__(self, asker: Asker, full: pd.DataFrame, th: dict | None = None):
         self.a, self.full = asker, full
+        self.th = S.TH if th is None else th          # the threshold profile the engine ran with (TH or TH_VN)
+        self.th_name = "TH_VN" if self.th.get("level_rules") else "TH"
         self.years = asker.years
         self.phrase = {}
         for col in set(LABEL) | set(ALIAS):
@@ -481,7 +483,7 @@ class ChatBot:
     def method(self) -> dict:
         n_risk = sum(1 for v in S.SIGNAL_META.values() if v[0] == "risk")
         return self.pack("ABOUT", "Hệ thống cảnh báo dựa trên tiêu chí gì?",
-                         [f"Mỗi doanh nghiệp, mỗi năm đi qua 4 bước, đều bằng luật công khai trong signals.py ({len(S.TH)} ngưỡng):",
+                         [f"Mỗi doanh nghiệp, mỗi năm đi qua 4 bước, đều bằng luật công khai trong signals.py ({len(self.th)} ngưỡng):",
                           f"• Tín hiệu: {len(S.SIGNAL_META)} tín hiệu ({n_risk} rủi ro, {len(S.SIGNAL_META) - n_risk} tích cực) "
                           "về biên lợi nhuận, dòng tiền, phải thu, tồn kho, nợ vay, thanh khoản; nhiều tín hiệu so với trung vị ngành.",
                           "• Điểm rủi ro 0–1: 6 thành phần có trọng số, cộng thêm thành phần xấu nhất.",
@@ -667,23 +669,23 @@ class ChatBot:
                          sources=("nguồn: " + ", ".join(f[1])) if f else "", conf=1.0)
 
     def thresh_lines(self, col) -> list[str]:
-        return [d.format(v=_n(S.TH[k], 2).rstrip("0").rstrip(",")) for k, d in THRESH.get(col, []) if k in S.TH]
+        return [d.format(v=_n(self.th[k], 2).rstrip("0").rstrip(",")) for k, d in THRESH.get(col, []) if k in self.th]
 
     def thresholds(self, col) -> dict:
         if col and THRESH.get(col):
             lines = self.thresh_lines(col)
             return self.pack("THRESHOLDS", f"Ngưỡng cảnh báo liên quan đến {LABEL.get(col, col)}", ["• " + x for x in lines] +
                              ["Có thể đổi các ngưỡng này ở màn hình Kiểm chứng rồi chạy lại engine."],
-                             sources="finreport/signals.py › TH", conf=1.0)
+                             sources=f"finreport/signals.py › {self.th_name}", conf=1.0)
         rows = []
         for c, items in THRESH.items():
             for k, d in items:
-                if k in S.TH and not any(r["Khóa"] == k for r in rows):
-                    rows.append({"Chỉ tiêu": LABEL.get(c, c), "Khóa": k, "Giá trị": vn(S.TH[k], 2), "Ý nghĩa": d.format(v=_n(S.TH[k], 2))})
-        return self.pack("THRESHOLDS", f"Engine dùng {len(S.TH)} ngưỡng, khai báo tập trung trong signals.TH",
+                if k in self.th and not any(r["Khóa"] == k for r in rows):
+                    rows.append({"Chỉ tiêu": LABEL.get(c, c), "Khóa": k, "Giá trị": vn(self.th[k], 2), "Ý nghĩa": d.format(v=_n(self.th[k], 2))})
+        return self.pack("THRESHOLDS", f"Engine dùng {len(self.th)} ngưỡng, khai báo tập trung trong signals.{self.th_name}",
                          ["Bảng dưới là các ngưỡng gắn với từng chỉ tiêu. Hỏi “ngưỡng cảnh báo DSO” để xem riêng một chỉ tiêu; "
                           "màn hình Kiểm chứng cho đổi ngưỡng rồi chạy lại engine."], pd.DataFrame(rows),
-                         sources="finreport/signals.py › TH", conf=1.0)
+                         sources=f"finreport/signals.py › {self.th_name}", conf=1.0)
 
     def company_list(self, y) -> dict:
         info = self.a.eng.raw["company"]

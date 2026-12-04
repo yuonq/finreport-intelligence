@@ -3,20 +3,17 @@ from __future__ import annotations
 
 import shutil
 import tempfile
-import threading
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-from dataset import locate, rd
+from dataset import locate, profile, rd
 from presentation import KEY, REQUIRED
-import kpi as KP  # noqa: E402
-import pipeline as P  # noqa: E402
-import signals as S  # noqa: E402
+from finreport import kpi as KP
+from finreport import pipeline as P
 
 # ---------------- kiểm chứng: đổi ngưỡng / sửa số liệu đầu vào rồi chạy lại đúng pipeline ----------------
-_LOCK = threading.Lock()
 
 # Ngưỡng cho phép đổi trên giao diện: (khóa trong signals.TH, nhãn, min, max, bước)
 TH_EDIT = [
@@ -135,14 +132,9 @@ def _run_variant(root: Path, src: Path, applied: list, th_over, edits, keep_iden
                     cfd.loc[m2, "net_income_vnd_mn"] = isd.loc[msk, "net_income_vnd_mn"].iloc[0]
         for f, df in frames.items():
             df.to_csv(src / "data" / f, index=False, encoding="utf-8-sig")
-    with _LOCK:                      # TH là dict dùng chung của engine: đổi tạm, chạy, trả lại nguyên trạng
-        old_th = dict(S.TH)
-        try:
-            if th_over:
-                S.TH.update(th_over)
-            out, audit, validation, f, s, comp, ms = P.run(src)
-        finally:
-            S.TH.clear(); S.TH.update(old_th)
+    # ngưỡng đổi được truyền thẳng vào pipeline (bản sao của bộ ngưỡng đang dùng), không sửa dict dùng chung S.TH
+    th = {**profile(root)[1], **(th_over or {})}
+    out, audit, validation, f, s, comp, ms = P.run(src, th)
     alerts = KP.alert_eval(out, f, rd(locate(root, "scenario_labels*.csv")))
     return {"out": out, "audit": audit, "validation": validation, "features": f, "alerts": alerts, "ms": ms,
             "applied": pd.DataFrame(applied)}

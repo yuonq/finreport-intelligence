@@ -10,7 +10,6 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "app"))
 import core as C  # noqa: E402
 
 dp = Path(sys.argv[1])

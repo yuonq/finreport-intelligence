@@ -1,7 +1,8 @@
-pandas>=2.0
-numpy>=1.24
-streamlit>=1.60
-plotly>=5.23
-jinja2>=3.1        # pandas Styler (coloured tables in the UI)
-requests>=2.31     # optional: Gemini-backed assistant (needs Internet + API key)
+pandas>=2.0,<4
+numpy>=1.24,<3
+streamlit>=1.60,<2
+plotly>=5.23,<8
+jinja2>=3.1,<4        # pandas Styler (coloured tables in the UI)
+requests>=2.31,<3     # optional: Gemini-backed assistant (needs Internet + API key)
+# Exact tested environment: requirements-lock.txt (pip install -r requirements-lock.txt)
 # Tested with: Python 3.13, streamlit 1.67, pandas 3.1, numpy 2.5, plotly 7.2

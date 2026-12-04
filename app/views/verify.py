@@ -24,22 +24,25 @@ def page_verify():
         for k in ["th_res", "ed_res"]:
             st.session_state.pop(k, None)
         st.session_state["ver_fp"] = ctx.FP
+        for k, *_ in C.TH_ALL:   # bộ dữ liệu khác có thể dùng bộ ngưỡng khác (TH / TH_VN): đặt lại thanh trượt
+            st.session_state.pop(f"th_{k}", None)
+    BASE = ctx.D["th"]   # bộ ngưỡng đang dùng cho bộ dữ liệu này
     t1, t2 = st.tabs([":material/tune: " + T("Đổi ngưỡng cảnh báo"),
                       ":material/edit_note: " + T("Sửa số liệu đầu vào (tình huống ngoài kịch bản)")])
 
     with t1:
         def reset_th():
             for k, *_ in C.TH_ALL:
-                st.session_state[f"th_{k}"] = float(C.S.TH[k])
+                st.session_state[f"th_{k}"] = float(BASE[k])
             st.session_state.pop("th_res", None)
         for k, *_ in C.TH_ALL:
-            st.session_state.setdefault(f"th_{k}", float(C.S.TH[k]))
+            st.session_state.setdefault(f"th_{k}", float(BASE[k]))
 
         def th_sliders(items):
             cols = st.columns(2)
             for i, (k, lab, lo, hi, stp) in enumerate(items):
-                opts = grid_opts(lo, hi, stp, [C.S.TH[k], st.session_state.get(f"th_{k}")])
-                cols[i % 2].select_slider(f"{th_label(lab)} · {T('Gốc')} {C.vn(C.S.TH[k], 2)}", options=opts,
+                opts = grid_opts(lo, hi, stp, [BASE[k], st.session_state.get(f"th_{k}")])
+                cols[i % 2].select_slider(f"{th_label(lab)} · {T('Gốc')} {C.vn(BASE[k], 2)}", options=opts,
                                           format_func=lambda v: C.vn(v, 2), key=f"th_{k}",
                                           help=T("Mã ngưỡng: {k}", k=k) if tech() else None)
 
@@ -47,7 +50,7 @@ def page_verify():
             st.markdown(T("**{n} ngưỡng chính**", n=len(C.TH_EDIT)))
             th_sliders(C.TH_EDIT)
             n_more = len(C.TH_ALL) - len(C.TH_EDIT)
-            n_chg = sum(abs(st.session_state[f"th_{k}"] - C.S.TH[k]) > 1e-9 for _, g in C.TH_MORE for k, *_ in g)
+            n_chg = sum(abs(st.session_state[f"th_{k}"] - BASE[k]) > 1e-9 for _, g in C.TH_MORE for k, *_ in g)
             with st.expander(T("Tất cả {n} ngưỡng: thêm {m} ngưỡng khác", n=len(C.TH_ALL), m=n_more)
                              + (T(" ({n} đã đổi)", n=n_chg) if n_chg else ""), expanded=bool(n_chg)):
                 for gname, items in C.TH_MORE:
@@ -57,7 +60,7 @@ def page_verify():
         st.button(T("Trả về ngưỡng gốc"), on_click=reset_th, icon=":material/restart_alt:")
         if run:
             over = {k: st.session_state[f"th_{k}"] for k, *_ in C.TH_ALL
-                    if abs(st.session_state[f"th_{k}"] - C.S.TH[k]) > 1e-9}
+                    if abs(st.session_state[f"th_{k}"] - BASE[k]) > 1e-9}
             with st.spinner(T("Đang chạy lại pipeline…")):
                 st.session_state["th_res"] = (over, C.run_variant(ctx.root, over))
         if "th_res" in st.session_state:
@@ -68,7 +71,7 @@ def page_verify():
                 with glass("ver_th"):
                     th_lab = {k: th_label(lab) for k, lab, *_ in C.TH_ALL}
                     st.markdown("**" + T("Ngưỡng đã đổi:") + "** " + " · ".join(
-                        (f"`{k}`" if tech() else th_lab.get(k, k)) + f" {C.vn(C.S.TH[k], 2)} → **{C.vn(x, 2)}**"
+                        (f"`{k}`" if tech() else th_lab.get(k, k)) + f" {C.vn(BASE[k], 2)} → **{C.vn(x, 2)}**"
                         for k, x in over.items()))
                     dif = C.diff_outputs(ctx.OUT, v["out"])
                     m1, m2, m3 = st.columns(3)

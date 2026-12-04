@@ -4,10 +4,10 @@ from __future__ import annotations
 import pandas as pd
 import pytest
 
-import kpi as KP
-import metrics as M
-import pipeline as P
-import qa as QA
+from finreport import kpi as KP
+from finreport import metrics as M
+from finreport import pipeline as P
+from finreport import qa as QA
 
 
 @pytest.mark.parametrize(("col", "tol"), [("gross_margin_pct", 0.05), ("current_ratio_x", 0.01),

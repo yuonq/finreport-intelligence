@@ -52,8 +52,7 @@ with st.sidebar:
     _cls = "brand has-logo" if "brandlogo" in _logo else "brand"
     st.markdown(f'<div class="{_cls}">{_logo}<div><div class="name">FinReport Intelligence</div>'
                 '<div class="sub">Calculate · Verify · Explain</div></div></div>', unsafe_allow_html=True)
-    st.markdown('<span class="chip" style="margin-top:10px;background:linear-gradient(135deg,var(--warning-soft),var(--warning));color:var(--warning-ink)">'
-                + T("DỮ LIỆU GIẢ LẬP") + '</span>', unsafe_allow_html=True)
+    chip = st.empty()   # nhãn giả lập / dữ liệu thật: điền sau khi biết bộ dữ liệu
     st.segmented_control("Ngôn ngữ / Language", list(LANGS), key="lang", format_func=LANGS.get,
                          label_visibility="collapsed", width="stretch")
     if st.session_state.get("lang") not in LANGS:   # bấm lại nút đang chọn sẽ bỏ chọn: giữ tiếng Việt
@@ -61,16 +60,28 @@ with st.sidebar:
     with st.expander(T("Nguồn dữ liệu"), expanded=False, icon=":material/database:"):
         dflt = C.default_datapack()
         local = is_local()
-        modes = ["Thư mục trên máy chủ", "Tải lên tệp .zip"] if local else ["Bộ dữ liệu mặc định", "Tải lên tệp .zip"]
+        packs = C.bundled_packs()          # nhãn -> thư mục của bộ dữ liệu đi kèm app
+        pack_of = {v: k for k, v in packs.items()}
+        modes = ["Bộ dữ liệu đi kèm", "Thư mục trên máy chủ", "Tải lên tệp .zip"] if local else ["Bộ dữ liệu đi kèm", "Tải lên tệp .zip"]
+        if not packs:
+            modes = modes[1:]
+        if "src_mode" not in st.session_state:   # FINREPORT_DATAPACK trỏ ra ngoài bộ đi kèm: mở sẵn ô thư mục
+            st.session_state["src_mode"] = "Thư mục trên máy chủ" if (local and dflt and dflt not in pack_of) else modes[0]
         mode = st.radio(T("Chọn bộ dữ liệu"), modes, key="src_mode", label_visibility="collapsed", format_func=T)
         root = None
-        if mode == "Thư mục trên máy chủ":
+        if mode == "Bộ dữ liệu đi kèm":
+            if "src_pack" not in st.session_state:   # ?data=real ở lần tải đầu mở thẳng bộ dữ liệu thật
+                real = [k for k, v in packs.items() if v.name == "datapack_real"]
+                st.session_state["src_pack"] = (real[0] if real and st.query_params.get("data") == "real"
+                                                else pack_of.get(dflt, next(iter(packs))))
+            lab = st.selectbox(T("Bộ dữ liệu"), list(packs), key="src_pack", format_func=T)
+            root = packs[lab]
+            if not local:
+                tcap(T("Bản triển khai công khai chỉ dùng bộ dữ liệu đi kèm app hoặc tệp .zip tải lên."))
+        elif mode == "Thư mục trên máy chủ":
             path = st.text_input(T("Đường dẫn bộ dữ liệu (thư mục chứa data/)"), value=str(dflt or ""), key="src_path")
             if path:
                 root = Path(path).expanduser()
-        elif mode == "Bộ dữ liệu mặc định":
-            root = dflt
-            tcap(T("Bản triển khai công khai chỉ dùng bộ dữ liệu đi kèm app hoặc tệp .zip tải lên."))
         else:
             up = st.file_uploader(T("Bộ dữ liệu (.zip)"), type=["zip"], key="src_zip",
                                   help=T("Zip chứa thư mục data/ (và tùy chọn reference/, templates/), hoặc chỉ 5 tệp CSV của data.")
@@ -107,6 +118,12 @@ except Exception as ex:  # lỗi khác của dữ liệu: báo rõ, không dừn
     st.error(T("Không chạy được engine trên bộ dữ liệu này: {err}", err=f"{type(ex).__name__}: {ex}"))
     st.stop()
 ctx.D = D
+_chip_style = ("background:linear-gradient(135deg,var(--teal),var(--success));color:#fff" if D["real"]
+               else "background:linear-gradient(135deg,var(--warning-soft),var(--warning));color:var(--warning-ink)")
+chip.markdown(f'<span class="chip" style="margin-top:10px;{_chip_style}">'
+              + (T("DỮ LIỆU THẬT · CÔNG KHAI") if D["real"] else T("DỮ LIỆU GIẢ LẬP")) + '</span>', unsafe_allow_html=True)
+PROFILE_LABEL = {"TH": "Ngưỡng mặc định (thiết kế trên dữ liệu giả lập)",
+                 "TH_VN": "Ngưỡng cho DN niêm yết Việt Nam (luật mức tuyệt đối, so sánh trong ngành)"}
 
 FULL, OUT, AUD = D["full"], D["out"], D["audit"]
 ctx.FULL = FULL
@@ -133,11 +150,8 @@ if st.session_state["page"] not in PAGES:
 st.session_state.setdefault("year", YEARS[-1])
 if st.session_state["year"] not in YEARS:
     st.session_state["year"] = YEARS[-1]
-st.session_state.setdefault("co", FULL[FULL.fiscal_year == YEARS[-1]].sort_values("priority_rank").company_id.iloc[0])
-if st.session_state["co"] not in COS:
-    st.session_state["co"] = COS[0]
 
-import llm as LLM  # noqa: E402 - finreport/ đã có trong sys.path qua core
+from finreport import llm as LLM  # noqa: E402
 
 
 if "llm_loaded" not in st.session_state:   # phiên mới (kể cả F5): nạp key và trạng thái công tắc đã lưu trên máy
@@ -154,6 +168,19 @@ with st.sidebar:
     with st.container(key="nav"):
         st.radio(T("Màn hình"), PAGES, key="page", label_visibility="collapsed", format_func=lambda p: f"{ICONS[p]}  {T(p)}")
     st.selectbox(T("Năm tài chính"), YEARS, key="year")
+    INDUSTRY = None   # lọc theo ngành: chỉ hiện khi bộ dữ liệu có nhiều ngành (bộ dữ liệu thật)
+    _ind = ["Tất cả"] + INFO.industry.value_counts().index.tolist() if "industry" in INFO.columns else ["Tất cả"]
+    if len(_ind) > 2:
+        if st.session_state.get("industry") not in _ind:
+            st.session_state["industry"] = "Tất cả"
+        st.selectbox(T("Ngành"), _ind, key="industry",
+                     format_func=lambda v: T(v) if v == "Tất cả" else f"{v} ({int((INFO.industry == v).sum())})")
+        if st.session_state["industry"] != "Tất cả":
+            INDUSTRY = st.session_state["industry"]
+            COS = INFO.index[INFO.industry == INDUSTRY].tolist()
+            FULL = FULL[FULL.company_id.isin(COS)]
+            ctx.COS, ctx.FULL = COS, FULL
+    ctx.INDUSTRY = INDUSTRY
     with st.expander(T("Cài đặt"), expanded=False, icon=":material/settings:"):
         st.toggle(T("Hiện chi tiết kỹ thuật"), key="tech",
                   help=T("Tắt: giao diện tối giản, chỉ kết quả chính. Bật: hiện đầy đủ (3 bước Verify, number-guard, mã kịch bản, "
@@ -185,17 +212,33 @@ with st.sidebar:
             f'{T("Bộ dữ liệu")} <span class="mono">{e(Path(D["root"]).name)}</span><br>'
             f'{T("{n} doanh nghiệp", n=len(COS))} · {YEARS[0]}–{YEARS[-1]} · {T("triệu VND")}<br>'
             f'{T("Kiểm tra dữ liệu")} {int((val.status == "PASS").sum())}/{len(val)} · Verify {v_ok}/{len(AUD)}<br>'
-            f'Number-guard {g_ok}/{len(AUD)}</div>', unsafe_allow_html=True)
+            f'Number-guard {g_ok}/{len(AUD)}<br>'
+            f'{T("Bộ ngưỡng")} <span class="mono">{D["profile"]}</span></div>', unsafe_allow_html=True)
     else:
-        all_ok = v_ok == len(AUD) and g_ok == len(AUD) and bool((val.status == "PASS").all())
+        # Đẳng thức kế toán sai là lỗi; biến động bất thường so với năm trước và số đầu kỳ trình bày lại chỉ là điểm cần xem
+        soft = val.check.str.startswith("Outlier") | val.check.str.startswith("CF continuity")
+        n_hard = int(((val.status != "PASS") & ~soft).sum())
+        n_soft = int(((val.status != "PASS") & soft).sum())
+        all_ok = v_ok == len(AUD) and g_ok == len(AUD) and n_hard == 0
+        notes = []
+        if n_hard:
+            notes.append(T("{n} dòng số liệu nguồn không khớp đẳng thức kế toán", n=n_hard))
+        if n_soft:
+            notes.append(T("{n} biến động bất thường cần xem", n=n_soft))
         st.markdown(
             f'<div class="sidecard"><span class="ok"></span><b>'
             f'{T("Số liệu đã được kiểm chứng") if all_ok else T("Có dòng chưa qua kiểm chứng")}</b><br>'
-            f'{T("{n} doanh nghiệp", n=len(COS))} · {YEARS[0]}–{YEARS[-1]}<br>{T("Đơn vị: triệu VND")}</div>', unsafe_allow_html=True)
+            + "".join(f'<span style="font-size:.85em">{e(x)}</span><br>' for x in notes) +
+            f'{T("{n} doanh nghiệp", n=len(COS))} · {YEARS[0]}–{YEARS[-1]}<br>{T("Đơn vị: triệu VND")}<br>'
+            f'{T(PROFILE_LABEL[D["profile"]])}</div>', unsafe_allow_html=True)
     if GAPS:
         n_co = len({g["company_id"] for g in GAPS})
         st.markdown(f'<div class="sidecard warn"><b>⚠ {T("{n} doanh nghiệp thiếu dữ liệu", n=n_co)}</b><br>'
                     f'{T("Xem chi tiết ở màn hình Tổng quan ngành.")}</div>', unsafe_allow_html=True)
+
+st.session_state.setdefault("co", FULL[FULL.fiscal_year == YEARS[-1]].sort_values("priority_rank").company_id.iloc[0])
+if st.session_state["co"] not in COS:
+    st.session_state["co"] = FULL[FULL.fiscal_year == YEARS[-1]].sort_values("priority_rank").company_id.iloc[0]         if len(FULL[FULL.fiscal_year == YEARS[-1]]) else COS[0]
 
 PAGE, Y = st.session_state["page"], st.session_state["year"]
 ctx.PAGE = PAGE

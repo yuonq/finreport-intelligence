@@ -33,7 +33,8 @@ def test_suite(script: str, needs_datapack: bool, tmp_path: Path) -> None:
     if needs_datapack:
         cmd.append(str(DATAPACK))
     cmd.append(str(tmp_path / "result.json"))
-    env = {**os.environ, "PYTHONUTF8": "1", "FINREPORT_NO_BROWSER": "1"}
+    env = {**os.environ, "PYTHONUTF8": "1", "FINREPORT_NO_BROWSER": "1",
+           "PYTHONPATH": os.pathsep.join(str(ROOT / d) for d in ("", "app", "tools"))}   # suites import app/ modules
     env.pop("GEMINI_API_KEY", None)
     proc = subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, text=True, encoding="utf-8",
                           errors="replace", timeout=900)

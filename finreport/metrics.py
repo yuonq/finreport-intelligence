@@ -93,6 +93,10 @@ def load(data_dir: str | Path) -> dict[str, pd.DataFrame]:
     return {k: _read(d / v) for k, v in FILES.items()}
 
 
+OPTIONAL_NOTES = ["average_customer_credit_terms_days", "inventory_policy_days_target", "average_borrowing_rate_pct",
+                  "major_customer_concentration_pct", "export_revenue_pct", "capex_intensity_pct"]
+
+
 def validate(raw: dict[str, pd.DataFrame], tol: float = 1.0) -> pd.DataFrame:
     """Integrity checks. Returns one row per (check, company, year) with status."""
     rows = []
@@ -108,7 +112,8 @@ def validate(raw: dict[str, pd.DataFrame], tol: float = 1.0) -> pd.DataFrame:
         add(f"{FILES[name]}:unique_key", "ALL", "ALL", dup == 0, f"duplicates={dup}")
         miss = set(raw["company"]["company_id"]) - set(df["company_id"])
         add(f"{FILES[name]}:fk_company", "ALL", "ALL", not miss, f"missing={sorted(miss)}")
-        nulls = int(df.drop(columns=["note_text"], errors="ignore").isna().sum().sum())
+        # notes a filer may not disclose (credit terms, customer concentration, ...) can be empty; they feed no alert
+        nulls = int(df.drop(columns=["note_text", *OPTIONAL_NOTES], errors="ignore").isna().sum().sum())
         add(f"{FILES[name]}:nulls", "ALL", "ALL", nulls == 0, f"null_cells={nulls}")
 
     bs, is_, cf = raw["bs"], raw["is"], raw["cf"]
@@ -125,9 +130,12 @@ def validate(raw: dict[str, pd.DataFrame], tol: float = 1.0) -> pd.DataFrame:
         add("IS: Revenue - COGS = Gross Profit", cid, yr, abs(d) <= tol, f"diff={d:.0f}")
         d = r.net_income_vnd_mn - r.net_income_vnd_mn_is if "net_income_vnd_mn_is" in r else 0
         add("CF↔IS: Net income consistent", cid, yr, abs(d) <= tol, f"diff={d:.0f}")
+        # optional column: effect of exchange-rate changes on cash (VAS line 61), part of the net change but of no activity
+        fx = r.get("fx_effect_on_cash_vnd_mn", 0.0)
+        fx = 0.0 if pd.isna(fx) else fx
         d = (r.net_cash_from_operating_activities_vnd_mn + r.net_cash_from_investing_activities_vnd_mn
-             + r.net_cash_from_financing_activities_vnd_mn - r.net_change_in_cash_vnd_mn)
-        add("CF: CFO + CFI + CFF = Net change", cid, yr, abs(d) <= tol, f"diff={d:.0f}")
+             + r.net_cash_from_financing_activities_vnd_mn + fx - r.net_change_in_cash_vnd_mn)
+        add("CF: CFO + CFI + CFF (+ FX effect) = Net change", cid, yr, abs(d) <= tol, f"diff={d:.0f}")
     # 2) continuity: beginning cash_t = ending cash_t-1
     cf_s = cf.sort_values(KEY)
     prev = cf_s.groupby("company_id")["ending_cash_vnd_mn"].shift(1)
@@ -211,6 +219,8 @@ def compute(raw: dict[str, pd.DataFrame]) -> pd.DataFrame:
     out["inventory_target_days"] = df.inventory_policy_days_target
     out["debt_maturing_12m_pct"] = df.debt_maturing_within_12m_pct
     out["borrowing_rate_pct"] = df.average_borrowing_rate_pct
+    out["total_equity_vnd_mn"] = df.total_equity_vnd_mn          # level rules (TH_VN): negative equity
+    out["retained_earnings_vnd_mn"] = df.retained_earnings_vnd_mn  # level rules (TH_VN): accumulated losses
     return out
 
 

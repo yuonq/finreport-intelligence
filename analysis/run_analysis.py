@@ -20,8 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 HERE = ROOT / "analysis"
 SQL_DIR = HERE / "sql"
 KEY_FINDINGS = {1, 3, 5, 10}   # queries whose first insight sentence goes into the summary
-sys.path.insert(0, str(ROOT / "finreport"))
-import pipeline as P  # noqa: E402
+from finreport import pipeline as P  # noqa: E402
 
 RAW_TABLES = {
     "company_info": "data/company_info.csv",

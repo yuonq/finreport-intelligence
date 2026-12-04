@@ -14,12 +14,13 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(ROOT / "app"), str(ROOT / "finreport")]
+sys.path[:0] = [str(ROOT / "app"), str(ROOT)]   # run directly as a script: app/ modules + the finreport package
 import core as C  # noqa: E402
 
 dp = Path(sys.argv[1]) if len(sys.argv) > 1 else C.default_datapack()
 OUT = ROOT / "outputs"
-env = dict(os.environ, PYTHONUTF8="1", PYTHONNOUSERSITE="1")
+env = dict(os.environ, PYTHONUTF8="1", PYTHONNOUSERSITE="1",
+           PYTHONPATH=os.pathsep.join(str(ROOT / d) for d in ("", "app", "tools")))   # scripts import app/ and finreport
 
 SUITES = [
     ("Giao diện (7 màn hình × 2 năm, trợ lý nổi, thao tác chính, doanh nghiệp dùng chung)", ["tests/suites/suite_ui.py", "outputs/ui_test_streamlit.json"]),

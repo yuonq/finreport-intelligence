@@ -21,7 +21,7 @@ from pathlib import Path
 
 import pandas as pd
 
-import app_guide as G
+from . import app_guide as G
 
 # primary and fallback models (each has its own free quota; if the primary is out of quota or errors, try the next)
 MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]
@@ -132,7 +132,7 @@ def _fmt_table(df: pd.DataFrame | None, n=40) -> str:
     """Engine table sent to the model, numbers formatted as on screen (so the model copies them instead of rounding)."""
     if df is None or not len(df):
         return ""
-    from ask import vn
+    from .ask import vn
     t = df.head(n).copy()
     for c in t.columns:
         if pd.api.types.is_numeric_dtype(t[c]) and not pd.api.types.is_bool_dtype(t[c]):
@@ -249,7 +249,7 @@ class Extended:
             o = self.bot.a.out[(self.bot.a.out.company_id == c) & (self.bot.a.out.fiscal_year == y)]
             if r.empty or o.empty:
                 return f"Không có dữ liệu cho {c} năm {y}. Có: {', '.join(self.bot.a.ids)}; năm {self.bot.years[0]}–{self.bot.years[-1]}."
-            from ask import LABEL, fmt
+            from .ask import LABEL, fmt
             row, out = r.iloc[0], o.iloc[0]
             data = {}
             for col in [c2 for c2 in self.bot.a.out.columns if c2 in LABEL] + [c2 for c2 in RAW_COLS if c2 in r.columns]:
@@ -269,7 +269,7 @@ class Extended:
 
     @staticmethod
     def raw_fmt(col, v):
-        from ask import vn
+        from .ask import vn
         return vn(v, 2) if col.endswith(("_pct", "_x")) or col == "risk_score" else vn(v, 1) if col.endswith("_days") else vn(v, 0)
 
     # ---------------- API calls ----------------

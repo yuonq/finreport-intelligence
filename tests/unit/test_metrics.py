@@ -7,7 +7,7 @@ import math
 import numpy as np
 import pytest
 
-import metrics as M
+from finreport import metrics as M
 
 
 def _row(df, cid, year):

@@ -16,7 +16,6 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "app"))
 LOG = Path(tempfile.mkdtemp(prefix="finreport_uitest_")) / "decision_log.csv"
 os.environ["FINREPORT_LOG"] = str(LOG)
 KEYF = LOG.with_name("gemini.json")          # key lưu trong thư mục tạm, không đụng key thật trên máy
@@ -262,6 +261,56 @@ check("English: Trung tâm cảnh báo có nút và nhận xét tiếng Anh",
       not at.exception and any(b.label == "Accept alert" for b in at.button) and items and not vi_items,
       f"{len(items)} ý, còn tiếng Việt: {vi_items[:2]}; " + "; ".join(errs(at)))
 i18n._OVERRIDE = None
+
+# ---- Bộ dữ liệu thật (datapack_real, mở bằng ?data=real): bộ ngưỡng TH_VN, nhãn dữ liệu thật, lọc ngành, 7 màn hình
+if (ROOT / "datapack_real" / "data" / "income_statement.csv").exists():
+    at = AppTest.from_file(APP, default_timeout=300)
+    at.query_params["data"] = "real"
+    at.run()
+    check("Dữ liệu thật: mở bằng ?data=real, hiện nhãn dữ liệu thật",
+          not at.exception and any("DỮ LIỆU THẬT" in str(m.value) for m in at.markdown), "; ".join(errs(at)))
+    for ind in ("Tất cả", "Xây dựng và Vật liệu"):
+        at.session_state["industry"] = ind
+        for p in PAGES:
+            at.session_state["page"] = p
+            at.run()
+            check(f"Dữ liệu thật · {ind} · {p}", not at.exception, "; ".join(errs(at)))
+    at.session_state["industry"] = "Tất cả"
+    at.session_state["page"] = "Tổng quan ngành"
+    at.session_state["ov_list"] = "profitable"
+    at.run()
+    rs = [d.value for d in at.dataframe]
+    rs = rs[0].data if rs and hasattr(rs[0], "data") else (rs[0] if rs else None)
+    if (ROOT / "datapack_real" / "reference" / "scorecard_scores.csv").exists():   # scorecard vòng 4: xếp theo xác suất
+        pr = rs["probability_12m"].dropna() if rs is not None and "probability_12m" in rs else None
+        check("Dữ liệu thật: danh sách DN có lãi xếp theo xác suất scorecard giảm dần, DN ngoài phạm vi xuống cuối",
+              not at.exception and pr is not None and len(pr) > 0 and pr.is_monotonic_decreasing
+              and rs["probability_12m"].notna().iloc[:len(pr)].all(), "; ".join(errs(at)))
+        at.session_state["page"] = "Hồ sơ doanh nghiệp"
+        at.run()
+        ms = [str(m.value) for m in at.markdown]
+        lead = [i for i, v in enumerate(ms) if any(k in v for k in ("Scorecard:", "Lỗ ròng năm", "Đang bị sàn xử lý"))]
+        sev = [i for i, v in enumerate(ms) if 'class="banner"' in v and 'class="chip"' in v]
+        check("Dữ liệu thật: hồ sơ doanh nghiệp đặt tín hiệu chính (lỗ ròng / scorecard) trên mức cảnh báo",
+              not at.exception and lead and sev and lead[0] < sev[0], "; ".join(errs(at)))
+        at.session_state["page"] = "Tổng quan ngành"
+        at.run()
+        check("Dữ liệu thật: tổng quan có khung hướng dẫn đọc kết quả, danh sách mặc định Nên xem trước",
+              not at.exception and any("theo thứ tự này" in str(m.value) for m in at.markdown)
+              and at.session_state["ov_list"] == "profitable", "; ".join(errs(at)))
+    else:
+        check("Dữ liệu thật: danh sách DN có lãi xếp theo điểm rủi ro giảm dần",
+              not at.exception and rs is not None and "risk_score" in rs and rs.risk_score.is_monotonic_decreasing,
+              "; ".join(errs(at)))
+    at.session_state["page"] = "KPI & xuất file"
+    at.run()
+    check("Dữ liệu thật: trang KPI hiện kết quả so với quyết định của sàn",
+          not at.exception and any("AUC" in m.label for m in at.metric)
+          and any("Scorecard" in m.label for m in at.metric), "; ".join(errs(at)))
+    at.session_state["page"] = "Kiểm chứng"
+    at.run()
+    icr = [s.label for s in at.select_slider if "ICR dưới mức này là gánh nặng lãi vay" in s.label]
+    check("Dữ liệu thật: trang Kiểm chứng lấy gốc từ bộ ngưỡng TH_VN (ICR 3)", icr and icr[0].endswith("3,00"), str(icr))
 
 ok = sum(c["ok"] for c in checks)
 out = {"ui_smoke": f"{ok}/{len(checks)}", "checks": checks}

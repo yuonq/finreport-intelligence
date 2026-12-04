@@ -11,12 +11,25 @@ venv/
 gemini.json
 
 # Generated outputs: regenerate with `python tests/run_all.py`.
-# The robustness and holdout studies take minutes to run, so their results are kept.
+# The robustness, holdout and real-data studies take minutes to run, so their results are kept.
 outputs/*
 !outputs/.gitkeep
 !outputs/robustness.json
 !outputs/robustness_thresholds.csv
 !outputs/holdout.json
+!outputs/real_validation.json
+!outputs/real_validation_cases.csv
+!outputs/real_calibration.json
+!outputs/history_test.json
+!outputs/history_test_cases.csv
+!outputs/round3_model.json
+!outputs/round3_test.json
+!outputs/round3_panel.csv
+!outputs/round4_engine.json
+!outputs/round4_engine_all.json
+!outputs/round4_engine_cases.csv
+!outputs/round4_model.json
+!outputs/round4_test.json
 
 # Uploaded datasets extracted at runtime
 _finreport_root/
@@ -33,3 +46,12 @@ analysis/finreport.sqlite
 # Power BI project: local settings and data cache (regenerate with Home > Refresh)
 analysis/powerbi/**/.pbi/localSettings.json
 analysis/powerbi/**/.pbi/cache.abf
+
+# coverage data
+.coverage
+
+# Round 4 secondary set (listed + delisted, 8 MB): rebuilt by `python tools/round4.py build <cache>`
+datapack_universe_all/
+
+# pip install -e . metadata
+*.egg-info/

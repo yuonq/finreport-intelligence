@@ -12,8 +12,8 @@ from types import SimpleNamespace
 import numpy as np
 import pandas as pd
 
-import metrics as M
-from qa import METRIC_PATTERNS, QUANTITY_PATTERNS, QAEngine, detect_metric, detect_quantities, norm
+from . import metrics as M
+from .qa import METRIC_PATTERNS, QUANTITY_PATTERNS, QAEngine, detect_metric, detect_quantities, norm
 
 # 11 of the template's 18 metrics, used for overviews and comparisons: (column, label, good direction: +1 higher is better, -1 lower is better)
 KEY_METRICS = [

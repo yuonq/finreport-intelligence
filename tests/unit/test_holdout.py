@@ -1,11 +1,9 @@
 """Out-of-sample study (tools/holdout_study.py): new random profiles, balanced statements, labels follow the fixed rule."""
 from __future__ import annotations
 
-import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "tools"))
 
 import holdout_study as H  # noqa: E402
 

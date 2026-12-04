@@ -11,10 +11,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).parent))
-import metrics as M  # noqa: E402
-import signals as S  # noqa: E402
-import guard as G  # noqa: E402
+from . import metrics as M
+from . import signals as S
+from . import guard as G
 
 MODEL_NAME = "FinReport-RuleEngine-v1.0 (Python/pandas, rule-based + peer benchmark)"
 TEMPLATE_METRICS = ["revenue_growth_pct", "gross_margin_pct", "operating_margin_pct", "net_margin_pct",
@@ -32,36 +31,48 @@ def _round(col, v):
 
 
 # ---------------------------------------------------------------- verify (independent of the vectorised code)
+def _div(a, b, zero_is_nan=False):
+    """Scalar division with pandas semantics (x/0 = ±inf, 0/0 = NaN), so real data with a zero denominator
+    (no borrowings, no inventory) is compared instead of raising ZeroDivisionError."""
+    if b == 0:
+        return np.nan if zero_is_nan or a == 0 else np.sign(a) * np.inf
+    return a / b
+
+
 def verify_row(raw_idx: dict, cid: str, yr: int, mrow: pd.Series) -> list[str]:
     """Recompute each metric directly from the raw cells (scalar code) and compare with the pipeline result."""
     i, b, c = raw_idx["is"].get((cid, yr)), raw_idx["bs"].get((cid, yr)), raw_idx["cf"].get((cid, yr))
     bp = raw_idx["bs"].get((cid, yr - 1))
     ip = raw_idx["is"].get((cid, yr - 1))
     chk = {
-        "gross_margin_pct": i["gross_profit_vnd_mn"] / i["revenue_vnd_mn"] * 100,
-        "operating_margin_pct": i["operating_profit_vnd_mn"] / i["revenue_vnd_mn"] * 100,
-        "net_margin_pct": i["net_income_vnd_mn"] / i["revenue_vnd_mn"] * 100,
-        "current_ratio_x": b["total_current_assets_vnd_mn"] / b["total_current_liabilities_vnd_mn"],
-        "debt_to_assets_pct": (b["short_term_debt_vnd_mn"] + b["long_term_debt_vnd_mn"]) / b["total_assets_vnd_mn"] * 100,
-        "cfo_margin_pct": c["net_cash_from_operating_activities_vnd_mn"] / i["revenue_vnd_mn"] * 100,
+        "gross_margin_pct": _div(i["gross_profit_vnd_mn"], i["revenue_vnd_mn"]) * 100,
+        "operating_margin_pct": _div(i["operating_profit_vnd_mn"], i["revenue_vnd_mn"]) * 100,
+        "net_margin_pct": _div(i["net_income_vnd_mn"], i["revenue_vnd_mn"]) * 100,
+        "current_ratio_x": _div(b["total_current_assets_vnd_mn"], b["total_current_liabilities_vnd_mn"]),
+        "debt_to_assets_pct": _div(b["short_term_debt_vnd_mn"] + b["long_term_debt_vnd_mn"], b["total_assets_vnd_mn"]) * 100,
+        "cfo_margin_pct": _div(c["net_cash_from_operating_activities_vnd_mn"], i["revenue_vnd_mn"]) * 100,
         "free_cash_flow_vnd_mn": c["net_cash_from_operating_activities_vnd_mn"] + c["capital_expenditure_vnd_mn"],
-        "interest_coverage_x": i["operating_profit_vnd_mn"] / i["interest_expense_vnd_mn"],
+        "interest_coverage_x": _div(i["operating_profit_vnd_mn"], i["interest_expense_vnd_mn"], zero_is_nan=True),
         "working_capital_vnd_mn": b["total_current_assets_vnd_mn"] - b["total_current_liabilities_vnd_mn"],
-        "quick_ratio_x": (b["cash_and_cash_equivalents_vnd_mn"] + b["accounts_receivable_vnd_mn"]) / b["total_current_liabilities_vnd_mn"],
-        "debt_to_equity_x": (b["short_term_debt_vnd_mn"] + b["long_term_debt_vnd_mn"]) / b["total_equity_vnd_mn"],
+        "quick_ratio_x": _div(b["cash_and_cash_equivalents_vnd_mn"] + b["accounts_receivable_vnd_mn"], b["total_current_liabilities_vnd_mn"]),
+        "debt_to_equity_x": _div(b["short_term_debt_vnd_mn"] + b["long_term_debt_vnd_mn"], b["total_equity_vnd_mn"]),
     }
     if i["net_income_vnd_mn"] != 0:
-        chk["cfo_to_net_income_x"] = c["net_cash_from_operating_activities_vnd_mn"] / i["net_income_vnd_mn"]
+        chk["cfo_to_net_income_x"] = _div(c["net_cash_from_operating_activities_vnd_mn"], i["net_income_vnd_mn"])
     if bp is not None and ip is not None:
-        chk["revenue_growth_pct"] = (i["revenue_vnd_mn"] / ip["revenue_vnd_mn"] - 1) * 100
-        chk["dso_days"] = (b["accounts_receivable_vnd_mn"] + bp["accounts_receivable_vnd_mn"]) / 2 / i["revenue_vnd_mn"] * 365
-        chk["inventory_days"] = (b["inventory_vnd_mn"] + bp["inventory_vnd_mn"]) / 2 / i["cost_of_goods_sold_vnd_mn"] * 365
-        chk["dpo_days"] = (b["accounts_payable_vnd_mn"] + bp["accounts_payable_vnd_mn"]) / 2 / i["cost_of_goods_sold_vnd_mn"] * 365
-        chk["roa_pct"] = i["net_income_vnd_mn"] / ((b["total_assets_vnd_mn"] + bp["total_assets_vnd_mn"]) / 2) * 100
-        chk["roe_pct"] = i["net_income_vnd_mn"] / ((b["total_equity_vnd_mn"] + bp["total_equity_vnd_mn"]) / 2) * 100
+        chk["revenue_growth_pct"] = _div(i["revenue_vnd_mn"] - ip["revenue_vnd_mn"], abs(ip["revenue_vnd_mn"])) * 100
+        chk["dso_days"] = _div((b["accounts_receivable_vnd_mn"] + bp["accounts_receivable_vnd_mn"]) / 2, i["revenue_vnd_mn"]) * 365
+        chk["inventory_days"] = _div((b["inventory_vnd_mn"] + bp["inventory_vnd_mn"]) / 2, i["cost_of_goods_sold_vnd_mn"]) * 365
+        chk["dpo_days"] = _div((b["accounts_payable_vnd_mn"] + bp["accounts_payable_vnd_mn"]) / 2, i["cost_of_goods_sold_vnd_mn"]) * 365
+        chk["roa_pct"] = _div(i["net_income_vnd_mn"], (b["total_assets_vnd_mn"] + bp["total_assets_vnd_mn"]) / 2) * 100
+        chk["roe_pct"] = _div(i["net_income_vnd_mn"], (b["total_equity_vnd_mn"] + bp["total_equity_vnd_mn"]) / 2) * 100
     fails = []
+    # a blank input cell is a data error; flag it here so equal_nan below only forgives NaN from a zero denominator
+    blank = [k for row in (i, b, c) for k, v in row.items() if k not in ("company_id", "fiscal_year") and pd.isna(v)]
+    if blank:
+        fails.append("blank cell: " + ", ".join(blank))
     for k, v in chk.items():
-        if not np.isclose(v, mrow[k], rtol=1e-9, atol=1e-6):
+        if not np.isclose(v, mrow[k], rtol=1e-9, atol=1e-6, equal_nan=True):
             fails.append(f"{k}: pipeline={mrow[k]} recompute={v}")
     # accounting identities for this company-year
     if abs(b["total_assets_vnd_mn"] - b["total_liabilities_vnd_mn"] - b["total_equity_vnd_mn"]) > 1:
@@ -79,7 +90,8 @@ def _fmt(v, unit, lang="vi"):
     return {"%": f"{v:.1f}%", "x": f"{v:.2f}x", "d": f"{v:.0f} {day}", "pp": f"{v:+.1f} {pp}"}[unit]
 
 
-def explain(r: pd.Series, sig: pd.Series, scenario: str, severity: str, lang: str = "vi") -> tuple[str, str]:
+def explain(r: pd.Series, sig: pd.Series, scenario: str, severity: str, lang: str = "vi",
+            level: str = "") -> tuple[str, str]:
     """Return (alert_reason with figures, evidence_fields traced as file:field@period).
     lang="vi" (default, used in the output files) or "en" (English UI). Both use the same numbers and both pass the number-guard."""
     y, y1, y2 = int(r.fiscal_year), int(r.fiscal_year) - 1, int(r.fiscal_year) - 2
@@ -147,14 +159,19 @@ def explain(r: pd.Series, sig: pd.Series, scenario: str, severity: str, lang: st
               f"Revenue growth {f(r.revenue_growth_pct, '%')}, operating margin {f(r.operating_margin_pct, '%')} (industry top), "
               f"current ratio {f(r.current_ratio_x, 'x')}"),
             f"income_statement.csv:revenue_vnd_mn;operating_profit_vnd_mn@{span1}|balance_sheet.csv:total_current_assets_vnd_mn;total_current_liabilities_vnd_mn@{y}")
+    if level:   # level rules (TH_VN profile only); no figures in this clause
+        codes = level.split(";")
+        add(L("Mức tuyệt đối: " + ", ".join(S.LEVEL_TEXT[k][0] for k in codes),
+              "Level rules: " + ", ".join(S.LEVEL_TEXT[k][1] for k in codes)),
+            f"income_statement.csv:net_income_vnd_mn@{span1}|balance_sheet.csv:total_equity_vnd_mn;retained_earnings_vnd_mn@{y}")
     if not parts:
         cn = f(r.cfo_to_net_income_x, 'x') if r.net_income_vnd_mn > 0 else 'N/M'
         add(L(f"Các chỉ tiêu ổn định: biên gộp {f(r.gross_margin_pct, '%')}, CFO/LNST {cn}, D/A {f(r.debt_to_assets_pct, '%')}",
               f"Stable indicators: gross margin {f(r.gross_margin_pct, '%')}, CFO/net income {cn}, D/A {f(r.debt_to_assets_pct, '%')}"),
             f"income_statement.csv:gross_profit_vnd_mn;revenue_vnd_mn;net_income_vnd_mn@{y}|cashflow.csv:net_cash_from_operating_activities_vnd_mn@{y}|balance_sheet.csv:total_assets_vnd_mn@{y}")
     note = "" if r.has_history else L(
-        " [Năm đầu kỳ dữ liệu: không có số 2020 nên chỉ đánh giá mức & so sánh ngành, không đánh giá xu hướng]",
-        " [First year of data: no 2020 figures, so only levels and the industry comparison are assessed, not trends]")
+        f" [Năm đầu kỳ dữ liệu: không có số {first - 1} nên chỉ đánh giá mức & so sánh ngành, không đánh giá xu hướng]",
+        f" [First year of data: no {first - 1} figures, so only levels and the industry comparison are assessed, not trends]")
     reason = f"{scenario} ({severity}): " + "; ".join(parts) + "." + note
     return reason, " || ".join(f"{r.company_id}:{e}" for e in ev)
 
@@ -163,7 +180,7 @@ def confidence(r, sig, scenario, verify_fails) -> float:
     c = 0.9
     if not r.has_history:
         c -= 0.25                       # no trend available
-    elif pd.isna(r.gross_margin_pct_d2) or r.fiscal_year == 2022:
+    elif pd.isna(r.gross_margin_pct_d2) or r.fiscal_year == r.first_year + 1:
         c -= 0.10                       # only one year of history
     if verify_fails:
         c -= 0.4
@@ -175,17 +192,22 @@ def confidence(r, sig, scenario, verify_fails) -> float:
     return round(max(0.05, min(c, 0.98)), 2)
 
 
-def run(root: Path):
+def run(root: Path, th: dict | None = None):
+    """th: threshold profile (default signals.TH, read at call time so UI edits to S.TH apply; S.TH_VN for real data)."""
+    th = S.TH if th is None else th
     t0 = time.perf_counter()
     raw = M.load(root / "data")
     validation = M.validate(raw)
     m = M.compute(raw)
+    if th.get("peer_by_industry") and "industry" in raw["company"].columns:
+        pg = dict(zip(raw["company"].company_id, S.peer_groups(raw["company"])))
+        m["peer_group"] = m.company_id.map(pg).fillna("other")
     t_calc = time.perf_counter()
     f = S.features(m)
-    s = S.detect(f)
+    s = S.detect(f, th)
     comp = S.component_scores(f)
     risk = S.risk_score(comp)
-    cl = S.classify(f, s, risk)
+    cl = S.classify(f, s, risk, th)
     raw_idx = {k: {(r.company_id, int(r.fiscal_year)): r for _, r in raw[k].iterrows()} for k in ["is", "bs", "cf"]}
 
     # data-quality flag: company-years that failed an integrity check (accounting identity, cash continuity)
@@ -200,9 +222,10 @@ def run(root: Path):
         t_row = time.perf_counter()
         fails = verify_row(raw_idx, r.company_id, int(r.fiscal_year), r)
         sc, sev = cl.scenario[i], cl.severity[i]
-        reason, evidence = explain(r, sig, sc, sev)
+        lv = cl.level_flags[i]
+        reason, evidence = explain(r, sig, sc, sev, level=lv)
         guard_issues = G.check(reason, r, sc, sev)      # number-guard: block any number without evidence
-        reason_en, _ = explain(r, sig, sc, sev, lang="en")
+        reason_en, _ = explain(r, sig, sc, sev, lang="en", level=lv)
         guard_issues_en = G.check(reason_en, r, sc, sev)  # the English (UI) text must pass the number-guard too
         conf = confidence(r, sig, sc, fails)
         if guard_issues:                                  # never publish unverified commentary

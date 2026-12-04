@@ -12,6 +12,7 @@ D = None
 FP = None
 FULL = None
 GAPS = None
+INDUSTRY = None
 INFO = None
 NAME = None
 OUT = None
@@ -23,6 +24,16 @@ root = None
 
 def row(cid, y):
     r = FULL[(FULL.company_id == cid) & (FULL.fiscal_year == y)]
+    return r.iloc[0] if len(r) else None
+
+
+def sc_row(cid, y):
+    """Dòng scorecard (xác suất 12 tháng, điểm từng yếu tố) của DN-năm; None nếu bộ dữ liệu không kèm scorecard."""
+    sc = (D or {}).get("scorecard")
+    if not sc:
+        return None
+    t = sc["scores"]
+    r = t[(t.company_id == cid) & (t.fiscal_year == y)]
     return r.iloc[0] if len(r) else None
 
 

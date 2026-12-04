@@ -10,11 +10,12 @@
 
 - **What:** an early-warning tool that reads four financial statements for 12 companies over 5 years, flags financial-health risks and explains each alert in plain language. Every number is recomputed a second time, and each sentence is checked against the computed values before it is shown.
 - **Results (synthetic data, stated with caveats [below](#results)):** 324/324 ratios match the reference, 30/30 Q&A answers are correct, 12/12 high-risk cases are caught (simple baselines catch 50–83 %), and 677/677 evidence cells trace back to the source data. On 50 freshly generated datasets the engine never saw (thresholds frozen), F1 is 0.98 and 96 % of high-risk cases are caught, against 0.63–0.76 F1 for simple baselines. The full engine runs in about 0.3 s.
-- **Skills shown:** financial-statement analysis (liquidity, leverage, working capital, cash quality) · Python and pandas · rule-based risk modelling with an honest evaluation (baselines, leave-one-out, threshold noise) · SQL (CTEs, window functions) · Power BI (star schema, DAX, PBIP report) · business analysis (personas, user stories, traceability) · Streamlit UI in Vietnamese and English · testing and CI (63 tests, Ubuntu + Windows).
+- **Real companies (thresholds frozen):** on 279 Vietnamese listed companies (2022–2025) scored against later exchange warnings, control and delisting notices, the alert levels do **not** transfer: severity ≥ HIGH flags 68 % of company-years with no lift over chance, and a plain net-loss rule beats every alert level. A second round (level rules for losses and negative equity, thresholds re-fitted on earlier years, tested on later ones) lifts CRITICAL recall on an unseen year from 0.52 to 0.76, but precision stays well below the net-loss rule; the engine's real added value is ranking profitable companies (AUC 0.74). Full story: [case study](docs/case-study.md).
+- **Skills shown:** financial-statement analysis (liquidity, leverage, working capital, cash quality) · Python and pandas · rule-based risk modelling with an honest evaluation (baselines, leave-one-out, threshold noise) · SQL (CTEs, window functions) · Power BI (star schema, DAX, PBIP report) · business analysis (personas, user stories, traceability) · Streamlit UI in Vietnamese and English · testing and CI (74 tests, Ubuntu + Windows).
 
 **Live demo:** <https://finreport-intelligence-djnueebdxvjjec4gkovzrd.streamlit.app/> (free hosting: if the app is asleep, it wakes in about 30 seconds)
 
-**Project documents:** [Business analysis](docs/business-analysis.md) (problem, personas, process, user stories, traceability) · [SQL analysis](analysis/README.md) (10 business questions) · [Power BI report](analysis/powerbi/README.md) · [Deploy a demo](docs/deploy.md)
+**Project documents:** [Real-data case study](docs/case-study.md) · [Write-up: what failed and what I changed](docs/writeup-real-data.md) · [Business analysis](docs/business-analysis.md) (problem, personas, process, user stories, traceability) · [SQL analysis](analysis/README.md) (10 business questions) · [Power BI report](analysis/powerbi/README.md) · [Deploy a demo](docs/deploy.md)
 
 ![Industry overview](docs/screenshots/overview.png)
 
@@ -22,7 +23,7 @@ Credit and financial analysts reconcile four statements × five years × a dozen
 
 FinReport Intelligence is a deterministic rule engine with a local web UI. It recomputes every ratio from raw statements, detects combinations of risk signals against the industry median, and writes commentary in Vietnamese and English in which **each number is guarded**: if a figure in the text does not match the computed value, the commentary is blocked. The analyst always makes the final call (accept/reject, with an audit log).
 
-> The UI and the engine commentary are bilingual: switch between Tiếng Việt and English in the sidebar, or open the app with `?lang=en`. The Q&A assistant answers in Vietnamese only. All companies and figures are **synthetic**.
+> The UI and the engine commentary are bilingual: switch between Tiếng Việt and English in the sidebar, or open the app with `?lang=en`. The Q&A assistant answers in Vietnamese only. The default sample companies and figures are **synthetic**; `datapack_real/` holds published data of real listed companies (see [Data](#data)).
 
 ## Highlights
 
@@ -54,18 +55,18 @@ Requires Python 3.11–3.13. Runs fully offline.
 git clone https://github.com/yuonq/finreport-intelligence.git
 cd finreport-intelligence
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+pip install -r requirements.txt -e .              # the engine is the installable package `finreport`
 streamlit run app/streamlit_app.py
 ```
 
 On Windows you can instead double-click `run_app.bat`, which creates the virtual environment on first run and opens the browser.
-Deep links work, for example `http://localhost:8501/?page=alerts` (`home`, `overview`, `company`, `alerts`, `whatif`, `verify`, `kpi`). Add `&lang=en` to open the English UI.
+Deep links work, for example `http://localhost:8501/?page=alerts` (`home`, `overview`, `company`, `alerts`, `whatif`, `verify`, `kpi`). Add `&lang=en` to open the English UI, `&data=real` to open the real listed-company dataset.
 
 Command-line pipeline (no UI):
 
 ```bash
-python finreport/pipeline.py datapack outputs datapack/templates/alerts_template.csv
-python finreport/qa.py datapack datapack/reference/qa_questions.csv outputs/qa_answers.csv datapack/reference/qa_answer_key.csv
+python -m finreport.pipeline datapack outputs datapack/templates/alerts_template.csv
+python -m finreport.qa datapack datapack/reference/qa_questions.csv outputs/qa_answers.csv datapack/reference/qa_answer_key.csv
 ```
 
 ## How it works
@@ -93,7 +94,7 @@ flowchart LR
 | Pipeline | Verify, explain, confidence, priority ranking, audit trail | `finreport/pipeline.py` |
 | Guard | Tokenises the commentary, binds each number to a metric family and checks it against computed values | `finreport/guard.py` |
 | Q&A | Numerical Q&A parser, free-text assistant, optional LLM tool-calling with the same guard | `finreport/qa.py`, `ask.py`, `chatbot.py`, `llm.py` |
-| Evaluation | KPIs, baselines, traceability, robustness and out-of-sample studies | `finreport/kpi.py`, `tools/robustness_study.py`, `tools/holdout_study.py` |
+| Evaluation | KPIs, baselines, traceability, robustness and out-of-sample studies | `finreport/kpi.py`, `tools/robustness_study.py`, `tools/holdout_study.py`, `tools/real_validation.py`, `tools/real_calibration.py`, `tools/history_test.py`, `tools/round3.py`, `tools/round4.py` |
 | UI | Streamlit shell, shared components, one module per screen; `T()` looks up the English text for each Vietnamese UI string | `app/streamlit_app.py`, `app/ui/`, `app/views/`, `app/i18n.py` |
 
 More detail on the screens and the assistant (in Vietnamese): [docs/user-guide.vi.md](docs/user-guide.vi.md).
@@ -111,13 +112,24 @@ All numbers below are reproduced by `python tests/run_all.py` and are recomputed
 | Leave-one-out (10 key thresholds re-fitted on 17 labels, scored on the held-out one) | 16 / 18 alerts, F1 0.96, exact severity 15 / 18 | out-of-sample estimate of the calibration procedure |
 | All 34 thresholds jittered ±10 % at once (100 runs) | 67 % of runs keep 18 / 18; worst run 17 / 18 | result not on a knife edge |
 | **Out-of-sample: 50 new datasets, thresholds frozen** (881 labels) | **P / R / F1 1.00 / 0.96 / 0.98** · high-risk 447 / 468 (96 %) · scenario 88 % · exact severity 79 % | baselines on the same data: F1 0.63–0.76, high-risk recall 58–70 % |
+| **Real companies: 279 listed firms, 834 company-years, thresholds frozen** (76 later exchange notices) | severity ≥ HIGH: flags 68 %, P 0.09 / R 0.68 (lift 1.0×) · CRITICAL: P 0.15 / R 0.54 · risk-score AUC 0.72 | net-loss rule: P 0.54 / R 0.47 (lift 5.9×) — [case study](docs/case-study.md) |
+| Real companies, round 2: level rules + thresholds fitted on 2023, **tested on 2024** (29 notices) | CRITICAL: P 0.22 / R 0.76 / F1 0.34 (round 1: 0.17 / 0.52 / 0.26) · profitable firms only: risk-score AUC 0.74 | net-loss rule: P 0.55 / R 0.38 / F1 0.45 |
+| **Pre-registered out-of-sample test: fiscal 2018–2021** (1,107 company-years, 85 notices; plan committed before the run) | risk-score AUC **0.76** (0.68–0.83) · profitable firms only **0.68** (0.58–0.76): hypothesis supported · CRITICAL F1 0.27 | net-loss rule F1 0.52: still the better alarm — [results](docs/history-test-results.md) |
+| Round 3: pre-registered L1-logit scorecard (profitable, not-yet-flagged firms; train 2018–2021, test 2023–2025) | **failed**: the registered penalty rule kept no variable (AUC 0.50); app keeps round 2 | engine score AUC 0.64; Altman Z″ 0.50 — [results](docs/round3-results.md) |
+| **Round 4: ~1,000 new companies, pre-registered** (fiscal 2018–2024; 480 / 231 events) | frozen engine, profitable firms: AUC **0.64** (0.62–0.67), supported · scorecard trained on the 279, tested on new firms: AUC **0.66** (0.61–0.69), +0.05 over the engine score | Altman Z″ 0.57; net-loss rule still the better alarm — [results](docs/round4-results.md) |
 | Evidence traceability | 677 / 677 cells | 100 % |
 | Verify / number-guard / data integrity | 60 / 60 · 388 / 388 numbers · 708 / 708 checks | 100 % |
 | Latency (full engine incl. Q&A) | ≈ 0.3 s for 60 company-years | < 10 s |
 
 **Out-of-sample check.** `python tools/holdout_study.py 50` builds 50 new datasets that the rules were never tuned on: each draws 12 companies at random from the 12 scenario archetypes (so the peer group and industry median change), shifts their base levels (margins, DSO, DIO, borrowings) by up to ±20 %, scales every year-on-year change by a random intensity between 0.6× and 1.4×, and rebuilds balanced statements. Labels follow a rule fixed before the engine was run (a risk label drops one level when intensity < 0.8). Thresholds were **not** changed after seeing these results. 17 of the 21 missed alerts fall in two groups: early, mild stress (10, mostly a MEDIUM label in the first year of a revenue-led cash squeeze) and debt-funded expansion in its final year (7), which matches the weakness found by leave-one-out. Full results: [`outputs/holdout.json`](outputs/holdout.json).
 
-**Limitations, stated plainly.** The data and its labels come from this project's own generator, which injects the same scenario types the rules were built to detect, so these scores measure how well the engine recovers designed patterns, not real-world accuracy. Only 18 labelled cases exist, and the rule structure was designed with those scenario types in mind. The leave-one-out study tests the threshold calibration, not that design choice. The perfect in-sample score is therefore an upper bound. The out-of-sample check above varies levels, intensities and peer groups, but it reuses the same 12 scenario types, so it measures robustness within those patterns, not accuracy on real companies or on kinds of distress the generator does not produce. Real annual-report data is needed for that. The industry median comes from 12 firms in one sub-industry, so thresholds must be re-calibrated for other sectors. The number-guard checks figures, not qualitative wording. Known misses in leave-one-out: C005/2025 (labelled CRITICAL) is rated LOW and C004/2024 (labelled HIGH) is rated MEDIUM; 3 of the 18 held-out cases get the wrong severity.
+**Real-data check.** `python tools/real_validation.py` runs the engine, thresholds unchanged, on published statements of 279 non-financial companies listed on HOSE, HNX and UPCoM ([`datapack_real/`](datapack_real/README.md)) and scores each company-year against whether the exchange issued a warning, control, restricted-trading or delisting notice in the following 12 months. The result is negative and is reported as such: thresholds tuned on synthetic peers fire on most real companies (median interest coverage is 3.5×, so the ICR < 4 signal is on for 45 % of company-years), a positive scenario can force severity to LOW for a company already under control, and the exchange acts on levels (losses, negative equity) that the trend-based rules do not weigh. A second round, `python tools/real_calibration.py`, adds level rules (net loss, consecutive losses, negative equity, accumulated losses) that a positive trend can no longer switch off, and re-fits four thresholds on earlier years only (fit 2023 → test 2024, fit 2023–2024 → test 2025). It runs as a separate profile, `signals.TH_VN`, so every synthetic-data result above is unchanged. Recall on the unseen years rises sharply, precision does not reach the net-loss rule, and the thresholds were not tuned further after seeing the test years. Full analysis, intervals and next steps: [docs/case-study.md](docs/case-study.md).
+
+**Pre-registered test on older years.** Before anything was run, the plan for a test on fiscal 2018–2021 was committed ([docs/preregistration-history.md](docs/preregistration-history.md)): statements rebuilt from VNDirect for the same companies (accepted only after a source-agreement gate on 2022–2025), exchange notices collected from HOSE and HNX, and label rules checked against the published labels on 2023+ notices only (κ 0.81). The round-2 engine, frozen by file hash, ranks companies as well as on the years it was built on, and ranks profitable companies better than chance (lower bound 0.58). Its alert levels still lose to the net-loss rule. A third round, a calibrated scorecard, was also pre-registered and failed: with 33 events in training, the registered penalty kept no variable. Both negative results are reported: [docs/history-test-results.md](docs/history-test-results.md), [docs/round3-results.md](docs/round3-results.md).
+
+**New companies (round 4).** The last test used about 1,000 listed companies outside the original 279, whose data was downloaded only after the plan was written ([docs/preregistration-round4.md](docs/preregistration-round4.md)). The frozen engine ranks their profitable company-years better than chance (AUC 0.64, 480 events), and a scorecard trained on the original companies with a looser penalty rule (declared in advance, after round 3) does slightly better (0.66) and meets its registered rule, so on the real dataset the app now leads with the signals that held up: a net loss first, then, for profitable companies, a review-first list ranked by the scorecard's 12-month probability; the alert levels are shown as a secondary signal. The margin is small and the alert levels still lose to the net-loss rule: [docs/round4-results.md](docs/round4-results.md).
+
+**Limitations, stated plainly.** The data and its labels come from this project's own generator, which injects the same scenario types the rules were built to detect, so these scores measure how well the engine recovers designed patterns, not real-world accuracy. Only 18 labelled cases exist, and the rule structure was designed with those scenario types in mind. The leave-one-out study tests the threshold calibration, not that design choice. The perfect in-sample score is therefore an upper bound. The out-of-sample check above varies levels, intensities and peer groups, but it reuses the same 12 scenario types, so it measures robustness within those patterns, not accuracy on real companies or on kinds of distress the generator does not produce. The real-data check above shows that these scores do not carry over to real companies. The industry median comes from 12 firms in one sub-industry, so thresholds must be re-calibrated for other sectors. The number-guard checks figures, not qualitative wording. Known misses in leave-one-out: C005/2025 (labelled CRITICAL) is rated LOW and C004/2024 (labelled HIGH) is rated MEDIUM; 3 of the 18 held-out cases get the wrong severity.
 
 ## Analytics: SQL and Power BI
 
@@ -131,14 +143,18 @@ The same run exports a star schema (`dim_company`, `dim_severity`, `fact_company
 
 ```bash
 pip install -r requirements-dev.txt
-pytest                 # 56 unit tests + 7 integration suites (≈ 4 min)
+pytest                 # 67 unit tests + 7 integration suites (≈ 5 min)
 pytest -m "not slow"   # skip the two full-UI suites
+pytest tests/unit --cov=finreport --cov=tools   # coverage
 ruff check .
 ```
 
 - `tests/unit/`: formulas against hand calculation, no-imputation rule, integrity and spike checks, pipeline invariants, guard acceptance and tampering (Vietnamese and English), KPI and Q&A grading, translation coverage.
 - `tests/suites/`: end-to-end scripts covering the Streamlit UI through `streamlit.testing` AppTest (7 screens × 2 years, accept/reject flow, assistant, every screen in English), 107 free-text questions (typos, missing accents, out-of-scope), the LLM assistant against a fake HTTP server, 180 what-if cases against an independent calculation, the verify screen, and WCAG contrast plus design-token checks.
-- CI runs lint and the full test matrix (Ubuntu and Windows, Python 3.11 and 3.13) on every push.
+- Historical data: `tests/unit/test_history.py` checks the source-agreement gate, schema, label timing, label agreement and the registered result; `tests/unit/test_round3.py` checks the scorecard code; `tests/unit/test_round4.py` checks the new-company data, the bundled scorecard scores and the registered result.
+- Real data: `tests/unit/test_real_dataset.py` checks the real dataset's schema, accounting identities and label timing, the level rules, and a regression floor on the published real-data result; the UI suite also opens the real dataset (both peer views, 7 screens).
+- Coverage of the engine core from unit tests: `signals` 98 %, `metrics` 92 %, `pipeline` 90 %, `guard` 87 %, `kpi` 95 %. The assistant modules (`ask`, `chatbot`, `llm`) are exercised by the integration suites, which run as separate processes and are not counted.
+- CI runs lint and the full test matrix (Ubuntu and Windows, Python 3.11 and 3.13) on every push. Dependencies have upper bounds; `requirements-lock.txt` pins the exact environment the suite passed in.
 
 ## Project structure
 
@@ -155,8 +171,9 @@ app/              Streamlit UI
   views/            one module per screen
   assets/           CSS, JS, images
 datapack/         synthetic sample data (12 companies, 2021–2025, VND million)
+datapack_real/    published statements of 279 Vietnamese listed companies (2022–2025) with exchange-notice outcomes
 tests/            unit tests, integration suites, report generator
-tools/            data generator, robustness and out-of-sample studies, live Gemini check, screenshot script
+tools/            data generator, robustness, out-of-sample and real-data studies, live Gemini check, screenshot script
 analysis/         SQL queries, analysis report, Power BI project (PBIP) with star schema and DAX measures
 docs/             business analysis, deploy guide, user guide (Vietnamese), screenshots (English, Vietnamese)
 ```
@@ -168,6 +185,8 @@ Disabled by default. Enable it in **Settings** in the sidebar and paste an API k
 ## Data
 
 `datapack/` is generated by `tools/generate_datapack.py` (fixed seed, so it is reproducible): 12 fictional building-materials companies, 2021–2025, `data_is_synthetic = TRUE`. It ships with a data dictionary, 18 labelled scenarios, 30 reference questions with an answer key, reference metrics and output templates. The labels describe the scenarios the generator injected (for example a receivables build-up or a debt-funded expansion), so they are ground truth by construction rather than expert judgement. The app also accepts any dataset with the same structure, either as a folder or as a `.zip` upload.
+
+`datapack_real/` holds public data: financial statements of 279 non-financial companies as published on Vietstock/KBS, and exchange notices from HOSE/HNX, reshaped into the same schema by `tools/build_real_dataset.py` (unit VND million, `data_is_synthetic = FALSE`). Figures are not edited; `cashflow.csv` carries one extra column, the effect of exchange-rate changes on cash, so the cash-flow identity ties. Round 1 used it only for scoring; the round-2 profile `TH_VN` was fitted on fiscal 2023–2024 (see the case study). To open it in the app, pick it under **Data source** in the sidebar or add `?data=real` to the URL. The app then switches to `TH_VN` (level rules, peers within the same industry), labels the data as real, adds an industry filter, a *profitable companies by risk score* list on the overview (the one place the score adds information beyond the net-loss rule), and the real-data results, including where the engine loses to the net-loss rule, on the KPI page. Not investment advice.
 
 ## Author
 

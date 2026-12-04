@@ -6,10 +6,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "finreport"))
-import ask as A  # noqa: E402
-import pipeline as P  # noqa: E402
-import qa as QA  # noqa: E402
+from finreport import ask as A
+from finreport import pipeline as P
+from finreport import qa as QA
 
 dp = Path(sys.argv[1])
 out = P.run(dp)[0]

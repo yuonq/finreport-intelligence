@@ -15,8 +15,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).parent))
-import metrics as M  # noqa: E402
+from . import metrics as M
 
 MODEL_NAME = "FinReport-QA-RuleParser-v1.0"
 
