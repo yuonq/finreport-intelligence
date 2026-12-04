@@ -1,0 +1,44 @@
+{
+ "source": "VNDirect public finance API, reportType QUARTER",
+ "companies": 270,
+ "rows": 7225,
+ "first": "2020 Q1",
+ "last": "2026 Q3",
+ "dropped": [
+  "ACE: no quarterly statements since 2020",
+  "HPP: no quarterly statements",
+  "KCB: no quarterly statements since 2020",
+  "MTG: no quarterly statements since 2020",
+  "PSL: no quarterly statements",
+  "SNC: no quarterly statements since 2020",
+  "THW: no quarterly statements since 2020",
+  "TMW: no quarterly statements since 2020",
+  "VBG: no quarterly statements since 2020"
+ ],
+ "check": {
+  "revenue_vnd_mn": {
+   "compared": 804,
+   "within_1pct": 0.949,
+   "within_5pct": 0.9776,
+   "within_10pct": 0.9863
+  },
+  "net_income_vnd_mn": {
+   "compared": 804,
+   "within_1pct": 0.7823,
+   "within_5pct": 0.8744,
+   "within_10pct": 0.9167
+  },
+  "net_cash_from_operating_activities_vnd_mn": {
+   "compared": 790,
+   "within_1pct": 0.6975,
+   "within_5pct": 0.7646,
+   "within_10pct": 0.8
+  },
+  "total_assets_vnd_mn (Q4 vs year end)": {
+   "compared": 803,
+   "within_1pct": 0.9328,
+   "within_5pct": 0.9801,
+   "within_10pct": 0.9938
+  }
+ }
+}

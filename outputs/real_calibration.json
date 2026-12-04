@@ -138,279 +138,279 @@
    ],
    "test": {
     "frozen_TH": {
-     "rows": 277,
-     "positives": 29,
-     "base_rate": 0.105,
-     "auc_risk_score": 0.744,
+     "rows": 279,
+     "positives": 31,
+     "base_rate": 0.111,
+     "auc_risk_score": 0.735,
      "engine_medium_plus": {
-      "tp": 18,
+      "tp": 19,
       "fp": 161,
-      "fn": 11,
-      "flagged_share": 0.646,
-      "precision": 0.101,
-      "recall": 0.621,
-      "f1": 0.173,
-      "lift": 0.96
+      "fn": 12,
+      "flagged_share": 0.645,
+      "precision": 0.106,
+      "recall": 0.613,
+      "f1": 0.18,
+      "lift": 0.95
      },
      "engine_high_plus": {
-      "tp": 18,
+      "tp": 19,
       "fp": 159,
-      "fn": 11,
-      "flagged_share": 0.639,
-      "precision": 0.102,
-      "recall": 0.621,
-      "f1": 0.175,
-      "lift": 0.97
+      "fn": 12,
+      "flagged_share": 0.638,
+      "precision": 0.107,
+      "recall": 0.613,
+      "f1": 0.182,
+      "lift": 0.96
      },
      "engine_critical": {
-      "tp": 15,
+      "tp": 16,
       "fp": 72,
-      "fn": 14,
-      "flagged_share": 0.314,
-      "precision": 0.172,
-      "recall": 0.517,
-      "f1": 0.259,
-      "lift": 1.65
+      "fn": 15,
+      "flagged_share": 0.315,
+      "precision": 0.182,
+      "recall": 0.516,
+      "f1": 0.269,
+      "lift": 1.64
      },
      "baseline_net_loss": {
-      "tp": 11,
+      "tp": 12,
       "fp": 9,
-      "fn": 18,
-      "flagged_share": 0.072,
-      "precision": 0.55,
-      "recall": 0.379,
-      "f1": 0.449,
-      "lift": 5.25
+      "fn": 19,
+      "flagged_share": 0.075,
+      "precision": 0.571,
+      "recall": 0.387,
+      "f1": 0.462,
+      "lift": 5.14
      },
      "baseline_cfo_negative": {
-      "tp": 8,
+      "tp": 9,
       "fp": 45,
-      "fn": 21,
-      "flagged_share": 0.191,
-      "precision": 0.151,
-      "recall": 0.276,
-      "f1": 0.195,
-      "lift": 1.44
+      "fn": 22,
+      "flagged_share": 0.194,
+      "precision": 0.167,
+      "recall": 0.29,
+      "f1": 0.212,
+      "lift": 1.5
      },
      "baseline_loss_or_cfo_negative": {
-      "tp": 18,
+      "tp": 19,
       "fp": 52,
-      "fn": 11,
-      "flagged_share": 0.253,
-      "precision": 0.257,
-      "recall": 0.621,
-      "f1": 0.364,
-      "lift": 2.46
+      "fn": 12,
+      "flagged_share": 0.254,
+      "precision": 0.268,
+      "recall": 0.613,
+      "f1": 0.373,
+      "lift": 2.41
      },
      "engine_top_decile_risk_score": {
       "tp": 6,
       "fp": 22,
-      "fn": 23,
-      "flagged_share": 0.101,
+      "fn": 25,
+      "flagged_share": 0.1,
       "precision": 0.214,
-      "recall": 0.207,
-      "f1": 0.211,
-      "lift": 2.05
+      "recall": 0.194,
+      "f1": 0.203,
+      "lift": 1.93
      },
      "beyond_net_loss": {
-      "rows": 257,
-      "positives": 18,
-      "base_rate": 0.07,
+      "rows": 258,
+      "positives": 19,
+      "base_rate": 0.074,
       "engine_high_plus": {
        "tp": 10,
        "fp": 150,
-       "fn": 8,
-       "flagged_share": 0.623,
+       "fn": 9,
+       "flagged_share": 0.62,
        "precision": 0.062,
-       "recall": 0.556,
+       "recall": 0.526,
        "f1": 0.112,
-       "lift": 0.89
+       "lift": 0.85
       },
-      "auc_risk_score": 0.731
+      "auc_risk_score": 0.729
      }
     },
     "TH_plus_level_rules": {
-     "rows": 277,
-     "positives": 29,
-     "base_rate": 0.105,
-     "auc_risk_score": 0.748,
+     "rows": 279,
+     "positives": 31,
+     "base_rate": 0.111,
+     "auc_risk_score": 0.738,
      "engine_medium_plus": {
-      "tp": 25,
+      "tp": 27,
       "fp": 164,
       "fn": 4,
-      "flagged_share": 0.682,
-      "precision": 0.132,
-      "recall": 0.862,
-      "f1": 0.229,
-      "lift": 1.26
+      "flagged_share": 0.685,
+      "precision": 0.141,
+      "recall": 0.871,
+      "f1": 0.243,
+      "lift": 1.27
      },
      "engine_high_plus": {
-      "tp": 25,
+      "tp": 27,
       "fp": 162,
       "fn": 4,
-      "flagged_share": 0.675,
-      "precision": 0.134,
-      "recall": 0.862,
-      "f1": 0.231,
-      "lift": 1.28
+      "flagged_share": 0.677,
+      "precision": 0.143,
+      "recall": 0.871,
+      "f1": 0.245,
+      "lift": 1.29
      },
      "engine_critical": {
-      "tp": 22,
+      "tp": 24,
       "fp": 77,
       "fn": 7,
-      "flagged_share": 0.357,
-      "precision": 0.222,
-      "recall": 0.759,
-      "f1": 0.344,
-      "lift": 2.12
+      "flagged_share": 0.362,
+      "precision": 0.238,
+      "recall": 0.774,
+      "f1": 0.364,
+      "lift": 2.14
      },
      "baseline_net_loss": {
-      "tp": 11,
+      "tp": 12,
       "fp": 9,
-      "fn": 18,
-      "flagged_share": 0.072,
-      "precision": 0.55,
-      "recall": 0.379,
-      "f1": 0.449,
-      "lift": 5.25
+      "fn": 19,
+      "flagged_share": 0.075,
+      "precision": 0.571,
+      "recall": 0.387,
+      "f1": 0.462,
+      "lift": 5.14
      },
      "baseline_cfo_negative": {
-      "tp": 8,
+      "tp": 9,
       "fp": 45,
-      "fn": 21,
-      "flagged_share": 0.191,
-      "precision": 0.151,
-      "recall": 0.276,
-      "f1": 0.195,
-      "lift": 1.44
+      "fn": 22,
+      "flagged_share": 0.194,
+      "precision": 0.167,
+      "recall": 0.29,
+      "f1": 0.212,
+      "lift": 1.5
      },
      "baseline_loss_or_cfo_negative": {
-      "tp": 18,
+      "tp": 19,
       "fp": 52,
-      "fn": 11,
-      "flagged_share": 0.253,
-      "precision": 0.257,
-      "recall": 0.621,
-      "f1": 0.364,
-      "lift": 2.46
+      "fn": 12,
+      "flagged_share": 0.254,
+      "precision": 0.268,
+      "recall": 0.613,
+      "f1": 0.373,
+      "lift": 2.41
      },
      "engine_top_decile_risk_score": {
       "tp": 6,
       "fp": 22,
-      "fn": 23,
-      "flagged_share": 0.101,
+      "fn": 25,
+      "flagged_share": 0.1,
       "precision": 0.214,
-      "recall": 0.207,
-      "f1": 0.211,
-      "lift": 2.05
+      "recall": 0.194,
+      "f1": 0.203,
+      "lift": 1.93
      },
      "beyond_net_loss": {
-      "rows": 257,
-      "positives": 18,
-      "base_rate": 0.07,
+      "rows": 258,
+      "positives": 19,
+      "base_rate": 0.074,
       "engine_high_plus": {
-       "tp": 14,
+       "tp": 15,
        "fp": 153,
        "fn": 4,
-       "flagged_share": 0.65,
-       "precision": 0.084,
-       "recall": 0.778,
-       "f1": 0.151,
-       "lift": 1.2
+       "flagged_share": 0.651,
+       "precision": 0.089,
+       "recall": 0.789,
+       "f1": 0.16,
+       "lift": 1.21
       },
-      "auc_risk_score": 0.737
+      "auc_risk_score": 0.735
      }
     },
     "calibrated": {
-     "rows": 277,
-     "positives": 29,
-     "base_rate": 0.105,
-     "auc_risk_score": 0.748,
+     "rows": 279,
+     "positives": 31,
+     "base_rate": 0.111,
+     "auc_risk_score": 0.738,
      "engine_medium_plus": {
-      "tp": 25,
+      "tp": 27,
       "fp": 164,
       "fn": 4,
-      "flagged_share": 0.682,
-      "precision": 0.132,
-      "recall": 0.862,
-      "f1": 0.229,
-      "lift": 1.26
+      "flagged_share": 0.685,
+      "precision": 0.141,
+      "recall": 0.871,
+      "f1": 0.243,
+      "lift": 1.27
      },
      "engine_high_plus": {
-      "tp": 25,
+      "tp": 27,
       "fp": 145,
       "fn": 4,
-      "flagged_share": 0.614,
-      "precision": 0.147,
-      "recall": 0.862,
-      "f1": 0.251,
-      "lift": 1.4
+      "flagged_share": 0.616,
+      "precision": 0.157,
+      "recall": 0.871,
+      "f1": 0.266,
+      "lift": 1.41
      },
      "engine_critical": {
-      "tp": 22,
+      "tp": 24,
       "fp": 77,
       "fn": 7,
-      "flagged_share": 0.357,
-      "precision": 0.222,
-      "recall": 0.759,
-      "f1": 0.344,
-      "lift": 2.12
+      "flagged_share": 0.362,
+      "precision": 0.238,
+      "recall": 0.774,
+      "f1": 0.364,
+      "lift": 2.14
      },
      "baseline_net_loss": {
-      "tp": 11,
+      "tp": 12,
       "fp": 9,
-      "fn": 18,
-      "flagged_share": 0.072,
-      "precision": 0.55,
-      "recall": 0.379,
-      "f1": 0.449,
-      "lift": 5.25
+      "fn": 19,
+      "flagged_share": 0.075,
+      "precision": 0.571,
+      "recall": 0.387,
+      "f1": 0.462,
+      "lift": 5.14
      },
      "baseline_cfo_negative": {
-      "tp": 8,
+      "tp": 9,
       "fp": 45,
-      "fn": 21,
-      "flagged_share": 0.191,
-      "precision": 0.151,
-      "recall": 0.276,
-      "f1": 0.195,
-      "lift": 1.44
+      "fn": 22,
+      "flagged_share": 0.194,
+      "precision": 0.167,
+      "recall": 0.29,
+      "f1": 0.212,
+      "lift": 1.5
      },
      "baseline_loss_or_cfo_negative": {
-      "tp": 18,
+      "tp": 19,
       "fp": 52,
-      "fn": 11,
-      "flagged_share": 0.253,
-      "precision": 0.257,
-      "recall": 0.621,
-      "f1": 0.364,
-      "lift": 2.46
+      "fn": 12,
+      "flagged_share": 0.254,
+      "precision": 0.268,
+      "recall": 0.613,
+      "f1": 0.373,
+      "lift": 2.41
      },
      "engine_top_decile_risk_score": {
       "tp": 6,
       "fp": 22,
-      "fn": 23,
-      "flagged_share": 0.101,
+      "fn": 25,
+      "flagged_share": 0.1,
       "precision": 0.214,
-      "recall": 0.207,
-      "f1": 0.211,
-      "lift": 2.05
+      "recall": 0.194,
+      "f1": 0.203,
+      "lift": 1.93
      },
      "beyond_net_loss": {
-      "rows": 257,
-      "positives": 18,
-      "base_rate": 0.07,
+      "rows": 258,
+      "positives": 19,
+      "base_rate": 0.074,
       "engine_high_plus": {
-       "tp": 14,
+       "tp": 15,
        "fp": 136,
        "fn": 4,
-       "flagged_share": 0.584,
-       "precision": 0.093,
-       "recall": 0.778,
-       "f1": 0.167,
-       "lift": 1.33
+       "flagged_share": 0.585,
+       "precision": 0.099,
+       "recall": 0.789,
+       "f1": 0.176,
+       "lift": 1.35
       },
-      "auc_risk_score": 0.737
+      "auc_risk_score": 0.735
      }
     }
    },
@@ -715,8 +715,8 @@
      "high_da": 35.0,
      "risk_high": 0.65,
      "accum_loss": true,
-     "train_f1": 0.26,
-     "train_flagged": 0.646
+     "train_f1": 0.267,
+     "train_flagged": 0.647
     },
     {
      "icr": 3.0,
@@ -724,8 +724,8 @@
      "high_da": 45.0,
      "risk_high": 0.65,
      "accum_loss": true,
-     "train_f1": 0.26,
-     "train_flagged": 0.646
+     "train_f1": 0.267,
+     "train_flagged": 0.647
     },
     {
      "icr": 3.0,
@@ -733,8 +733,8 @@
      "high_da": 55.0,
      "risk_high": 0.65,
      "accum_loss": true,
-     "train_f1": 0.26,
-     "train_flagged": 0.646
+     "train_f1": 0.267,
+     "train_flagged": 0.647
     },
     {
      "icr": 3.0,
@@ -742,8 +742,8 @@
      "high_da": 35.0,
      "risk_high": 0.65,
      "accum_loss": true,
-     "train_f1": 0.26,
-     "train_flagged": 0.646
+     "train_f1": 0.267,
+     "train_flagged": 0.647
     },
     {
      "icr": 3.0,
@@ -751,8 +751,8 @@
      "high_da": 45.0,
      "risk_high": 0.65,
      "accum_loss": true,
-     "train_f1": 0.26,
-     "train_flagged": 0.646
+     "train_f1": 0.267,
+     "train_flagged": 0.647
     },
     {
      "icr": 3.0,
@@ -760,8 +760,8 @@
      "high_da": 55.0,
      "risk_high": 0.65,
      "accum_loss": true,
-     "train_f1": 0.26,
-     "train_flagged": 0.646
+     "train_f1": 0.267,
+     "train_flagged": 0.647
     },
     {
      "icr": 3.0,
@@ -769,8 +769,8 @@
      "high_da": 35.0,
      "risk_high": 0.65,
      "accum_loss": true,
-     "train_f1": 0.26,
-     "train_flagged": 0.646
+     "train_f1": 0.267,
+     "train_flagged": 0.647
     },
     {
      "icr": 3.0,
@@ -778,8 +778,8 @@
      "high_da": 45.0,
      "risk_high": 0.65,
      "accum_loss": true,
-     "train_f1": 0.26,
-     "train_flagged": 0.646
+     "train_f1": 0.267,
+     "train_flagged": 0.647
     },
     {
      "icr": 3.0,
@@ -787,8 +787,8 @@
      "high_da": 55.0,
      "risk_high": 0.65,
      "accum_loss": true,
-     "train_f1": 0.26,
-     "train_flagged": 0.646
+     "train_f1": 0.267,
+     "train_flagged": 0.647
     },
     {
      "icr": 3.0,
@@ -796,85 +796,85 @@
      "high_da": 35.0,
      "risk_high": 0.65,
      "accum_loss": true,
-     "train_f1": 0.26,
-     "train_flagged": 0.646
+     "train_f1": 0.267,
+     "train_flagged": 0.647
     }
    ],
    "test": {
     "frozen_TH": {
-     "rows": 278,
+     "rows": 279,
      "positives": 12,
      "base_rate": 0.043,
-     "auc_risk_score": 0.598,
+     "auc_risk_score": 0.599,
      "engine_medium_plus": {
       "tp": 7,
-      "fp": 182,
+      "fp": 183,
       "fn": 5,
-      "flagged_share": 0.68,
+      "flagged_share": 0.681,
       "precision": 0.037,
       "recall": 0.583,
-      "f1": 0.07,
+      "f1": 0.069,
       "lift": 0.86
      },
      "engine_high_plus": {
       "tp": 7,
-      "fp": 176,
+      "fp": 177,
       "fn": 5,
-      "flagged_share": 0.658,
+      "flagged_share": 0.659,
       "precision": 0.038,
       "recall": 0.583,
-      "f1": 0.072,
-      "lift": 0.89
+      "f1": 0.071,
+      "lift": 0.88
      },
      "engine_critical": {
       "tp": 4,
-      "fp": 84,
+      "fp": 85,
       "fn": 8,
-      "flagged_share": 0.317,
+      "flagged_share": 0.319,
       "precision": 0.045,
       "recall": 0.333,
-      "f1": 0.08,
-      "lift": 1.05
+      "f1": 0.079,
+      "lift": 1.04
      },
      "baseline_net_loss": {
       "tp": 5,
-      "fp": 9,
+      "fp": 10,
       "fn": 7,
-      "flagged_share": 0.05,
-      "precision": 0.357,
+      "flagged_share": 0.054,
+      "precision": 0.333,
       "recall": 0.417,
-      "f1": 0.385,
-      "lift": 8.27
+      "f1": 0.37,
+      "lift": 7.75
      },
      "baseline_cfo_negative": {
       "tp": 2,
-      "fp": 64,
+      "fp": 65,
       "fn": 10,
-      "flagged_share": 0.237,
+      "flagged_share": 0.24,
       "precision": 0.03,
       "recall": 0.167,
       "f1": 0.051,
-      "lift": 0.7
+      "lift": 0.69
      },
      "baseline_loss_or_cfo_negative": {
       "tp": 6,
-      "fp": 70,
+      "fp": 71,
       "fn": 6,
-      "flagged_share": 0.273,
-      "precision": 0.079,
+      "flagged_share": 0.276,
+      "precision": 0.078,
       "recall": 0.5,
-      "f1": 0.136,
-      "lift": 1.83
+      "f1": 0.135,
+      "lift": 1.81
      },
      "engine_top_decile_risk_score": {
       "tp": 2,
       "fp": 26,
       "fn": 10,
-      "flagged_share": 0.101,
+      "flagged_share": 0.1,
       "precision": 0.071,
       "recall": 0.167,
       "f1": 0.1,
-      "lift": 1.65
+      "lift": 1.66
      },
      "beyond_net_loss": {
       "rows": 264,
@@ -894,25 +894,25 @@
      }
     },
     "TH_plus_level_rules": {
-     "rows": 278,
+     "rows": 279,
      "positives": 12,
      "base_rate": 0.043,
-     "auc_risk_score": 0.622,
+     "auc_risk_score": 0.623,
      "engine_medium_plus": {
       "tp": 12,
-      "fp": 190,
+      "fp": 191,
       "fn": 0,
-      "flagged_share": 0.727,
+      "flagged_share": 0.728,
       "precision": 0.059,
       "recall": 1.0,
       "f1": 0.112,
-      "lift": 1.38
+      "lift": 1.37
      },
      "engine_high_plus": {
       "tp": 12,
-      "fp": 184,
+      "fp": 185,
       "fn": 0,
-      "flagged_share": 0.705,
+      "flagged_share": 0.706,
       "precision": 0.061,
       "recall": 1.0,
       "f1": 0.115,
@@ -920,53 +920,53 @@
      },
      "engine_critical": {
       "tp": 10,
-      "fp": 93,
+      "fp": 94,
       "fn": 2,
-      "flagged_share": 0.371,
-      "precision": 0.097,
+      "flagged_share": 0.373,
+      "precision": 0.096,
       "recall": 0.833,
-      "f1": 0.174,
-      "lift": 2.25
+      "f1": 0.172,
+      "lift": 2.24
      },
      "baseline_net_loss": {
       "tp": 5,
-      "fp": 9,
+      "fp": 10,
       "fn": 7,
-      "flagged_share": 0.05,
-      "precision": 0.357,
+      "flagged_share": 0.054,
+      "precision": 0.333,
       "recall": 0.417,
-      "f1": 0.385,
-      "lift": 8.27
+      "f1": 0.37,
+      "lift": 7.75
      },
      "baseline_cfo_negative": {
       "tp": 2,
-      "fp": 64,
+      "fp": 65,
       "fn": 10,
-      "flagged_share": 0.237,
+      "flagged_share": 0.24,
       "precision": 0.03,
       "recall": 0.167,
       "f1": 0.051,
-      "lift": 0.7
+      "lift": 0.69
      },
      "baseline_loss_or_cfo_negative": {
       "tp": 6,
-      "fp": 70,
+      "fp": 71,
       "fn": 6,
-      "flagged_share": 0.273,
-      "precision": 0.079,
+      "flagged_share": 0.276,
+      "precision": 0.078,
       "recall": 0.5,
-      "f1": 0.136,
-      "lift": 1.83
+      "f1": 0.135,
+      "lift": 1.81
      },
      "engine_top_decile_risk_score": {
       "tp": 2,
       "fp": 26,
       "fn": 10,
-      "flagged_share": 0.101,
+      "flagged_share": 0.1,
       "precision": 0.071,
       "recall": 0.167,
       "f1": 0.1,
-      "lift": 1.65
+      "lift": 1.66
      },
      "beyond_net_loss": {
       "rows": 264,
@@ -986,79 +986,79 @@
      }
     },
     "calibrated": {
-     "rows": 278,
+     "rows": 279,
      "positives": 12,
      "base_rate": 0.043,
-     "auc_risk_score": 0.622,
+     "auc_risk_score": 0.623,
      "engine_medium_plus": {
       "tp": 12,
-      "fp": 190,
+      "fp": 191,
       "fn": 0,
-      "flagged_share": 0.727,
+      "flagged_share": 0.728,
       "precision": 0.059,
       "recall": 1.0,
       "f1": 0.112,
-      "lift": 1.38
+      "lift": 1.37
      },
      "engine_high_plus": {
       "tp": 12,
-      "fp": 168,
+      "fp": 169,
       "fn": 0,
-      "flagged_share": 0.647,
-      "precision": 0.067,
+      "flagged_share": 0.649,
+      "precision": 0.066,
       "recall": 1.0,
-      "f1": 0.125,
+      "f1": 0.124,
       "lift": 1.54
      },
      "engine_critical": {
       "tp": 10,
-      "fp": 93,
+      "fp": 94,
       "fn": 2,
-      "flagged_share": 0.371,
-      "precision": 0.097,
+      "flagged_share": 0.373,
+      "precision": 0.096,
       "recall": 0.833,
-      "f1": 0.174,
-      "lift": 2.25
+      "f1": 0.172,
+      "lift": 2.24
      },
      "baseline_net_loss": {
       "tp": 5,
-      "fp": 9,
+      "fp": 10,
       "fn": 7,
-      "flagged_share": 0.05,
-      "precision": 0.357,
+      "flagged_share": 0.054,
+      "precision": 0.333,
       "recall": 0.417,
-      "f1": 0.385,
-      "lift": 8.27
+      "f1": 0.37,
+      "lift": 7.75
      },
      "baseline_cfo_negative": {
       "tp": 2,
-      "fp": 64,
+      "fp": 65,
       "fn": 10,
-      "flagged_share": 0.237,
+      "flagged_share": 0.24,
       "precision": 0.03,
       "recall": 0.167,
       "f1": 0.051,
-      "lift": 0.7
+      "lift": 0.69
      },
      "baseline_loss_or_cfo_negative": {
       "tp": 6,
-      "fp": 70,
+      "fp": 71,
       "fn": 6,
-      "flagged_share": 0.273,
-      "precision": 0.079,
+      "flagged_share": 0.276,
+      "precision": 0.078,
       "recall": 0.5,
-      "f1": 0.136,
-      "lift": 1.83
+      "f1": 0.135,
+      "lift": 1.81
      },
      "engine_top_decile_risk_score": {
       "tp": 2,
       "fp": 26,
       "fn": 10,
-      "flagged_share": 0.101,
+      "flagged_share": 0.1,
       "precision": 0.071,
       "recall": 0.167,
       "f1": 0.1,
-      "lift": 1.65
+      "lift": 1.66
      },
      "beyond_net_loss": {
       "rows": 264,
@@ -1080,283 +1080,283 @@
    },
    "train": {
     "frozen_TH": {
-     "rows": 556,
-     "positives": 64,
-     "base_rate": 0.115,
-     "auc_risk_score": 0.742,
+     "rows": 558,
+     "positives": 66,
+     "base_rate": 0.118,
+     "auc_risk_score": 0.737,
      "engine_medium_plus": {
-      "tp": 45,
+      "tp": 46,
       "fp": 345,
-      "fn": 19,
+      "fn": 20,
       "flagged_share": 0.701,
-      "precision": 0.115,
-      "recall": 0.703,
-      "f1": 0.198,
-      "lift": 1.0
+      "precision": 0.118,
+      "recall": 0.697,
+      "f1": 0.201,
+      "lift": 0.99
      },
      "engine_high_plus": {
-      "tp": 45,
+      "tp": 46,
       "fp": 336,
-      "fn": 19,
+      "fn": 20,
       "flagged_share": 0.685,
-      "precision": 0.118,
-      "recall": 0.703,
-      "f1": 0.202,
-      "lift": 1.03
+      "precision": 0.12,
+      "recall": 0.697,
+      "f1": 0.205,
+      "lift": 1.02
      },
      "engine_critical": {
-      "tp": 37,
+      "tp": 38,
       "fp": 158,
-      "fn": 27,
+      "fn": 28,
       "flagged_share": 0.351,
-      "precision": 0.19,
-      "recall": 0.578,
-      "f1": 0.286,
-      "lift": 1.65
+      "precision": 0.194,
+      "recall": 0.576,
+      "f1": 0.29,
+      "lift": 1.64
      },
      "baseline_net_loss": {
-      "tp": 31,
+      "tp": 32,
       "fp": 22,
-      "fn": 33,
-      "flagged_share": 0.095,
-      "precision": 0.585,
-      "recall": 0.484,
-      "f1": 0.53,
-      "lift": 5.08
+      "fn": 34,
+      "flagged_share": 0.097,
+      "precision": 0.593,
+      "recall": 0.485,
+      "f1": 0.533,
+      "lift": 5.01
      },
      "baseline_cfo_negative": {
-      "tp": 19,
+      "tp": 20,
       "fp": 107,
-      "fn": 45,
-      "flagged_share": 0.227,
-      "precision": 0.151,
-      "recall": 0.297,
-      "f1": 0.2,
-      "lift": 1.31
+      "fn": 46,
+      "flagged_share": 0.228,
+      "precision": 0.157,
+      "recall": 0.303,
+      "f1": 0.207,
+      "lift": 1.33
      },
      "baseline_loss_or_cfo_negative": {
-      "tp": 44,
+      "tp": 45,
       "fp": 121,
-      "fn": 20,
+      "fn": 21,
       "flagged_share": 0.297,
-      "precision": 0.267,
-      "recall": 0.688,
-      "f1": 0.384,
-      "lift": 2.32
+      "precision": 0.271,
+      "recall": 0.682,
+      "f1": 0.388,
+      "lift": 2.29
      },
      "engine_top_decile_risk_score": {
       "tp": 12,
       "fp": 44,
-      "fn": 52,
-      "flagged_share": 0.101,
+      "fn": 54,
+      "flagged_share": 0.1,
       "precision": 0.214,
-      "recall": 0.188,
-      "f1": 0.2,
-      "lift": 1.86
+      "recall": 0.182,
+      "f1": 0.197,
+      "lift": 1.81
      },
      "beyond_net_loss": {
-      "rows": 503,
-      "positives": 33,
-      "base_rate": 0.066,
+      "rows": 504,
+      "positives": 34,
+      "base_rate": 0.067,
       "engine_high_plus": {
        "tp": 20,
        "fp": 314,
-       "fn": 13,
-       "flagged_share": 0.664,
+       "fn": 14,
+       "flagged_share": 0.663,
        "precision": 0.06,
-       "recall": 0.606,
+       "recall": 0.588,
        "f1": 0.109,
-       "lift": 0.91
+       "lift": 0.89
       },
-      "auc_risk_score": 0.704
+      "auc_risk_score": 0.702
      }
     },
     "TH_plus_level_rules": {
-     "rows": 556,
-     "positives": 64,
-     "base_rate": 0.115,
-     "auc_risk_score": 0.743,
+     "rows": 558,
+     "positives": 66,
+     "base_rate": 0.118,
+     "auc_risk_score": 0.738,
      "engine_medium_plus": {
-      "tp": 56,
+      "tp": 58,
       "fp": 349,
       "fn": 8,
-      "flagged_share": 0.728,
-      "precision": 0.138,
-      "recall": 0.875,
-      "f1": 0.239,
+      "flagged_share": 0.729,
+      "precision": 0.143,
+      "recall": 0.879,
+      "f1": 0.245,
       "lift": 1.2
      },
      "engine_high_plus": {
-      "tp": 56,
+      "tp": 58,
       "fp": 340,
       "fn": 8,
-      "flagged_share": 0.712,
-      "precision": 0.141,
-      "recall": 0.875,
-      "f1": 0.243,
+      "flagged_share": 0.713,
+      "precision": 0.146,
+      "recall": 0.879,
+      "f1": 0.25,
       "lift": 1.23
      },
      "engine_critical": {
-      "tp": 49,
+      "tp": 51,
       "fp": 165,
       "fn": 15,
-      "flagged_share": 0.385,
-      "precision": 0.229,
-      "recall": 0.766,
-      "f1": 0.353,
-      "lift": 1.99
+      "flagged_share": 0.387,
+      "precision": 0.236,
+      "recall": 0.773,
+      "f1": 0.362,
+      "lift": 2.0
      },
      "baseline_net_loss": {
-      "tp": 31,
+      "tp": 32,
       "fp": 22,
-      "fn": 33,
-      "flagged_share": 0.095,
-      "precision": 0.585,
-      "recall": 0.484,
-      "f1": 0.53,
-      "lift": 5.08
+      "fn": 34,
+      "flagged_share": 0.097,
+      "precision": 0.593,
+      "recall": 0.485,
+      "f1": 0.533,
+      "lift": 5.01
      },
      "baseline_cfo_negative": {
-      "tp": 19,
+      "tp": 20,
       "fp": 107,
-      "fn": 45,
-      "flagged_share": 0.227,
-      "precision": 0.151,
-      "recall": 0.297,
-      "f1": 0.2,
-      "lift": 1.31
+      "fn": 46,
+      "flagged_share": 0.228,
+      "precision": 0.157,
+      "recall": 0.303,
+      "f1": 0.207,
+      "lift": 1.33
      },
      "baseline_loss_or_cfo_negative": {
-      "tp": 44,
+      "tp": 45,
       "fp": 121,
-      "fn": 20,
+      "fn": 21,
       "flagged_share": 0.297,
-      "precision": 0.267,
-      "recall": 0.688,
-      "f1": 0.384,
-      "lift": 2.32
+      "precision": 0.271,
+      "recall": 0.682,
+      "f1": 0.388,
+      "lift": 2.29
      },
      "engine_top_decile_risk_score": {
       "tp": 12,
       "fp": 44,
-      "fn": 52,
-      "flagged_share": 0.101,
+      "fn": 54,
+      "flagged_share": 0.1,
       "precision": 0.214,
-      "recall": 0.188,
-      "f1": 0.2,
-      "lift": 1.86
+      "recall": 0.182,
+      "f1": 0.197,
+      "lift": 1.81
      },
      "beyond_net_loss": {
-      "rows": 503,
-      "positives": 33,
-      "base_rate": 0.066,
+      "rows": 504,
+      "positives": 34,
+      "base_rate": 0.067,
       "engine_high_plus": {
-       "tp": 25,
+       "tp": 26,
        "fp": 318,
        "fn": 8,
-       "flagged_share": 0.682,
-       "precision": 0.073,
-       "recall": 0.758,
-       "f1": 0.133,
-       "lift": 1.11
+       "flagged_share": 0.683,
+       "precision": 0.076,
+       "recall": 0.765,
+       "f1": 0.138,
+       "lift": 1.12
       },
-      "auc_risk_score": 0.707
+      "auc_risk_score": 0.705
      }
     },
     "calibrated": {
-     "rows": 556,
-     "positives": 64,
-     "base_rate": 0.115,
-     "auc_risk_score": 0.743,
+     "rows": 558,
+     "positives": 66,
+     "base_rate": 0.118,
+     "auc_risk_score": 0.738,
      "engine_medium_plus": {
-      "tp": 56,
+      "tp": 58,
       "fp": 349,
       "fn": 8,
-      "flagged_share": 0.728,
-      "precision": 0.138,
-      "recall": 0.875,
-      "f1": 0.239,
+      "flagged_share": 0.729,
+      "precision": 0.143,
+      "recall": 0.879,
+      "f1": 0.245,
       "lift": 1.2
      },
      "engine_high_plus": {
-      "tp": 55,
+      "tp": 57,
       "fp": 304,
       "fn": 9,
-      "flagged_share": 0.646,
-      "precision": 0.153,
-      "recall": 0.859,
-      "f1": 0.26,
+      "flagged_share": 0.647,
+      "precision": 0.158,
+      "recall": 0.864,
+      "f1": 0.267,
       "lift": 1.33
      },
      "engine_critical": {
-      "tp": 49,
+      "tp": 51,
       "fp": 165,
       "fn": 15,
-      "flagged_share": 0.385,
-      "precision": 0.229,
-      "recall": 0.766,
-      "f1": 0.353,
-      "lift": 1.99
+      "flagged_share": 0.387,
+      "precision": 0.236,
+      "recall": 0.773,
+      "f1": 0.362,
+      "lift": 2.0
      },
      "baseline_net_loss": {
-      "tp": 31,
+      "tp": 32,
       "fp": 22,
-      "fn": 33,
-      "flagged_share": 0.095,
-      "precision": 0.585,
-      "recall": 0.484,
-      "f1": 0.53,
-      "lift": 5.08
+      "fn": 34,
+      "flagged_share": 0.097,
+      "precision": 0.593,
+      "recall": 0.485,
+      "f1": 0.533,
+      "lift": 5.01
      },
      "baseline_cfo_negative": {
-      "tp": 19,
+      "tp": 20,
       "fp": 107,
-      "fn": 45,
-      "flagged_share": 0.227,
-      "precision": 0.151,
-      "recall": 0.297,
-      "f1": 0.2,
-      "lift": 1.31
+      "fn": 46,
+      "flagged_share": 0.228,
+      "precision": 0.157,
+      "recall": 0.303,
+      "f1": 0.207,
+      "lift": 1.33
      },
      "baseline_loss_or_cfo_negative": {
-      "tp": 44,
+      "tp": 45,
       "fp": 121,
-      "fn": 20,
+      "fn": 21,
       "flagged_share": 0.297,
-      "precision": 0.267,
-      "recall": 0.688,
-      "f1": 0.384,
-      "lift": 2.32
+      "precision": 0.271,
+      "recall": 0.682,
+      "f1": 0.388,
+      "lift": 2.29
      },
      "engine_top_decile_risk_score": {
       "tp": 12,
       "fp": 44,
-      "fn": 52,
-      "flagged_share": 0.101,
+      "fn": 54,
+      "flagged_share": 0.1,
       "precision": 0.214,
-      "recall": 0.188,
-      "f1": 0.2,
-      "lift": 1.86
+      "recall": 0.182,
+      "f1": 0.197,
+      "lift": 1.81
      },
      "beyond_net_loss": {
-      "rows": 503,
-      "positives": 33,
-      "base_rate": 0.066,
+      "rows": 504,
+      "positives": 34,
+      "base_rate": 0.067,
       "engine_high_plus": {
-       "tp": 24,
+       "tp": 25,
        "fp": 282,
        "fn": 9,
-       "flagged_share": 0.608,
-       "precision": 0.078,
-       "recall": 0.727,
-       "f1": 0.142,
-       "lift": 1.2
+       "flagged_share": 0.609,
+       "precision": 0.081,
+       "recall": 0.735,
+       "f1": 0.147,
+       "lift": 1.21
       },
-      "auc_risk_score": 0.707
+      "auc_risk_score": 0.705
      }
     }
    }
   }
  },
- "seconds": 859.8
+ "seconds": 189.8
 }

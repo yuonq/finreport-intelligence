@@ -13,10 +13,30 @@ Reproduce: `python tools/build_real_dataset.py <source>` (already done: the resu
 one row per company-year with the engine's alert and the outcome: [`outputs/real_validation_cases.csv`](../outputs/real_validation_cases.csv),
 round 2 train/test results: [`outputs/real_calibration.json`](../outputs/real_calibration.json).
 
+## Correction (2026-12-04): four company-years were wrongly dropped
+
+The source leaves revenue blank when a company had no sales, and the dataset builder treated blank revenue as missing,
+so it dropped KPF 2024 and 2025 and VTJ 2022 and 2024, including KPF's 2024 loss of VND 277 bn. VNDirect reports
+revenue 0 for the same rows. Blank revenue with the rest of the statement present is now recorded as 0 and flagged
+(`tools/build_real_dataset.py`); every other row is unchanged. Both studies were re-run. The tables below are the
+original run (`outputs/real_validation_v1.json`, `outputs/real_calibration_v1.json`); the app and the files without
+`_v1` use the corrected run. Nothing changes materially, and round 2 chose the same thresholds:
+
+| | Original | Corrected |
+|---|---|---|
+| Labelled company-years (2023–2025), positives | 834, 76 | 837, 78 |
+| Round 1: risk-score AUC; CRITICAL P / R | 0.72; 0.15 / 0.54 | 0.71; 0.15 / 0.54 |
+| Round 1: net-loss rule P / R (lift) | 0.54 / 0.47 (5.9×) | 0.54 / 0.47 (5.8×) |
+| Round 2, test 2024 (positives) | 29 | 31 |
+| Round 2, 2024: CRITICAL P / R / F1 | 0.22 / 0.76 / 0.34 | 0.24 / 0.77 / 0.36 |
+| Round 2, 2024: net-loss rule P / R / F1 | 0.55 / 0.38 / 0.45 | 0.57 / 0.39 / 0.46 |
+| Round 2, 2024: AUC among profitable company-years | 0.74 (18 / 257) | 0.74 (19 / 258) |
+| Round 2, 2025: CRITICAL F1 vs net-loss F1 | 0.17 vs 0.39 | 0.17 vs 0.37 |
+
 ## Data
 
 - **Statements:** 279 non-financial companies listed on HOSE, HNX and UPCoM, fiscal years 2022–2025, published
-  statements (public data from Vietstock/KBS), 1,112 company-years after dropping 4 with missing core lines. Reshaped
+  statements (public data from Vietstock/KBS), 1,116 company-years (the original run dropped 4 with blank revenue; see the correction above). Reshaped
   into the engine's schema by `tools/build_real_dataset.py`, which documents every VAS line-item mapping and edits no
   figure. All accounting identities the engine checks (A = L + E, cash roll-forward, cash on the balance sheet, gross
   profit) hold on every row.

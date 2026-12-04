@@ -473,6 +473,8 @@ KHP,2024,,,6.89,27.0,,,1.85,UNKNOWN,debt_maturing_within_12m_pct approximated as
 KHP,2025,,,6.93,19.0,,,3.06,UNKNOWN,debt_maturing_within_12m_pct approximated as short-term debt / total debt
 KPF,2022,,,,0.0,,,0.0,UNKNOWN,debt_maturing_within_12m_pct approximated as short-term debt / total debt
 KPF,2023,,,,0.0,,,0.0,UNKNOWN,debt_maturing_within_12m_pct approximated as short-term debt / total debt
+KPF,2024,,,,0.0,,,,UNKNOWN,"debt_maturing_within_12m_pct approximated as short-term debt / total debt; revenue blank in the source, recorded as 0 (no sales)"
+KPF,2025,,,,0.0,,,,UNKNOWN,"debt_maturing_within_12m_pct approximated as short-term debt / total debt; revenue blank in the source, recorded as 0 (no sales)"
 KSB,2022,,,12.11,67.9,,,59.25,UNKNOWN,debt_maturing_within_12m_pct approximated as short-term debt / total debt
 KSB,2023,,,13.73,65.8,,,41.22,UNKNOWN,debt_maturing_within_12m_pct approximated as short-term debt / total debt
 KSB,2024,,,13.62,49.1,,,76.67,UNKNOWN,debt_maturing_within_12m_pct approximated as short-term debt / total debt
@@ -1101,7 +1103,9 @@ VSH,2022,,,10.08,3.3,,,5.15,UNKNOWN,debt_maturing_within_12m_pct approximated as
 VSH,2023,,,10.49,5.3,,,1.82,UNKNOWN,debt_maturing_within_12m_pct approximated as short-term debt / total debt
 VSH,2024,,,8.29,3.4,,,1.01,UNKNOWN,debt_maturing_within_12m_pct approximated as short-term debt / total debt
 VSH,2025,,,7.42,4.1,,,1.83,UNKNOWN,debt_maturing_within_12m_pct approximated as short-term debt / total debt
+VTJ,2022,,,12.66,100.0,,,,UNKNOWN,"debt_maturing_within_12m_pct approximated as short-term debt / total debt; revenue blank in the source, recorded as 0 (no sales)"
 VTJ,2023,,,,0.0,,,0.0,UNKNOWN,debt_maturing_within_12m_pct approximated as short-term debt / total debt
+VTJ,2024,,,,0.0,,,,UNKNOWN,"debt_maturing_within_12m_pct approximated as short-term debt / total debt; revenue blank in the source, recorded as 0 (no sales)"
 VTJ,2025,,,,0.0,,,0.0,UNKNOWN,debt_maturing_within_12m_pct approximated as short-term debt / total debt
 VTO,2022,,,7.08,22.0,,,16.33,UNKNOWN,debt_maturing_within_12m_pct approximated as short-term debt / total debt
 VTO,2023,,,8.4,26.3,,,0.22,UNKNOWN,debt_maturing_within_12m_pct approximated as short-term debt / total debt

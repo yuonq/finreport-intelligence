@@ -102,6 +102,13 @@ rows were part of the scorecard's training data, so their scores are in-sample.
 
 ## Limitations
 
+- **Zero-revenue years dropped.** The statement builder treated a year with zero revenue as missing (corrected later for
+  `datapack_real/`, see the case study's correction note). `datapack_universe/` was built before the correction and is
+  kept as tested: 62 rated company-years are missing for that reason (0.9 % of 6,889), 43 of them loss-making, so the
+  all-rows numbers of Part A are, if anything, slightly understated. The four `datapack_real/` rows added by the
+  correction have no scorecard score (the model is frozen); the app shows the net-loss signal for them instead.
+  `datapack_history/` is not affected (no such rows).
+
 - New companies, not new years: fiscal years overlap with earlier tests.
 - Labels from notice titles; the HNX/UPCoM practice of re-issuing "keep on warning" decisions makes positives more
   frequent there.

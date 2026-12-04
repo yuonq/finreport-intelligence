@@ -2,21 +2,15 @@
  "source": "Public data: financial statements published on Vietstock/KBS; exchange notices from HOSE/HNX.",
  "companies_in_master": 279,
  "companies_kept": 279,
- "company_years": 1112,
+ "company_years": 1116,
  "years": [
   2022,
   2023,
   2024,
   2025
  ],
- "dropped": [
-  "KPF 2024: revenue/total assets/CFO/net income missing",
-  "KPF 2025: revenue/total assets/CFO/net income missing",
-  "VTJ 2022: revenue/total assets/CFO/net income missing",
-  "VTJ 2024: revenue/total assets/CFO/net income missing"
- ],
+ "dropped": [],
  "first_year_counts": {
-  "2022": 278,
-  "2023": 1
+  "2022": 279
  }
 }

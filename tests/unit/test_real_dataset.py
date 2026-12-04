@@ -42,8 +42,12 @@ def test_flagged_as_real_and_in_vnd_million(raw) -> None:
     co = raw["company"]
     assert co.data_is_synthetic.astype(str).str.upper().eq("FALSE").all() and (co.statement_unit == "VND_million").all()
     assert len(co) >= 250
-    # unit check: positive, and below 1e9 VND million (1 quadrillion VND); a VND-not-million mix-up would be ~1e12
-    assert raw["is"].revenue_vnd_mn.between(0, 1e9, inclusive="neither").all()
+    # unit check: below 1e9 VND million (1 quadrillion VND); a VND-not-million mix-up would be ~1e12. Revenue 0 is
+    # allowed only for the rows the builder flags (blank revenue in the source = no sales)
+    rev = raw["is"].revenue_vnd_mn
+    assert rev.between(0, 1e9, inclusive="left").all()
+    zero = raw["is"].loc[rev == 0, ["company_id", "fiscal_year"]].merge(raw["notes"], on=["company_id", "fiscal_year"])
+    assert zero.note_text.str.contains("revenue blank in the source").all() and len(zero) <= 10
 
 
 def test_accounting_identities_hold(raw) -> None:
@@ -128,6 +132,6 @@ def test_regression_vn_profile_on_real_outcomes() -> None:
     df = out.merge(lab, on=["company_id", "fiscal_year"])
     y = df.risk_label_12m.to_numpy().astype(bool)
     crit = RV.prf(df.predicted_severity.eq("CRITICAL").to_numpy(), y)
-    assert len(df) == 834 and int(y.sum()) == 76
+    assert len(df) == 837 and int(y.sum()) == 78   # 834 / 76 before the zero-revenue correction (case study)
     assert crit["recall"] >= 0.72 and crit["precision"] >= 0.16, crit
     assert RV.auc(df.risk_score.to_numpy(), y) >= 0.69

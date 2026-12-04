@@ -34,7 +34,7 @@ I used published statements of 279 non-financial companies listed on HOSE, HNX a
 2025. The question needed an outcome that someone other than me had decided. I used the exchanges' own actions: a
 company-year counts as positive if, within 12 months after its annual statements were published, the exchange put
 the stock on warning, under control, restricted its trading or delisted it. Every notice links to the exchange
-announcement. 76 of 834 company-years were positive, 9.1 %.
+announcement. 76 of 834 company-years were positive, 9.1 % (78 of 837 after the zero-revenue correction described in the case study; no conclusion changes).
 
 The rules were fixed before the test:
 
@@ -50,7 +50,7 @@ Getting the data into shape took longer than the analysis. Vietnamese statements
 a loader that maps them onto the engine's schema and documents every choice. One example: VAS "operating profit" is
 after interest, so using it for interest coverage would count interest twice. I rebuilt operating profit as gross
 profit minus selling and admin expenses. The loader edits no figure, and every accounting identity the engine checks
-holds on all 1,112 company-years. The real data also found a bug the synthetic data never could: the
+holds on all 1,116 company-years. The real data also found a bug the synthetic data never could: the
 verification step divided by zero for a company with no borrowings.
 
 ## The result

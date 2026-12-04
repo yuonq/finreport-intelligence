@@ -20,6 +20,8 @@ outputs/*
 !outputs/real_validation.json
 !outputs/real_validation_cases.csv
 !outputs/real_calibration.json
+!outputs/real_validation_v1.json
+!outputs/real_calibration_v1.json
 !outputs/history_test.json
 !outputs/history_test_cases.csv
 !outputs/round3_model.json

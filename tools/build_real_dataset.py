@@ -77,6 +77,11 @@ def company_year(tk: str, y: int, is_: pd.DataFrame, bs: pd.DataFrame, cf: pd.Da
     rev = g(is_, "revenue__2")
     if pd.isna(rev) and pd.notna(gross_rev):
         rev = gross_rev - deduct
+    # The source leaves revenue blank when a company had no sales that year (VNDirect reports 0 for the same rows,
+    # e.g. KPF 2024, VTJ 2022 and 2024). With net income present the statement exists, so blank revenue is 0, flagged.
+    rev_blank = pd.isna(rev) and pd.notna(g(is_, "net_profit"))
+    if rev_blank:
+        rev = 0.0
     cogs = abs(_z(g(is_, "cost_of_goods_sold")))
     gp = g(is_, "gross_profit")
     if pd.isna(gp) and pd.notna(rev):
@@ -162,9 +167,10 @@ def company_year(tk: str, y: int, is_: pd.DataFrame, bs: pd.DataFrame, cf: pd.Da
                  major_customer_concentration_pct=np.nan, export_revenue_pct=np.nan,
                  capex_intensity_pct=round(-capex / rev * 100, 2) if pd.notna(rev) and rev > 0 else np.nan,
                  auditor_opinion_simulated="UNKNOWN",
-                 note_text="debt_maturing_within_12m_pct approximated as short-term debt / total debt")
+                 note_text="debt_maturing_within_12m_pct approximated as short-term debt / total debt"
+                 + ("; revenue blank in the source, recorded as 0 (no sales)" if rev_blank else ""))
     key = dict(company_id=tk, fiscal_year=y)
-    ok = all(pd.notna(v) for v in (rev, ta, cfo, ni, cl, tl)) and rev > 0
+    ok = all(pd.notna(v) for v in (rev, ta, cfo, ni, cl, tl)) and rev >= 0
     rnd = lambda d: {**key, **{k: _r(v) if isinstance(v, float) else v for k, v in d.items()}}  # noqa: E731
     return ok, rnd(isr), rnd(bsr), rnd(cfr), {**key, **notes}
 
