@@ -1,0 +1,280 @@
+﻿company_id,company_name,ticker_simulated,industry,subindustry,headquarters,founded_year,listing_status_simulated,fiscal_year_end,reporting_currency,statement_unit,company_size_band,data_is_synthetic
+AAA,CTCP Nhựa An Phát Xanh,AAA,Hóa chất,"Nhựa, cao su & sợi",,,HOSE,12-31,VND,VND_million,,FALSE
+AAM,CTCP Thủy sản MeKong,AAM,Sản xuất thực phẩm,Nuôi trồng nông & hải sản,,,HOSE,12-31,VND,VND_million,,FALSE
+ABC,CTCP Truyền thông VMG,ABC,Viễn thông di động,Viễn thông di động,,,UPCoM,12-31,VND,VND_million,,FALSE
+ABS,CTCP Dịch vụ Nông nghiệp Bình Thuận,ABS,Hóa chất,"Sản phẩm hóa dầu, Nông dược & Hóa chất khác",,,HOSE,12-31,VND,VND_million,,FALSE
+ABT,CTCP Xuất nhập khẩu Thủy sản Bến Tre,ABT,Sản xuất thực phẩm,Nuôi trồng nông & hải sản,,,HOSE,12-31,VND,VND_million,,FALSE
+ACE,CTCP Bê tông Ly tâm An Giang,ACE,Xây dựng và Vật liệu,Vật liệu xây dựng & Nội thất,,,UPCoM,12-31,VND,VND_million,,FALSE
+ACG,CTCP Gỗ An Cường,ACG,Lâm nghiệp và Giấy,Lâm sản và Chế biến gỗ,,,HOSE,12-31,VND,VND_million,,FALSE
+ACL,CTCP Xuất nhập khẩu Thủy sản Cửu Long An Giang,ACL,Sản xuất thực phẩm,Nuôi trồng nông & hải sản,,,HOSE,12-31,VND,VND_million,,FALSE
+ACV,Tổng Công ty Cảng Hàng không Việt Nam - CTCP,ACV,Vận tải,"Kho bãi, hậu cần và bảo dưỡng",,,UPCoM,12-31,VND,VND_million,,FALSE
+ADC,CTCP Mỹ thuật và Truyền thông,ADC,Truyền thông,"Sách, ấn bản & sản phẩm văn hóa",,,HNX,12-31,VND,VND_million,,FALSE
+ALT,CTCP Văn hóa Tân Bình,ALT,Truyền thông,"Sách, ấn bản & sản phẩm văn hóa",,,HNX,12-31,VND,VND_million,,FALSE
+AME,CTCP Alphanam E&C,AME,Điện tử & Thiết bị điện,Thiết bị điện,,,HNX,12-31,VND,VND_million,,FALSE
+ANV,CTCP Nam Việt,ANV,Sản xuất thực phẩm,Nuôi trồng nông & hải sản,,,HOSE,12-31,VND,VND_million,,FALSE
+APH,CTCP Tập đoàn An Phát Holdings,APH,Hàng công nghiệp,Containers & Đóng gói,,,HOSE,12-31,VND,VND_million,,FALSE
+ASM,CTCP Tập đoàn Sao Mai,ASM,Sản xuất thực phẩm,Nuôi trồng nông & hải sản,,,HOSE,12-31,VND,VND_million,,FALSE
+ASP,CTCP Tập đoàn Dầu khí An Pha,ASP,Nước & Khí đốt,Phân phối xăng dầu & khí đốt,,,HOSE,12-31,VND,VND_million,,FALSE
+BAF,CTCP Nông nghiệp BAF Việt Nam,BAF,Sản xuất thực phẩm,Nuôi trồng nông & hải sản,,,HOSE,12-31,VND,VND_million,,FALSE
+BAX,CTCP Thống Nhất,BAX,Xây dựng và Vật liệu,Xây dựng,,,HNX,12-31,VND,VND_million,,FALSE
+BBC,Công ty Cổ phần Bibica,BBC,Sản xuất thực phẩm,Thực phẩm,,,DELISTED,12-31,VND,VND_million,,FALSE
+BCC,CTCP Xi măng Bỉm Sơn,BCC,Xây dựng và Vật liệu,Vật liệu xây dựng & Nội thất,,,HNX,12-31,VND,VND_million,,FALSE
+BHN,Tổng Công ty cổ phần Bia - Rượu - Nước giải khát Hà Nội,BHN,Bia và đồ uống,Sản xuất bia,,,HOSE,12-31,VND,VND_million,,FALSE
+BMC,CTCP Khoáng sản Bình Định,BMC,Khai khoáng,Khai khoáng,,,HOSE,12-31,VND,VND_million,,FALSE
+BMP,CTCP Nhựa Bình Minh,BMP,Xây dựng và Vật liệu,Vật liệu xây dựng & Nội thất,,,HOSE,12-31,VND,VND_million,,FALSE
+BRC,CTCP Cao su Bến Thành,BRC,Hóa chất,"Nhựa, cao su & sợi",,,HOSE,12-31,VND,VND_million,,FALSE
+BSR,CTCP - Tổng Công ty Lọc hóa dầu Việt Nam,BSR,Sản xuất Dầu khí,Sản xuất và Khai thác dầu khí,,,HOSE,12-31,VND,VND_million,,FALSE
+BTP,CTCP Nhiệt điện Bà Rịa,BTP,Sản xuất & Phân phối Điện,Sản xuất & Phân phối Điện,,,HOSE,12-31,VND,VND_million,,FALSE
+BTS,CTCP Xi măng VICEM Bút Sơn,BTS,Xây dựng và Vật liệu,Vật liệu xây dựng & Nội thất,,,HNX,12-31,VND,VND_million,,FALSE
+BWE,CTCP - Tổng công ty nước - môi trường Bình Dương,BWE,Nước & Khí đốt,Nước,,,HOSE,12-31,VND,VND_million,,FALSE
+C32,CTCP Đầu tư và Xây dựng 3-2,C32,Xây dựng và Vật liệu,Vật liệu xây dựng & Nội thất,,,HOSE,12-31,VND,VND_million,,FALSE
+C4G,CTCP Tập đoàn CIENCO4,C4G,Xây dựng và Vật liệu,Xây dựng,,,UPCoM,12-31,VND,VND_million,,FALSE
+C69,CTCP Xây dựng 1369,C69,Xây dựng và Vật liệu,Xây dựng,,,HNX,12-31,VND,VND_million,,FALSE
+CAN,CTCP Đồ hộp Hạ Long,CAN,Sản xuất thực phẩm,Thực phẩm,,,HNX,12-31,VND,VND_million,,FALSE
+CHP,CTCP Thủy điện Miền Trung,CHP,Sản xuất & Phân phối Điện,Sản xuất & Phân phối Điện,,,HOSE,12-31,VND,VND_million,,FALSE
+CII,CTCP Đầu tư Hạ tầng Kỹ thuật Thành phố Hồ Chí Minh,CII,Xây dựng và Vật liệu,Xây dựng,,,HOSE,12-31,VND,VND_million,,FALSE
+CLH,CTCP Xi măng La Hiên VVMI,CLH,Xây dựng và Vật liệu,Vật liệu xây dựng & Nội thất,,,HNX,12-31,VND,VND_million,,FALSE
+CMG,CTCP Tập đoàn Công nghệ CMC,CMG,Phần mềm & Dịch vụ Máy tính,Dịch vụ Máy tính,,,HOSE,12-31,VND,VND_million,,FALSE
+CMX,CTCP Camimex Group,CMX,Sản xuất thực phẩm,Nuôi trồng nông & hải sản,,,HOSE,12-31,VND,VND_million,,FALSE
+CNG,CTCP CNG Việt Nam,CNG,Nước & Khí đốt,Phân phối xăng dầu & khí đốt,,,HOSE,12-31,VND,VND_million,,FALSE
+CSC,CTCP Tập đoàn Cotana,CSC,Xây dựng và Vật liệu,Xây dựng,,,HNX,12-31,VND,VND_million,,FALSE
+CSM,CTCP Công nghiệp Cao su Miền Nam,CSM,Ô tô và phụ tùng,Lốp xe,,,HOSE,12-31,VND,VND_million,,FALSE
+CSV,CTCP Hóa chất Cơ bản Miền Nam,CSV,Hóa chất,"Sản phẩm hóa dầu, Nông dược & Hóa chất khác",,,HOSE,12-31,VND,VND_million,,FALSE
+CTI,CTCP Đầu tư Phát triển Cường Thuận IDICO,CTI,Xây dựng và Vật liệu,Xây dựng,,,HOSE,12-31,VND,VND_million,,FALSE
+CTR,Tổng Công ty cổ phần Công trình Viettel,CTR,Xây dựng và Vật liệu,Xây dựng,,,HOSE,12-31,VND,VND_million,,FALSE
+CTW,CTCP Cấp thoát nước Cần Thơ,CTW,Nước & Khí đốt,Nước,,,UPCoM,12-31,VND,VND_million,,FALSE
+CVT,CTCP CMC,CVT,Xây dựng và Vật liệu,Vật liệu xây dựng & Nội thất,,,HOSE,12-31,VND,VND_million,,FALSE
+DBC,CTCP Tập đoàn Dabaco Việt Nam,DBC,Sản xuất thực phẩm,Nuôi trồng nông & hải sản,,,HOSE,12-31,VND,VND_million,,FALSE
+DBD,CTCP Dược - Trang thiết bị Y tế Bình Định (Bidiphar),DBD,Dược phẩm,Dược phẩm,,,HOSE,12-31,VND,VND_million,,FALSE
+DBT,CTCP Dược phẩm Bến Tre,DBT,Dược phẩm,Dược phẩm,,,HOSE,12-31,VND,VND_million,,FALSE
+DCL,CTCP Dược phẩm Cửu Long,DCL,Dược phẩm,Dược phẩm,,,HOSE,12-31,VND,VND_million,,FALSE
+DCM,CTCP - Tổng công ty Phân bón Dầu khí Cà Mau,DCM,Hóa chất,"Sản phẩm hóa dầu, Nông dược & Hóa chất khác",,,HOSE,12-31,VND,VND_million,,FALSE
+DDV,CTCP DAP - VINACHEM,DDV,Hóa chất,"Sản phẩm hóa dầu, Nông dược & Hóa chất khác",,,UPCoM,12-31,VND,VND_million,,FALSE
+DGC,CTCP Tập đoàn Hóa chất Đức Giang,DGC,Hóa chất,"Sản phẩm hóa dầu, Nông dược & Hóa chất khác",,,HOSE,12-31,VND,VND_million,,FALSE
+DGW,CTCP Thế Giới Số,DGW,Bán lẻ,Phân phối hàng chuyên dụng,,,HOSE,12-31,VND,VND_million,,FALSE
+DHA,CTCP Hóa An,DHA,Xây dựng và Vật liệu,Vật liệu xây dựng & Nội thất,,,HOSE,12-31,VND,VND_million,,FALSE
+DHG,CTCP Dược Hậu Giang,DHG,Dược phẩm,Dược phẩm,,,HOSE,12-31,VND,VND_million,,FALSE
+DMC,CTCP Xuất nhập khẩu Y Tế DOMESCO,DMC,Dược phẩm,Dược phẩm,,,HOSE,12-31,VND,VND_million,,FALSE
+DNA,CTCP Điện Nước An Giang,DNA,Nước & Khí đốt,Nước,,,UPCoM,12-31,VND,VND_million,,FALSE
+DNC,CTCP Điện Nước Lắp máy Hải Phòng,DNC,Sản xuất & Phân phối Điện,Sản xuất & Phân phối Điện,,,HNX,12-31,VND,VND_million,,FALSE
+DNP,CTCP DNP Holding,DNP,Xây dựng và Vật liệu,Vật liệu xây dựng & Nội thất,,,HNX,12-31,VND,VND_million,,FALSE
+DNW,CTCP Cấp nước Đồng Nai,DNW,Nước & Khí đốt,Nước,,,UPCoM,12-31,VND,VND_million,,FALSE
+DPG,CTCP Tập đoàn Đạt Phương,DPG,Xây dựng và Vật liệu,Xây dựng,,,HOSE,12-31,VND,VND_million,,FALSE
+DPM,Tổng công ty Phân bón và Hóa chất Dầu khí - CTCP,DPM,Hóa chất,"Sản phẩm hóa dầu, Nông dược & Hóa chất khác",,,HOSE,12-31,VND,VND_million,,FALSE
+DPR,CTCP Cao su Đồng Phú,DPR,Hóa chất,"Nhựa, cao su & sợi",,,HOSE,12-31,VND,VND_million,,FALSE
+DQC,CTCP Tập đoàn Điện Quang,DQC,Hàng gia dụng,Thiết bị gia dụng,,,HOSE,12-31,VND,VND_million,,FALSE
+DRG,CTCP Cao su Đắk Lắk,DRG,Hóa chất,"Nhựa, cao su & sợi",,,UPCoM,12-31,VND,VND_million,,FALSE
+DRI,CTCP Đầu tư Cao su Đắk Lắk,DRI,Hóa chất,"Nhựa, cao su & sợi",,,UPCoM,12-31,VND,VND_million,,FALSE
+DTI,CTCP Đầu tư Đức Trung,DTI,Du lịch & Giải trí,Khách sạn,,,UPCoM,12-31,VND,VND_million,,FALSE
+DTL,CTCP Đại Thiên Lộc,DTL,Kim loại,Thép và sản phẩm thép,,,HOSE,12-31,VND,VND_million,,FALSE
+DVN,Tổng Công ty Dược Việt Nam - CTCP,DVN,Dược phẩm,Dược phẩm,,,UPCoM,12-31,VND,VND_million,,FALSE
+DXP,CTCP Cảng Đoạn Xá,DXP,Vận tải,"Kho bãi, hậu cần và bảo dưỡng",,,HNX,12-31,VND,VND_million,,FALSE
+ELC,CTCP Công Nghệ - Viễn Thông Elcom,ELC,Thiết bị và Phần cứng,Thiết bị viễn thông,,,HOSE,12-31,VND,VND_million,,FALSE
+FCN,CTCP Tập đoàn FECON,FCN,Xây dựng và Vật liệu,Xây dựng,,,HOSE,12-31,VND,VND_million,,FALSE
+FMC,CTCP Thực phẩm Sao Ta,FMC,Sản xuất thực phẩm,Nuôi trồng nông & hải sản,,,HOSE,12-31,VND,VND_million,,FALSE
+FOX,CTCP Viễn thông FPT,FOX,Viễn thông cố định,Viễn thông cố định,,,UPCoM,12-31,VND,VND_million,,FALSE
+FPT,CTCP FPT,FPT,Phần mềm & Dịch vụ Máy tính,Phần mềm,,,HOSE,12-31,VND,VND_million,,FALSE
+FRT,CTCP Bán lẻ Kỹ thuật số FPT,FRT,Bán lẻ,Phân phối hàng chuyên dụng,,,HOSE,12-31,VND,VND_million,,FALSE
+GAS,Tổng Công ty Khí Việt Nam - CTCP,GAS,Nước & Khí đốt,Phân phối xăng dầu & khí đốt,,,HOSE,12-31,VND,VND_million,,FALSE
+GDT,CTCP Chế biến Gỗ Đức Thành,GDT,Hàng gia dụng,Thiết bị gia dụng,,,HOSE,12-31,VND,VND_million,,FALSE
+GDW,CTCP Cấp nước Gia Định,GDW,Nước & Khí đốt,Nước,,,HNX,12-31,VND,VND_million,,FALSE
+GEG,CTCP Điện Gia Lai,GEG,Sản xuất & Phân phối Điện,Sản xuất & Phân phối Điện,,,HOSE,12-31,VND,VND_million,,FALSE
+GEX,CTCP Tập đoàn GELEX,GEX,Điện tử & Thiết bị điện,Thiết bị điện,,,HOSE,12-31,VND,VND_million,,FALSE
+GHC,CTCP Thủy điện Gia Lai,GHC,Sản xuất & Phân phối Điện,Sản xuất & Phân phối Điện,,,HOSE,12-31,VND,VND_million,,FALSE
+GIL,CTCP Sản xuất Kinh doanh và Xuất nhập khẩu Bình Thạnh,GIL,Hàng cá nhân,Hàng May mặc,,,HOSE,12-31,VND,VND_million,,FALSE
+GLT,CTCP Kỹ thuật Điện Toàn cầu,GLT,Hàng hóa giải trí,Điện tử tiêu dùng,,,HNX,12-31,VND,VND_million,,FALSE
+GMD,CTCP Tập đoàn Gemadept,GMD,Vận tải,"Kho bãi, hậu cần và bảo dưỡng",,,HOSE,12-31,VND,VND_million,,FALSE
+GSP,CTCP Vận tải Sản Phẩm Khí Quốc tế,GSP,Vận tải,Vận tải Thủy,,,HOSE,12-31,VND,VND_million,,FALSE
+GTX,CTCP Global Tanker,GTX,Vận tải,Vận tải Thủy,,,UPCoM,12-31,VND,VND_million,,FALSE
+GVR,Tập đoàn Công nghiệp Cao su Việt Nam - CTCP,GVR,Hóa chất,"Nhựa, cao su & sợi",,,HOSE,12-31,VND,VND_million,,FALSE
+HAG,CTCP Hoàng Anh Gia Lai,HAG,Sản xuất thực phẩm,Nuôi trồng nông & hải sản,,,HOSE,12-31,VND,VND_million,,FALSE
+HAH,CTCP Vận tải và Xếp dỡ Hải An,HAH,Vận tải,"Kho bãi, hậu cần và bảo dưỡng",,,HOSE,12-31,VND,VND_million,,FALSE
+HBC,CTCP Tập đoàn Xây dựng Hòa Bình,HBC,Xây dựng và Vật liệu,Xây dựng,,,UPCoM,12-31,VND,VND_million,,FALSE
+HCT,CTCP Thương mại Dịch vụ Vận tải Xi măng Hải Phòng,HCT,Vận tải,Dịch vụ vận tải,,,HNX,12-31,VND,VND_million,,FALSE
+HDG,CTCP Tập đoàn Hà Đô,HDG,Sản xuất & Phân phối Điện,Sản xuất & Phân phối Điện,,,HOSE,12-31,VND,VND_million,,FALSE
+HHP,CTCP HHP Global,HHP,Lâm nghiệp và Giấy,Sản xuất giấy,,,HOSE,12-31,VND,VND_million,,FALSE
+HHS,CTCP Đầu tư Dịch vụ Hoàng Huy,HHS,Ô tô và phụ tùng,Sản xuất ô tô,,,HOSE,12-31,VND,VND_million,,FALSE
+HHV,CTCP Đầu tư Hạ tầng Giao thông Đèo Cả,HHV,Xây dựng và Vật liệu,Xây dựng,,,HOSE,12-31,VND,VND_million,,FALSE
+HKB,CTCP Nông nghiệp và Thực phẩm Hà Nội - Kinh Bắc,HKB,Sản xuất thực phẩm,Thực phẩm,,,UPCoM,12-31,VND,VND_million,,FALSE
+HND,CTCP Nhiệt điện Hải Phòng,HND,Sản xuất & Phân phối Điện,Sản xuất & Phân phối Điện,,,UPCoM,12-31,VND,VND_million,,FALSE
+HNG,CTCP Nông nghiệp Quốc tế Hoàng Anh Gia Lai,HNG,Sản xuất thực phẩm,Nuôi trồng nông & hải sản,,,UPCoM,12-31,VND,VND_million,,FALSE
+HNM,CTCP Sữa Hà Nội,HNM,Sản xuất thực phẩm,Thực phẩm,,,UPCoM,12-31,VND,VND_million,,FALSE
+HOM,CTCP Xi măng VICEM Hoàng Mai,HOM,Xây dựng và Vật liệu,Vật liệu xây dựng & Nội thất,,,HNX,12-31,VND,VND_million,,FALSE
+HPG,CTCP Tập đoàn Hòa Phát,HPG,Kim loại,Thép và sản phẩm thép,,,HOSE,12-31,VND,VND_million,,FALSE
+HPP,CTCP Sơn Hải Phòng,HPP,Xây dựng và Vật liệu,Vật liệu xây dựng & Nội thất,,,UPCoM,12-31,VND,VND_million,,FALSE
+HPW,CTCP Cấp nước Hải Phòng,HPW,Nước & Khí đốt,Nước,,,UPCoM,12-31,VND,VND_million,,FALSE
+HSG,CTCP Tập đoàn Hoa Sen,HSG,Kim loại,Thép và sản phẩm thép,,,HOSE,12-31,VND,VND_million,,FALSE
+HT1,CTCP Xi Măng Vicem Hà Tiên,HT1,Xây dựng và Vật liệu,Vật liệu xây dựng & Nội thất,,,HOSE,12-31,VND,VND_million,,FALSE
+HUB,CTCP Xây lắp Thừa Thiên Huế,HUB,Xây dựng và Vật liệu,Xây dựng,,,HOSE,12-31,VND,VND_million,,FALSE
+HUT,CTCP Tasco,HUT,Ô tô và phụ tùng,Sản xuất ô tô,,,HNX,12-31,VND,VND_million,,FALSE
+HVN,Tổng Công ty Hàng không Việt Nam - CTCP,HVN,Du lịch & Giải trí,Hàng không,,,HOSE,12-31,VND,VND_million,,FALSE
+HVX,CTCP Xi măng VICEM Hải Vân,HVX,Xây dựng và Vật liệu,Vật liệu xây dựng & Nội thất,,,UPCoM,12-31,VND,VND_million,,FALSE
+ICF,CTCP Đầu tư Thương mại Thủy sản,ICF,Sản xuất thực phẩm,Nuôi trồng nông & hải sản,,,UPCoM,12-31,VND,VND_million,,FALSE
+ICT,CTCP Viễn thông - Tin học Bưu điện,ICT,Phần mềm & Dịch vụ Máy tính,Phần mềm,,,HOSE,12-31,VND,VND_million,,FALSE
+IDI,CTCP Đầu tư và Phát triển Đa Quốc Gia - IDI,IDI,Sản xuất thực phẩm,Nuôi trồng nông & hải sản,,,HOSE,12-31,VND,VND_million,,FALSE
+IDP,CTCP Sữa Quốc tế Lof,IDP,Sản xuất thực phẩm,Thực phẩm,,,UPCoM,12-31,VND,VND_million,,FALSE
+IMP,CTCP Dược phẩm Imexpharm,IMP,Dược phẩm,Dược phẩm,,,HOSE,12-31,VND,VND_million,,FALSE
+KCB,CTCP Khoáng sản và Luyện kim Cao Bằng - Vimico,KCB,Khai khoáng,Khai khoáng,,,UPCoM,12-31,VND,VND_million,,FALSE
+KDC,CTCP Tập đoàn KIDO,KDC,Sản xuất thực phẩm,Thực phẩm,,,HOSE,12-31,VND,VND_million,,FALSE
+KHP,CTCP Điện lực Khánh Hòa,KHP,Sản xuất & Phân phối Điện,Sản xuất & Phân phối Điện,,,HOSE,12-31,VND,VND_million,,FALSE
+KPF,CTCP Đầu tư tài sản Koji,KPF,Xây dựng và Vật liệu,Vật liệu xây dựng & Nội thất,,,UPCoM,12-31,VND,VND_million,,FALSE
+KSB,CTCP Khoáng sản và Xây dựng Bình Dương,KSB,Xây dựng và Vật liệu,Vật liệu xây dựng & Nội thất,,,HOSE,12-31,VND,VND_million,,FALSE
+KVC,CTCP Sản xuất Xuất nhập khẩu Inox Kim Vĩ,KVC,Kim loại,Thép và sản phẩm thép,,,UPCoM,12-31,VND,VND_million,,FALSE
+L14,CTCP Licogi 14,L14,Xây dựng và Vật liệu,Xây dựng,,,HNX,12-31,VND,VND_million,,FALSE
+L18,CTCP Đầu tư và Xây dựng Số 18,L18,Xây dựng và Vật liệu,Xây dựng,,,HNX,12-31,VND,VND_million,,FALSE
+L35,CTCP Cơ khí Lắp máy Lilama,L35,Công nghiệp nặng,Máy công nghiệp,,,UPCoM,12-31,VND,VND_million,,FALSE
+LAF,CTCP Chế biến hàng Xuất khẩu Long An,LAF,Sản xuất thực phẩm,Thực phẩm,,,HOSE,12-31,VND,VND_million,,FALSE
+LAS,CTCP Supe Phốt phát và Hóa chất Lâm Thao,LAS,Hóa chất,"Sản phẩm hóa dầu, Nông dược & Hóa chất khác",,,HNX,12-31,VND,VND_million,,FALSE
+LCG,CTCP Lizen,LCG,Xây dựng và Vật liệu,Xây dựng,,,HOSE,12-31,VND,VND_million,,FALSE
+LDP,CTCP Dược Lâm Đồng (Ladophar),LDP,Dược phẩm,Dược phẩm,,,HNX,12-31,VND,VND_million,,FALSE
+LGC,CTCP Đầu tư Cầu đường CII,LGC,Xây dựng và Vật liệu,Xây dựng,,,HOSE,12-31,VND,VND_million,,FALSE
+LIX,CTCP Bột Giặt Lix,LIX,Hàng cá nhân,Hàng cá nhân,,,HOSE,12-31,VND,VND_million,,FALSE
+LSS,CTCP Mía Đường Lam Sơn,LSS,Sản xuất thực phẩm,Thực phẩm,,,HOSE,12-31,VND,VND_million,,FALSE
+M10,Tổng Công ty May 10 - CTCP,M10,Hàng cá nhân,Hàng May mặc,,,UPCoM,12-31,VND,VND_million,,FALSE
+MCH,CTCP Hàng tiêu dùng Masan,MCH,Sản xuất thực phẩm,Thực phẩm,,,HOSE,12-31,VND,VND_million,,FALSE
+MCM,CTCP Giống Bò sữa Mộc Châu,MCM,Sản xuất thực phẩm,Thực phẩm,,,HOSE,12-31,VND,VND_million,,FALSE
+MPC,CTCP Tập đoàn Thủy sản Minh Phú,MPC,Sản xuất thực phẩm,Nuôi trồng nông & hải sản,,,UPCoM,12-31,VND,VND_million,,FALSE
+MSH,CTCP May Sông Hồng,MSH,Hàng cá nhân,Hàng May mặc,,,HOSE,12-31,VND,VND_million,,FALSE
+MSN,CTCP Tập đoàn Masan,MSN,Sản xuất thực phẩm,Thực phẩm,,,HOSE,12-31,VND,VND_million,,FALSE
+MSR,CTCP Masan High-Tech Materials,MSR,Khai khoáng,Khai khoáng,,,UPCoM,12-31,VND,VND_million,,FALSE
+MST,CTCP Đầu tư MST,MST,Xây dựng và Vật liệu,Xây dựng,,,HNX,12-31,VND,VND_million,,FALSE
+MTG,CTCP MT Gas,MTG,Nước & Khí đốt,Phân phối xăng dầu & khí đốt,,,UPCoM,12-31,VND,VND_million,,FALSE
+MVB,Tổng Công ty Công nghiệp mỏ Việt Bắc TKV - CTCP,MVB,Khai khoáng,Khai khoáng,,,HNX,12-31,VND,VND_million,,FALSE
+MWG,CTCP Đầu tư Thế giới Di động,MWG,Bán lẻ,Phân phối hàng chuyên dụng,,,HOSE,12-31,VND,VND_million,,FALSE
+NAF,CTCP Nafoods Group,NAF,Bia và đồ uống,Đồ uống & giải khát,,,HOSE,12-31,VND,VND_million,,FALSE
+NAP,CTCP Cảng Nghệ Tĩnh,NAP,Vận tải,"Kho bãi, hậu cần và bảo dưỡng",,,HNX,12-31,VND,VND_million,,FALSE
+NBW,CTCP Cấp nước Nhà Bè,NBW,Nước & Khí đốt,Nước,,,HNX,12-31,VND,VND_million,,FALSE
+NCT,CTCP Dịch vụ Hàng hóa Nội Bài,NCT,Vận tải,"Kho bãi, hậu cần và bảo dưỡng",,,HOSE,12-31,VND,VND_million,,FALSE
+NED,CTCP Đầu tư và Phát triển Điện Tây Bắc,NED,Xây dựng và Vật liệu,Xây dựng,,,UPCoM,12-31,VND,VND_million,,FALSE
+NET,CTCP Bột giặt NET,NET,Hàng cá nhân,Hàng cá nhân,,,HNX,12-31,VND,VND_million,,FALSE
+NFC,CTCP Phân lân Ninh Bình,NFC,Hóa chất,"Sản phẩm hóa dầu, Nông dược & Hóa chất khác",,,HNX,12-31,VND,VND_million,,FALSE
+NHA,Tổng Công ty Đầu tư Phát triển Nhà và Đô thị Nam Hà Nội,NHA,Xây dựng và Vật liệu,Xây dựng,,,HOSE,12-31,VND,VND_million,,FALSE
+NHH,CTCP Nhựa Hà Nội,NHH,Hóa chất,"Nhựa, cao su & sợi",,,HOSE,12-31,VND,VND_million,,FALSE
+NKG,CTCP Thép Nam Kim,NKG,Kim loại,Thép và sản phẩm thép,,,HOSE,12-31,VND,VND_million,,FALSE
+NSC,CTCP Tập đoàn Giống cây trồng Việt Nam,NSC,Sản xuất thực phẩm,Nuôi trồng nông & hải sản,,,HOSE,12-31,VND,VND_million,,FALSE
+NT2,CTCP Điện lực Dầu khí Nhơn Trạch 2,NT2,Sản xuất & Phân phối Điện,Sản xuất & Phân phối Điện,,,HOSE,12-31,VND,VND_million,,FALSE
+NTP,CTCP Nhựa Thiếu niên Tiền Phong,NTP,Xây dựng và Vật liệu,Vật liệu xây dựng & Nội thất,,,HNX,12-31,VND,VND_million,,FALSE
+OIL,Tổng Công ty Dầu Việt Nam - CTCP,OIL,Sản xuất Dầu khí,Sản xuất và Khai thác dầu khí,,,UPCoM,12-31,VND,VND_million,,FALSE
+OPC,CTCP Dược phẩm OPC,OPC,Dược phẩm,Dược phẩm,,,HOSE,12-31,VND,VND_million,,FALSE
+PAC,CTCP Pin Ắc quy Miền Nam,PAC,Điện tử & Thiết bị điện,Hàng điện & điện tử,,,HOSE,12-31,VND,VND_million,,FALSE
+PAN,CTCP Tập đoàn PAN,PAN,Sản xuất thực phẩm,Thực phẩm,,,HOSE,12-31,VND,VND_million,,FALSE
+PAT,CTCP Phốt Pho Apatit Việt Nam,PAT,Hóa chất,"Sản phẩm hóa dầu, Nông dược & Hóa chất khác",,,UPCoM,12-31,VND,VND_million,,FALSE
+PC1,CTCP Tập Đoàn PC1,PC1,Xây dựng và Vật liệu,Xây dựng,,,HOSE,12-31,VND,VND_million,,FALSE
+PCE,CTCP Phân bón và Hóa chất Dầu khí Miền Trung,PCE,Hóa chất,"Sản phẩm hóa dầu, Nông dược & Hóa chất khác",,,HNX,12-31,VND,VND_million,,FALSE
+PET,Tổng Công ty cổ phần Dịch vụ Tổng hợp Dầu khí,PET,Bán lẻ,Phân phối hàng chuyên dụng,,,HOSE,12-31,VND,VND_million,,FALSE
+PGC,Tổng Công ty Gas Petrolimex - CTCP,PGC,Nước & Khí đốt,Phân phối xăng dầu & khí đốt,,,HOSE,12-31,VND,VND_million,,FALSE
+PGD,CTCP Phân phối khí thấp áp Dầu khí Việt Nam,PGD,Nước & Khí đốt,Phân phối xăng dầu & khí đốt,,,HOSE,12-31,VND,VND_million,,FALSE
+PHP,CTCP Cảng Hải Phòng,PHP,Vận tải,"Kho bãi, hậu cần và bảo dưỡng",,,UPCoM,12-31,VND,VND_million,,FALSE
+PHR,CTCP Cao su Phước Hòa,PHR,Hóa chất,"Nhựa, cao su & sợi",,,HOSE,12-31,VND,VND_million,,FALSE
+PIC,CTCP Đầu tư Điện lực 3,PIC,Sản xuất & Phân phối Điện,Sản xuất & Phân phối Điện,,,HNX,12-31,VND,VND_million,,FALSE
+PJT,CTCP Vận tải Xăng dầu Đường Thủy Petrolimex,PJT,Vận tải,Vận tải Thủy,,,HOSE,12-31,VND,VND_million,,FALSE
+PLC,Tổng Công ty Hóa dầu Petrolimex - CTCP,PLC,Hóa chất,"Sản phẩm hóa dầu, Nông dược & Hóa chất khác",,,HNX,12-31,VND,VND_million,,FALSE
+PLP,CTCP Sản xuất và Công nghệ Nhựa Pha Lê,PLP,Hóa chất,"Nhựa, cao su & sợi",,,HOSE,12-31,VND,VND_million,,FALSE
+PLX,Tập đoàn Xăng Dầu Việt Nam,PLX,Sản xuất Dầu khí,Sản xuất và Khai thác dầu khí,,,HOSE,12-31,VND,VND_million,,FALSE
+PMB,CTCP Phân bón và Hóa chất Dầu khí Miền Bắc,PMB,Hóa chất,"Sản phẩm hóa dầu, Nông dược & Hóa chất khác",,,HNX,12-31,VND,VND_million,,FALSE
+PMG,CTCP Đầu tư và Sản xuất Petro Miền Trung,PMG,Nước & Khí đốt,Phân phối xăng dầu & khí đốt,,,HOSE,12-31,VND,VND_million,,FALSE
+POW,Tổng Công ty Điện lực Dầu khí Việt Nam - CTCP,POW,Sản xuất & Phân phối Điện,Sản xuất & Phân phối Điện,,,HOSE,12-31,VND,VND_million,,FALSE
+PPC,CTCP Nhiệt điện Phả Lại,PPC,Sản xuất & Phân phối Điện,Sản xuất & Phân phối Điện,,,HOSE,12-31,VND,VND_million,,FALSE
+PSL,CTCP Chăn nuôi Phú Sơn,PSL,Sản xuất thực phẩm,Nuôi trồng nông & hải sản,,,UPCoM,12-31,VND,VND_million,,FALSE
+PSW,CTCP Phân bón và Hóa chất Dầu khí Tây Nam Bộ,PSW,Hóa chất,"Sản phẩm hóa dầu, Nông dược & Hóa chất khác",,,HNX,12-31,VND,VND_million,,FALSE
+PTB,CTCP Phú Tài,PTB,Lâm nghiệp và Giấy,Lâm sản và Chế biến gỗ,,,HOSE,12-31,VND,VND_million,,FALSE
+PTD,CTCP Thiết kế Xây dựng Thương mại Phúc Thịnh,PTD,Xây dựng và Vật liệu,Xây dựng,,,HNX,12-31,VND,VND_million,,FALSE
+PVB,CTCP Bọc ống Dầu khí Việt Nam,PVB,"Thiết bị, Dịch vụ và Phân phối Dầu khí",Thiết bị và Dịch vụ Dầu khí,,,HNX,12-31,VND,VND_million,,FALSE
+PVC,Tổng Công ty Hóa chất và Dịch vụ Dầu khí - CTCP,PVC,"Thiết bị, Dịch vụ và Phân phối Dầu khí",Thiết bị và Dịch vụ Dầu khí,,,HNX,12-31,VND,VND_million,,FALSE
+PVD,Tổng Công ty cổ phần Khoan và Dịch vụ khoan Dầu khí,PVD,"Thiết bị, Dịch vụ và Phân phối Dầu khí",Thiết bị và Dịch vụ Dầu khí,,,HOSE,12-31,VND,VND_million,,FALSE
+PVS,Tổng Công ty cổ phần Dịch vụ Kỹ thuật Dầu khí Việt Nam,PVS,"Thiết bị, Dịch vụ và Phân phối Dầu khí",Thiết bị và Dịch vụ Dầu khí,,,HNX,12-31,VND,VND_million,,FALSE
+PVT,Tổng Công ty cổ phần Vận tải Dầu khí,PVT,Vận tải,Vận tải Thủy,,,HOSE,12-31,VND,VND_million,,FALSE
+QNC,CTCP Xi măng và Xây dựng Quảng Ninh,QNC,Xây dựng và Vật liệu,Vật liệu xây dựng & Nội thất,,,UPCoM,12-31,VND,VND_million,,FALSE
+QNS,CTCP Đường Quảng Ngãi,QNS,Sản xuất thực phẩm,Thực phẩm,,,UPCoM,12-31,VND,VND_million,,FALSE
+QTP,CTCP Nhiệt điện Quảng Ninh,QTP,Sản xuất & Phân phối Điện,Sản xuất & Phân phối Điện,,,UPCoM,12-31,VND,VND_million,,FALSE
+RAL,CTCP Bóng đèn Phích nước Rạng Đông,RAL,Hàng gia dụng,Thiết bị gia dụng,,,HOSE,12-31,VND,VND_million,,FALSE
+REE,CTCP Cơ Điện Lạnh,REE,Sản xuất & Phân phối Điện,Sản xuất & Phân phối Điện,,,HOSE,12-31,VND,VND_million,,FALSE
+RTB,CTCP Cao su Tân Biên,RTB,Hóa chất,"Nhựa, cao su & sợi",,,UPCoM,12-31,VND,VND_million,,FALSE
+S99,CTCP SCI,S99,Xây dựng và Vật liệu,Xây dựng,,,HNX,12-31,VND,VND_million,,FALSE
+SAB,Tổng Công ty cổ phần Bia - Rượu - Nước giải khát Sài Gòn,SAB,Bia và đồ uống,Sản xuất bia,,,HOSE,12-31,VND,VND_million,,FALSE
+SAV,CTCP Hợp tác Kinh tế và Xuất nhập khẩu Savimex,SAV,Lâm nghiệp và Giấy,Lâm sản và Chế biến gỗ,,,HOSE,12-31,VND,VND_million,,FALSE
+SBH,CTCP Thủy điện Sông Ba Hạ,SBH,Sản xuất & Phân phối Điện,Sản xuất & Phân phối Điện,,,UPCoM,12-31,VND,VND_million,,FALSE
+SBT,CTCP Thành Thành Công - Biên Hòa,SBT,Sản xuất thực phẩm,Thực phẩm,,,HOSE,12-31,VND,VND_million,,FALSE
+SCG,CTCP Tập đoàn Xây dựng SCG,SCG,Xây dựng và Vật liệu,Xây dựng,,,HNX,12-31,VND,VND_million,,FALSE
+SCI,CTCP SCI E&C,SCI,Xây dựng và Vật liệu,Xây dựng,,,HNX,12-31,VND,VND_million,,FALSE
+SCS,CTCP Dịch vụ Hàng hóa Sài Gòn,SCS,Du lịch & Giải trí,Hàng không,,,HOSE,12-31,VND,VND_million,,FALSE
+SD5,CTCP Sông Đà 5,SD5,Xây dựng và Vật liệu,Xây dựng,,,HNX,12-31,VND,VND_million,,FALSE
+SD9,CTCP Sông Đà 9,SD9,Xây dựng và Vật liệu,Xây dựng,,,HNX,12-31,VND,VND_million,,FALSE
+SEB,CTCP Đầu tư và Phát triển Điện Miền Trung,SEB,Sản xuất & Phân phối Điện,Sản xuất & Phân phối Điện,,,HNX,12-31,VND,VND_million,,FALSE
+SGP,CTCP Cảng Sài Gòn,SGP,Vận tải,"Kho bãi, hậu cần và bảo dưỡng",,,UPCoM,12-31,VND,VND_million,,FALSE
+SGT,CTCP Công nghệ Viễn Thông Sài Gòn,SGT,Phần mềm & Dịch vụ Máy tính,Internet,,,HOSE,12-31,VND,VND_million,,FALSE
+SHA,CTCP Sơn Hà Sài Gòn,SHA,Kim loại,Thép và sản phẩm thép,,,HOSE,12-31,VND,VND_million,,FALSE
+SHI,CTCP Quốc tế Sơn Hà,SHI,Kim loại,Thép và sản phẩm thép,,,HOSE,12-31,VND,VND_million,,FALSE
+SHP,CTCP Thủy điện Miền Nam,SHP,Sản xuất & Phân phối Điện,Sản xuất & Phân phối Điện,,,HOSE,12-31,VND,VND_million,,FALSE
+SII,CTCP Hạ tầng Nước Sài Gòn,SII,Nước & Khí đốt,Nước,,,UPCoM,12-31,VND,VND_million,,FALSE
+SJ1,CTCP Nông nghiệp Hùng Hậu,SJ1,Sản xuất thực phẩm,Nuôi trồng nông & hải sản,,,HNX,12-31,VND,VND_million,,FALSE
+SJD,CTCP Thủy điện Cần Đơn,SJD,Sản xuất & Phân phối Điện,Sản xuất & Phân phối Điện,,,HOSE,12-31,VND,VND_million,,FALSE
+SMC,CTCP Đầu tư Thương mại SMC,SMC,Kim loại,Thép và sản phẩm thép,,,HOSE,12-31,VND,VND_million,,FALSE
+SNC,CTCP Xuất nhập khẩu Thủy sản Năm Căn,SNC,Sản xuất thực phẩm,Nuôi trồng nông & hải sản,,,UPCoM,12-31,VND,VND_million,,FALSE
+SNZ,Tổng Công ty cổ phần Phát triển Khu Công nghiệp,SNZ,Xây dựng và Vật liệu,Xây dựng,,,UPCoM,12-31,VND,VND_million,,FALSE
+SSC,CTCP Giống cây trồng Miền Nam,SSC,Sản xuất thực phẩm,Nuôi trồng nông & hải sản,,,HOSE,12-31,VND,VND_million,,FALSE
+STK,CTCP Sợi Thế Kỷ,STK,Hàng cá nhân,Hàng May mặc,,,HOSE,12-31,VND,VND_million,,FALSE
+TAR,CTCP Nông nghiệp Công nghệ cao Trung An,TAR,Sản xuất thực phẩm,Nuôi trồng nông & hải sản,,,UPCoM,12-31,VND,VND_million,,FALSE
+TBC,CTCP Thủy điện Thác Bà,TBC,Sản xuất & Phân phối Điện,Sản xuất & Phân phối Điện,,,HOSE,12-31,VND,VND_million,,FALSE
+TCD,CTCP Tập đoàn Xây dựng TRACODI,TCD,Xây dựng và Vật liệu,Xây dựng,,,UPCoM,12-31,VND,VND_million,,FALSE
+TCL,CTCP Đại lý Giao nhận Vận tải Xếp dỡ Tân Cảng,TCL,Vận tải,Dịch vụ vận tải,,,HOSE,12-31,VND,VND_million,,FALSE
+TCM,CTCP Dệt may - Đầu tư - Thương mại Thành Công,TCM,Hàng cá nhân,Hàng May mặc,,,HOSE,12-31,VND,VND_million,,FALSE
+TDG,CTCP Đầu tư TDG Global,TDG,Nước & Khí đốt,Phân phối xăng dầu & khí đốt,,,HOSE,12-31,VND,VND_million,,FALSE
+TDM,CTCP Nước Thủ Dầu Một,TDM,Nước & Khí đốt,Nước,,,HOSE,12-31,VND,VND_million,,FALSE
+TDT,CTCP Đầu tư và Phát triển TDT,TDT,Hàng cá nhân,Hàng May mặc,,,HNX,12-31,VND,VND_million,,FALSE
+THW,CTCP Cấp nước Tân Hòa,THW,Nước & Khí đốt,Nước,,,UPCoM,12-31,VND,VND_million,,FALSE
+TIS,CTCP Gang thép Thái Nguyên,TIS,Kim loại,Thép và sản phẩm thép,,,UPCoM,12-31,VND,VND_million,,FALSE
+TLD,CTCP Đầu tư Xây dựng và Phát triển Đô thị Thăng Long,TLD,Xây dựng và Vật liệu,Vật liệu xây dựng & Nội thất,,,HOSE,12-31,VND,VND_million,,FALSE
+TLG,CTCP Tập đoàn Thiên Long,TLG,Hàng gia dụng,Đồ gia dụng một lần,,,HOSE,12-31,VND,VND_million,,FALSE
+TLH,CTCP Tập đoàn Thép Tiến Lên,TLH,Kim loại,Thép và sản phẩm thép,,,HOSE,12-31,VND,VND_million,,FALSE
+TLP,Tổng Công ty Thương mại Xuất nhập khẩu Thanh Lễ - CTCP,TLP,Nước & Khí đốt,Phân phối xăng dầu & khí đốt,,,UPCoM,12-31,VND,VND_million,,FALSE
+TMC,CTCP Thương mại Xuất nhập khẩu Thủ Đức,TMC,Nước & Khí đốt,Phân phối xăng dầu & khí đốt,,,HNX,12-31,VND,VND_million,,FALSE
+TMP,CTCP Thủy điện Thác Mơ,TMP,Sản xuất & Phân phối Điện,Sản xuất & Phân phối Điện,,,HOSE,12-31,VND,VND_million,,FALSE
+TMW,CTCP Tổng hợp Gỗ Tân Mai,TMW,Lâm nghiệp và Giấy,Lâm sản và Chế biến gỗ,,,UPCoM,12-31,VND,VND_million,,FALSE
+TNC,CTCP Cao su Thống Nhất,TNC,Hóa chất,"Nhựa, cao su & sợi",,,HOSE,12-31,VND,VND_million,,FALSE
+TNG,CTCP Đầu tư và Thương mại TNG,TNG,Hàng cá nhân,Hàng May mặc,,,HNX,12-31,VND,VND_million,,FALSE
+TPP,CTCP Tân Phú Việt Nam,TPP,Hàng công nghiệp,Containers & Đóng gói,,,HNX,12-31,VND,VND_million,,FALSE
+TRA,CTCP Traphaco,TRA,Dược phẩm,Dược phẩm,,,HOSE,12-31,VND,VND_million,,FALSE
+TRC,CTCP Cao su Tây Ninh,TRC,Hóa chất,"Nhựa, cao su & sợi",,,HOSE,12-31,VND,VND_million,,FALSE
+TS4,Công ty Cổ phần Thủy sản số 4,TS4,Sản xuất thực phẩm,Nuôi trồng nông & hải sản,,,DELISTED,12-31,VND,VND_million,,FALSE
+TSC,CTCP Vật tư Kỹ thuật nông nghiệp Cần Thơ,TSC,Hóa chất,"Sản phẩm hóa dầu, Nông dược & Hóa chất khác",,,HOSE,12-31,VND,VND_million,,FALSE
+TTA,CTCP Đầu tư Xây dựng và Phát triển Trường Thành,TTA,Sản xuất & Phân phối Điện,Sản xuất & Phân phối Điện,,,HOSE,12-31,VND,VND_million,,FALSE
+TTF,CTCP Tập đoàn Kỹ nghệ gỗ Trường Thành,TTF,Lâm nghiệp và Giấy,Lâm sản và Chế biến gỗ,,,HOSE,12-31,VND,VND_million,,FALSE
+TV2,CTCP Tư vấn Xây dựng Điện 2,TV2,Tư vấn & Hỗ trợ Kinh doanh,Tư vấn & Hỗ trợ KD,,,HOSE,12-31,VND,VND_million,,FALSE
+TV4,CTCP Tư vấn Xây dựng Điện 4,TV4,Tư vấn & Hỗ trợ Kinh doanh,Tư vấn & Hỗ trợ KD,,,HNX,12-31,VND,VND_million,,FALSE
+TVN,Tổng Công ty Thép Việt Nam - CTCP,TVN,Kim loại,Thép và sản phẩm thép,,,UPCoM,12-31,VND,VND_million,,FALSE
+VAF,CTCP Phân lân Nung chảy Văn Điển,VAF,Hóa chất,"Sản phẩm hóa dầu, Nông dược & Hóa chất khác",,,UPCoM,12-31,VND,VND_million,,FALSE
+VBG,CTCP Địa chất Việt Bắc - TKV,VBG,Khai khoáng,Khai khoáng,,,UPCoM,12-31,VND,VND_million,,FALSE
+VC1,CTCP Xây dựng Số 1,VC1,Xây dựng và Vật liệu,Xây dựng,,,HNX,12-31,VND,VND_million,,FALSE
+VC2,CTCP Đầu tư và Xây dựng Vina2,VC2,Xây dựng và Vật liệu,Xây dựng,,,HNX,12-31,VND,VND_million,,FALSE
+VC7,CTCP Tập đoàn BGI,VC7,Xây dựng và Vật liệu,Xây dựng,,,HNX,12-31,VND,VND_million,,FALSE
+VC9,CTCP Xây dựng số 9 - VC9,VC9,Xây dựng và Vật liệu,Xây dựng,,,HNX,12-31,VND,VND_million,,FALSE
+VCA,CTCP Thép VICASA,VCA,Kim loại,Thép và sản phẩm thép,,,HOSE,12-31,VND,VND_million,,FALSE
+VCG,Tổng Công ty cổ phần Xuất nhập khẩu và Xây dựng Việt Nam,VCG,Xây dựng và Vật liệu,Xây dựng,,,HOSE,12-31,VND,VND_million,,FALSE
+VCM,CTCP BV Life,VCM,Công nghiệp nặng,Máy công nghiệp,,,HNX,12-31,VND,VND_million,,FALSE
+VCS,CTCP Vicostone,VCS,Xây dựng và Vật liệu,Vật liệu xây dựng & Nội thất,,,HNX,12-31,VND,VND_million,,FALSE
+VEA,Tổng Công ty Máy động lực và Máy nông nghiệp Việt Nam – CTCP,VEA,Công nghiệp nặng,Máy công nghiệp,,,UPCoM,12-31,VND,VND_million,,FALSE
+VFC,CTCP Vinafco,VFC,Vận tải,Vận tải Thủy,,,UPCoM,12-31,VND,VND_million,,FALSE
+VFR,CTCP Vận tải và Thuê tàu,VFR,Vận tải,Vận tải Thủy,,,UPCoM,12-31,VND,VND_million,,FALSE
+VGC,Tổng Công ty Viglacera - CTCP,VGC,Xây dựng và Vật liệu,Vật liệu xây dựng & Nội thất,,,HOSE,12-31,VND,VND_million,,FALSE
+VGI,Tổng Công ty cổ phần Đầu tư Quốc tế Viettel,VGI,Viễn thông di động,Viễn thông di động,,,UPCoM,12-31,VND,VND_million,,FALSE
+VGT,Tập đoàn Dệt May Việt Nam,VGT,Hàng cá nhân,Hàng May mặc,,,UPCoM,12-31,VND,VND_million,,FALSE
+VHC,CTCP Vĩnh Hoàn,VHC,Sản xuất thực phẩm,Nuôi trồng nông & hải sản,,,HOSE,12-31,VND,VND_million,,FALSE
+VHL,CTCP Viglacera Hạ Long,VHL,Xây dựng và Vật liệu,Vật liệu xây dựng & Nội thất,,,HNX,12-31,VND,VND_million,,FALSE
+VIF,Tổng Công ty Lâm nghiệp Việt Nam - CTCP,VIF,Lâm nghiệp và Giấy,Lâm sản và Chế biến gỗ,,,HNX,12-31,VND,VND_million,,FALSE
+VIP,CTCP Vận tải Xăng dầu VIPCO,VIP,Vận tải,Vận tải Thủy,,,HOSE,12-31,VND,VND_million,,FALSE
+VIT,CTCP Viglacera Tiên Sơn,VIT,Xây dựng và Vật liệu,Vật liệu xây dựng & Nội thất,,,HNX,12-31,VND,VND_million,,FALSE
+VJC,CTCP Hàng không Vietjet,VJC,Du lịch & Giải trí,Hàng không,,,HOSE,12-31,VND,VND_million,,FALSE
+VLB,CTCP Xây dựng và Sản xuất Vật liệu xây dựng Biên Hòa,VLB,Xây dựng và Vật liệu,Vật liệu xây dựng & Nội thất,,,UPCoM,12-31,VND,VND_million,,FALSE
+VLC,Tổng Công ty Chăn Nuôi Việt Nam - CTCP,VLC,Sản xuất thực phẩm,Nuôi trồng nông & hải sản,,,UPCoM,12-31,VND,VND_million,,FALSE
+VMC,CTCP Vimeco,VMC,Xây dựng và Vật liệu,Xây dựng,,,HNX,12-31,VND,VND_million,,FALSE
+VNE,Tổng Công ty cổ phần Xây dựng Điện Việt Nam,VNE,Xây dựng và Vật liệu,Xây dựng,,,UPCoM,12-31,VND,VND_million,,FALSE
+VNL,CTCP Logistics Vinalink,VNL,Vận tải,Dịch vụ vận tải,,,HOSE,12-31,VND,VND_million,,FALSE
+VNM,CTCP Sữa Việt Nam,VNM,Sản xuất thực phẩm,Thực phẩm,,,HOSE,12-31,VND,VND_million,,FALSE
+VNT,CTCP Giao nhận Vận tải Ngoại thương,VNT,Vận tải,Dịch vụ vận tải,,,HNX,12-31,VND,VND_million,,FALSE
+VPL,CTCP Vinpearl,VPL,Du lịch & Giải trí,Dịch vụ giải trí,,,HOSE,12-31,VND,VND_million,,FALSE
+VSC,CTCP Container Việt Nam,VSC,Vận tải,"Kho bãi, hậu cần và bảo dưỡng",,,HOSE,12-31,VND,VND_million,,FALSE
+VSH,CTCP Thủy điện Vĩnh Sơn - Sông Hinh,VSH,Sản xuất & Phân phối Điện,Sản xuất & Phân phối Điện,,,HOSE,12-31,VND,VND_million,,FALSE
+VTJ,CTCP Thương mại và Đầu tư VI NA TA BA,VTJ,Thuốc lá,Thuốc lá,,,HNX,12-31,VND,VND_million,,FALSE
+VTO,CTCP Vận tải Xăng dầu Vitaco,VTO,Vận tải,Vận tải Thủy,,,HOSE,12-31,VND,VND_million,,FALSE
+VTP,Tổng Công ty cổ phần Bưu chính Viettel,VTP,Vận tải,Chuyển phát nhanh,,,HOSE,12-31,VND,VND_million,,FALSE

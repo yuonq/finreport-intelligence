@@ -1,0 +1,56 @@
+{
+ "model": "outputs/round4_model.json",
+ "registration": "docs/preregistration-round4.md",
+ "results": "docs/round4-results.md",
+ "population": "profitable and not under exchange status",
+ "train": "279 companies, fiscal 2018-2024 (these rows were in training up to 2024)",
+ "base_rate_train": 0.0409,
+ "labels_vi": {
+  "wc_ta": "Vốn lưu động / tổng tài sản",
+  "ebit_ta": "EBIT / tổng tài sản",
+  "cash_ta": "Tiền / tổng tài sản",
+  "loss_prev": "Lỗ năm trước",
+  "engine_risk_score": "Điểm rủi ro của engine",
+  "log_price": "Thị giá cổ phiếu",
+  "mkt_missing": "Thiếu dữ liệu giá",
+  "audit_modified": "Ý kiến kiểm toán không chấp nhận toàn phần",
+  "re_ta": "Lợi nhuận giữ lại / tổng tài sản",
+  "bve_tl": "Vốn chủ / nợ",
+  "ni_ta": "ROA",
+  "tl_ta": "Nợ / tổng tài sản",
+  "cfo_tl": "CFO / nợ",
+  "st_debt_share": "Tỷ trọng nợ ngắn hạn",
+  "icr_capped": "Khả năng trả lãi",
+  "log_assets": "Quy mô tài sản",
+  "sales_growth": "Tăng trưởng doanh thu",
+  "ni_ta_change": "Thay đổi ROA",
+  "exret_12m": "Lợi suất vượt trội 12 tháng",
+  "vol_12m": "Biến động giá 12 tháng",
+  "log_mcap": "Vốn hóa",
+  "naive_dd": "Khoảng cách tới vỡ nợ",
+  "zero_volume_share": "Tỷ lệ ngày không giao dịch",
+  "late_filing": "Chậm nộp báo cáo",
+  "profit_gap_explained": "Giải trình chênh lệch lợi nhuận",
+  "auditor_change": "Đổi kiểm toán",
+  "cfo_resign": "Kế toán trưởng/giám đốc tài chính từ nhiệm",
+  "tax_penalty": "Bị phạt thuế"
+ },
+ "engine_new_companies": {
+  "net_loss_precision": 0.526,
+  "net_loss_recall": 0.535,
+  "critical_precision": 0.26,
+  "critical_recall": 0.861,
+  "critical_flagged_share": 0.496,
+  "auc_profitable": 0.644
+ },
+ "test_new_companies": {
+  "auc": 0.655,
+  "auc_ci": [
+   0.614,
+   0.694
+  ],
+  "auc_engine": 0.608,
+  "rows": 5365,
+  "positives": 231
+ }
+}
