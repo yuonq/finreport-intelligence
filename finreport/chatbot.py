@@ -21,6 +21,7 @@ import pandas as pd
 
 from . import app_guide as G
 from . import metrics as M
+from . import periods as PR
 from . import signals as S
 from .ask import (DIRECTION, HEALTH_VI, KEY_METRICS, LABEL, RAW_FIELDS, SEV_VI, Asker, fmt, reason_text, vn)
 from .qa import detect_metric, detect_quantities, norm
@@ -162,8 +163,9 @@ STOP = {"cua", "la", "co", "khong", "nao", "the", "thi", "va", "voi", "nam", "ch
 
 
 class ChatBot:
-    def __init__(self, asker: Asker, full: pd.DataFrame, th: dict | None = None):
+    def __init__(self, asker: Asker, full: pd.DataFrame, th: dict | None = None, quarterly: PR.Quarterly | None = None):
         self.a, self.full = asker, full
+        self.qt = quarterly                           # quarterly statements (periods.Quarterly) or None
         self.th = S.TH if th is None else th          # the threshold profile the engine ran with (TH or TH_VN)
         self.th_name = "TH_VN" if self.th.get("level_rules") else "TH"
         self.years = asker.years
@@ -256,6 +258,9 @@ class ChatBot:
             return self.finish(self.a.help("Chưa có câu hỏi."), ctx, [], None, [])
         t = self.normalize(raw)
         cids, col, yrs = self.a.companies(raw, t), self.metric(t), self.years_in(t)
+        r = self.period(t, cids, col, ctx)
+        if r is not None:
+            return r
         r = self.extra(raw, t, cids, col, yrs, ctx)
         if r is not None:
             return r
@@ -352,9 +357,133 @@ class ChatBot:
             cids = [m.group(0)] if m and a["intent"] not in ("HELP", "OUT_OF_SCOPE") else []
         return self.finish(a, ctx, cids, col, yrs)
 
+    # ---------------- quarter / half-year / nine-month questions ----------------
+    def period(self, t: str, cids: list, col, ctx: dict):
+        """«Doanh thu 6 tháng đầu năm 2025 của FPT», «LNST quý 3/2026 của HPG», «DN nào có doanh thu 9 tháng cao nhất».
+        Answers from the quarterly statements; None when the question names no period (fiscal-year flow continues)."""
+        p = PR.parse(t)
+        if p is None:
+            return None
+        short = len(t.split()) <= 6 or bool(re.search(W_FOLLOW, t))
+        if p.year is None and p.kind != "ttm" and ctx.get("pyear") and short:   # «còn 9 tháng thì sao» keeps the year
+            p = PR.Period(p.kind, p.quarters, ctx["pyear"])
+        if self.qt is None:
+            r = self.pack("PERIOD", "Bộ dữ liệu này chỉ có số liệu theo năm",
+                          [f"Không có báo cáo quý nên không tính được số {p.label()}. Hỏi theo năm, ví dụ "
+                           f"«doanh thu năm {self.years[-1]}»."], conf=0.9)
+            return self.finish(r, ctx, cids or ctx.get("cids", []), col, [])
+        rank = bool(re.search(r"cao nhat|thap nhat|lon nhat|nho nhat|nhieu nhat|it nhat|\btop\b|xep hang|dung dau", t))
+        notes = []
+        if not cids and not rank and ctx.get("cids"):
+            cids = list(ctx["cids"])
+            notes.append(f"Hiểu theo ngữ cảnh câu trước: {', '.join(cids)}.")
+        if col is None and ctx.get("col") and short:
+            col = ctx["col"]
+        cols = [col] if col else ["revenue_vnd_mn", "gross_profit_vnd_mn", "net_income_vnd_mn",
+                                  "net_cash_from_operating_activities_vnd_mn"]
+        src = "datapack_real/quarterly/quarterly.csv (báo cáo tài chính quý, VNDirect)"
+        how = ("Kết quả kinh doanh và dòng tiền: cộng các quý trong kỳ; số dư bảng cân đối: lấy cuối kỳ. Báo cáo quý chưa "
+               "kiểm toán nên tổng 4 quý có thể lệch báo cáo năm đã kiểm toán.")
+        if col and not self.qt.supports(col):
+            lab = LABEL.get(col, col)
+            r = self.pack("PERIOD", f"{lab} chỉ có theo năm",
+                          [f"{lab} cần số bình quân hoặc chuẩn ngành nên engine chỉ tính theo năm tài chính. Theo kỳ "
+                           "có: doanh thu, giá vốn, lợi nhuận gộp, lợi nhuận hoạt động, lợi nhuận trước/sau thuế, CFO, "
+                           "dòng tiền đầu tư/tài chính, các số dư bảng cân đối và biên lợi nhuận."], conf=0.8)
+            return self.finish(r, ctx, cids, col, [])
+        if not cids:
+            if not rank:
+                return None
+            c0 = cols[0]
+            keys, y = self.qt.resolve(p, None)
+            asc = bool(re.search(r"thap nhat|nho nhat|it nhat", t))
+            tb = self.qt.rank(c0, keys, n=10, asc=asc)
+            lab = LABEL.get(c0, c0)
+            if tb.empty:
+                return self.finish(self.pack("PERIOD", f"Chưa có đủ số liệu {p.label(y)}", [], conf=0.7), ctx, [], c0, [])
+            tb.insert(1, "Doanh nghiệp", tb.company_id.map(lambda c: self.a.eng.names.get(c, c)))
+            top = tb.iloc[0]
+            lines = [f"{'Thấp' if asc else 'Cao'} nhất: {self.short(top.company_id)}, {fmt(c0, top.value)}."]
+            tb["value"] = [fmt(c0, v) for v in tb.value]
+            tb = tb.rename(columns={"company_id": "Mã", "value": lab})
+            r = self.pack("PERIOD", f"{lab} {p.label(y)}: {'thấp' if asc else 'cao'} nhất", lines, tb,
+                          [how, "Chỉ tính doanh nghiệp có đủ các quý của kỳ."], src)
+            r["pyear"] = y
+            return self.finish(r, ctx, [], c0, [])
+        if len(cids) > 1 or len(cols) > 1:
+            rows, lines = [], []
+            for c in cids[:6]:
+                keys, y = self.qt.resolve(p, c)
+                for cc in cols:
+                    cur = self.qt.value(c, cc, keys)
+                    prv = self.qt.value(c, cc, self.qt.prior(keys))
+                    ch = (cur["value"] / prv["value"] - 1) * 100 if cur["value"] is not None and prv["value"] \
+                        and prv["value"] > 0 and not cc.endswith(("_pct", "_x")) else None
+                    rows.append({"Mã": c, "Kỳ": p.label(y), "Chỉ tiêu": LABEL.get(cc, cc), "Giá trị": fmt(cc, cur["value"]),
+                                 "Cùng kỳ năm trước": fmt(cc, prv["value"]), "Thay đổi": vn(ch, 1, plus=True) + "%" if ch is not None else "—"})
+                    if cur["missing"]:
+                        notes.append(f"{c}: chưa có " + ", ".join(f"quý {k % 10}/{k // 10}" for k in cur["missing"]) + ".")
+            lab = LABEL.get(cols[0], cols[0]) if len(cols) == 1 else "Kết quả kinh doanh"
+            for c in cids[:6]:
+                keys, y = self.qt.resolve(p, c)
+                v = self.qt.value(c, cols[0], keys)["value"]
+                lines.append(f"{self.short(c)}: {LABEL.get(cols[0], cols[0])} {p.label(y)} {fmt(cols[0], v)}.")
+            r = self.pack("PERIOD", f"{lab} {rows[0]['Kỳ']} — " + ", ".join(cids[:6]), lines, pd.DataFrame(rows),
+                          notes + [how], src)
+            r["pyear"] = y
+            return self.finish(r, ctx, cids, col, [])
+        c, cc = cids[0], cols[0]
+        keys, y = self.qt.resolve(p, c)
+        if p.kind == "span" and not p.quarters and keys:   # «quý gần nhất»: name the quarter that was used
+            p = PR.Period("span", (keys[-1] % 10,), keys[-1] // 10)
+        lab = LABEL.get(cc, cc)
+        if p.kind == "by_quarter":
+            tb = self.qt.table(c, cc, keys)
+            if tb.empty:
+                return self.finish(self.pack("PERIOD", f"Chưa có số liệu quý năm {y} của {c}", [], conf=0.7), ctx, cids, cc, [])
+            for k in ("Giá trị", "Cùng kỳ năm trước"):
+                tb[k] = [fmt(cc, v) for v in tb[k]]
+            tb["Thay đổi %"] = [vn(v, 1, plus=True) + "%" if v is not None and pd.notna(v) else "—" for v in tb["Thay đổi %"]]
+            parts = self.qt.value(c, cc, keys)["parts"]
+            line = "; ".join(f"quý {k % 10}: {fmt(cc, v)}" for k, v in parts)
+            r = self.pack("PERIOD", f"{lab} từng quý năm {y} — {self.short(c)}", [f"{lab} {self.short(c)} năm {y}: {line}."],
+                          tb, notes + [how], src)
+            r["pyear"] = y
+            return self.finish(r, ctx, cids, cc, [])
+        cur = self.qt.value(c, cc, keys)
+        name = p.label(y, (keys[-1] // 10, keys[-1] % 10)) if keys else p.label(y)
+        if cur["value"] is None:
+            last = self.qt.latest(c)
+            miss = ", ".join(f"quý {k % 10}/{k // 10}" for k in cur["missing"]) or "một số quý"
+            r = self.pack("PERIOD", f"Chưa đủ số liệu {name} của {self.short(c)}",
+                          [f"Thiếu {miss}." + (f" Quý gần nhất có báo cáo: quý {last[1]}/{last[0]}." if last else "")],
+                          notes=notes + [how], sources=src, conf=0.8)
+            r["pyear"] = y
+            return self.finish(r, ctx, cids, cc, [])
+        prv = self.qt.value(c, cc, self.qt.prior(keys))
+        line = f"{lab} {name} của {self.short(c)}: **{fmt(cc, cur['value'])}**."
+        if prv["value"] is not None:
+            if cc.endswith(("_pct", "_x")):
+                line += f" Cùng kỳ năm trước: {fmt(cc, prv['value'])}."
+            elif prv["value"] > 0:
+                line += f" Cùng kỳ năm trước: {fmt(cc, prv['value'])} ({vn((cur['value'] / prv['value'] - 1) * 100, 1, plus=True)}%)."
+            else:
+                line += f" Cùng kỳ năm trước: {fmt(cc, prv['value'])}."
+        tb = self.qt.table(c, cc, keys) if len(keys) > 1 else None
+        if tb is not None:
+            for k in ("Giá trị", "Cùng kỳ năm trước"):
+                tb[k] = [fmt(cc, v) for v in tb[k]]
+            tb["Thay đổi %"] = [vn(v, 1, plus=True) + "%" if v is not None and pd.notna(v) else "—" for v in tb["Thay đổi %"]]
+        r = self.pack("PERIOD", f"{lab} {name} — {self.short(c)}", [line], tb,
+                      notes + ([how] if len(keys) > 1 else []), src)
+        r["pyear"] = y
+        return self.finish(r, ctx, cids, cc, [])
+
     def finish(self, a: dict, ctx: dict, cids, col, yrs) -> tuple[dict, dict]:
         y = yrs[-1] if yrs and yrs[-1] in self.years else None
         new = {"cids": list(cids or [])[:4], "col": col, "year": y or (ctx.get("year") if cids and cids == ctx.get("cids") else None)}
+        if a.get("pyear"):
+            new["pyear"] = a.pop("pyear")      # year of a quarter/half-year answer, for «còn 9 tháng thì sao»
         a["suggest"] = self.suggest(a, new)
         return a, new
 

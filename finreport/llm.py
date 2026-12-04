@@ -22,6 +22,7 @@ from pathlib import Path
 import pandas as pd
 
 from . import app_guide as G
+from . import periods as PR
 
 # primary and fallback models (each has its own free quota; if the primary is out of quota or errors, try the next)
 MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]
@@ -41,7 +42,9 @@ TOOLS = [{"functionDeclarations": [
             "('Điểm mạnh và điểm yếu của C006', 'C012 nên làm gì để cải thiện', 'Engine bật những tín hiệu nào cho C005'), mô phỏng "
             "('Nếu C012 giảm DSO xuống 60 ngày thì sao'), kiến thức ('CFO/LNST là gì', 'Ngưỡng cảnh báo ICR', 'Có những tín hiệu "
             "cảnh báo nào', 'Những chỉ tiêu nào được tính', 'Điểm rủi ro được tính thế nào'), cách dùng app ('Đổi ngưỡng cảnh báo "
-            "thế nào', 'Xuất file kết quả ở đâu'). Mỗi lần hỏi một ý; cần nhiều ý thì gọi nhiều lần."),
+            "thế nào', 'Xuất file kết quả ở đâu'), theo kỳ khi bộ dữ liệu có báo cáo quý ('Doanh thu 6 tháng đầu năm 2025 của "
+            "FPT', 'LNST quý 3/2026 của HPG', 'Doanh nghiệp nào có doanh thu 9 tháng đầu năm 2026 cao nhất'). Mỗi lần hỏi một ý; "
+            "cần nhiều ý thì gọi nhiều lần."),
         "parameters": {"type": "object", "properties": {"cau_hoi": {"type": "string", "description": "Câu hỏi tiếng Việt cho engine"}},
                        "required": ["cau_hoi"]},
     },
@@ -56,6 +59,19 @@ TOOLS = [{"functionDeclarations": [
                                       "nam": {"type": "integer", "description": "Năm tài chính"}},
                        "required": ["company_id", "nam"]},
     },
+    {
+        "name": "so_lieu_ky",
+        "description": (
+            "Số liệu theo quý / 6 tháng / 9 tháng / 4 quý gần nhất của một doanh nghiệp, từ báo cáo tài chính quý (chỉ có ở bộ "
+            "dữ liệu thật). Kết quả kinh doanh và dòng tiền được cộng các quý; số dư lấy cuối kỳ. Trả về giá trị kỳ, từng quý, "
+            "cùng kỳ năm trước và % thay đổi đã tính sẵn. Bỏ trống nam để lấy năm gần nhất có đủ quý."),
+        "parameters": {"type": "object",
+                       "properties": {"company_id": {"type": "string", "description": "Mã doanh nghiệp, ví dụ FPT"},
+                                      "chi_tieu": {"type": "string", "enum": list(PR.FIELDS)},
+                                      "ky": {"type": "string", "enum": list(PR.KY)},
+                                      "nam": {"type": "integer", "description": "Năm tài chính (bỏ trống: gần nhất)"}},
+                       "required": ["company_id", "chi_tieu", "ky"]},
+    },
 ]}]
 
 RAW_COLS = ["revenue_vnd_mn", "gross_profit_vnd_mn", "net_income_vnd_mn", "cfo_vnd_mn", "total_assets_vnd_mn", "total_debt_vnd_mn",
@@ -66,14 +82,22 @@ RAW_COLS = ["revenue_vnd_mn", "gross_profit_vnd_mn", "net_income_vnd_mn", "cfo_v
 def _system(bot) -> str:
     a = bot.a
     names = "; ".join(f"{c} = {a.eng.names[c]}" for c in a.ids)
+    real = bot.th_name == "TH_VN" or getattr(bot, "qt", None) is not None
+    data_desc = "báo cáo tài chính công bố của doanh nghiệp niêm yết (dữ liệu thật)" if real else "bộ dữ liệu giả lập"
+    qt = getattr(bot, "qt", None)
+    quarter_desc = ""
+    if qt is not None:
+        lk = qt.last_key
+        quarter_desc = (f"\nCó thêm báo cáo quý từ quý 1/{int(qt.q.fiscal_year.min())} đến quý {lk % 10}/{lk // 10}: câu hỏi "
+                        "về quý, 6 tháng, 9 tháng, 4 quý gần nhất, cùng kỳ thì dùng công cụ so_lieu_ky (không tự cộng các quý).")
     return f"""Bạn là trợ lý mở rộng của FinReport Intelligence, app phân tích và cảnh báo sức khỏe tài chính doanh nghiệp.
 Người hỏi thường là chuyên viên phân tích tài chính, tín dụng; trả lời bằng tiếng Việt, ngắn gọn (thường dưới 150 chữ), đi thẳng vào ý.
 
-Dữ liệu: bộ dữ liệu giả lập, {len(a.ids)} doanh nghiệp, các năm {bot.years[0]}–{bot.years[-1]}, đơn vị triệu VND.
+Dữ liệu: {data_desc}, {len(a.ids)} doanh nghiệp, các năm {bot.years[0]}–{bot.years[-1]}, đơn vị triệu VND.{quarter_desc}
 Doanh nghiệp: {names}.
 
 Quy tắc về số liệu (bắt buộc):
-- Mọi con số về doanh nghiệp, ngành, ngưỡng, kết quả cảnh báo phải lấy từ công cụ (hoi_engine, so_lieu_doanh_nghiep) trong lượt này.
+- Mọi con số về doanh nghiệp, ngành, ngưỡng, kết quả cảnh báo phải lấy từ công cụ (hoi_engine, so_lieu_doanh_nghiep, so_lieu_ky) trong lượt này.
   Không tự tính thêm (không cộng, trừ, chia, làm tròn lại), không nhớ số từ trước; chép đúng con số và định dạng engine trả về
   (dấu chấm phân cách hàng nghìn, dấu phẩy thập phân).
 - Nếu cần một phép tính mà engine không có, nói rõ engine chưa có chỉ tiêu đó thay vì tự tính.
@@ -226,6 +250,9 @@ class Extended:
         self.post = post or requests.post          # replaceable by a fake in tests
         self.base = os.environ.get("GEMINI_BASE_URL", BASE_URL)
         self.system = _system(bot)
+        # so_lieu_ky only when the dataset has quarterly statements
+        decl = [f for f in TOOLS[0]["functionDeclarations"] if f["name"] != "so_lieu_ky" or getattr(bot, "qt", None) is not None]
+        self.tools = [{"functionDeclarations": decl}]
 
     # ---------------- tools ----------------
     def tool(self, name: str, args: dict, used: list) -> str:
@@ -265,7 +292,48 @@ class Extended:
                          "table": pd.DataFrame({"Mục": list(data), "Giá trị": [str(x) for x in data.values()]}),
                          "sources": "bảng chỉ tiêu đã Verify, alerts_output"})
             return json.dumps(data, ensure_ascii=False)
+        if name == "so_lieu_ky":
+            return self.period_tool(args, used)
         return f"Không có công cụ {name}."
+
+    def period_tool(self, args: dict, used: list) -> str:
+        qt = getattr(self.bot, "qt", None)
+        if qt is None:
+            return "Bộ dữ liệu này không có báo cáo quý; chỉ có số liệu theo năm."
+        from .ask import LABEL, fmt, vn
+        c = str(args.get("company_id", "")).upper().strip()
+        col = PR.FIELDS.get(str(args.get("chi_tieu", "")))
+        ky = PR.KY.get(str(args.get("ky", "")).upper())
+        if c not in self.bot.a.ids:
+            return f"Không có doanh nghiệp {c}."
+        if col is None or ky is None:
+            return "chi_tieu hoặc ky không hợp lệ."
+        try:
+            y = int(args["nam"]) if args.get("nam") else None
+        except (TypeError, ValueError):
+            y = None
+        p = PR.Period(ky[0], ky[1], y)
+        keys, yy = qt.resolve(p, c)
+        lab = LABEL.get(col, col)
+        tb = qt.table(c, col, keys)
+        if p.kind == "by_quarter":
+            cur, prv = {"value": None, "missing": []}, {"value": None}
+        else:
+            cur, prv = qt.value(c, col, keys), qt.value(c, col, qt.prior(keys))
+        name = p.label(yy, (keys[-1] // 10, keys[-1] % 10) if keys else None)
+        data = {"doanh_nghiep": c, "chi_tieu": lab, "ky": name, "gia_tri": fmt(col, cur["value"]),
+                "cung_ky_nam_truoc": fmt(col, prv["value"])}
+        if cur["value"] is not None and prv["value"] and prv["value"] > 0 and not col.endswith(("_pct", "_x")):
+            data["thay_doi_so_cung_ky"] = vn((cur["value"] / prv["value"] - 1) * 100, 1, plus=True) + "%"
+        if cur["missing"]:
+            data["thieu"] = [f"quý {k % 10}/{k // 10}" for k in cur["missing"]]
+            last = qt.latest(c)
+            data["quy_gan_nhat_co_bao_cao"] = f"quý {last[1]}/{last[0]}" if last else None
+        data["tung_quy"] = [{"ky": r["Kỳ"], "gia_tri": fmt(col, r["Giá trị"]), "cung_ky": fmt(col, r["Cùng kỳ năm trước"])}
+                            for _, r in tb.iterrows()]
+        used.append({"call": f"so_lieu_ky: {c} {lab} {name}", "title": f"{lab} {name} — {c}", "table": tb,
+                     "sources": "datapack_real/quarterly/quarterly.csv"})
+        return json.dumps(data, ensure_ascii=False)
 
     @staticmethod
     def raw_fmt(col, v):
@@ -275,7 +343,7 @@ class Extended:
     # ---------------- API calls ----------------
     def _call(self, model: str, contents: list) -> tuple[dict | None, str, bool]:
         """One generateContent call. Returns (json, error, should_try_next_model)."""
-        body = {"systemInstruction": {"parts": [{"text": self.system}]}, "contents": contents, "tools": TOOLS,
+        body = {"systemInstruction": {"parts": [{"text": self.system}]}, "contents": contents, "tools": self.tools,
                 "generationConfig": {"temperature": 0.2, "maxOutputTokens": 2048}}
         try:
             r = self.post(f"{self.base}/models/{model}:generateContent", json=body, timeout=self.timeout,

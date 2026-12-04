@@ -172,6 +172,8 @@ def _chat_body(bot, hist):
             render_answer(intro, 0)
         sugg = [f"Tình hình tài chính {st.session_state['co']}", f"Doanh nghiệp nào rủi ro nhất năm {ctx.Y}?",
                 f"{st.session_state['co']} nên làm gì để cải thiện?", "CFO/LNST là gì?"]
+        if getattr(bot, "qt", None) is not None:   # có báo cáo quý: gợi ý một câu hỏi theo kỳ
+            sugg.insert(1, f"Doanh thu 6 tháng đầu năm của {st.session_state['co']}")
     else:
         for i, m in enumerate(hist):
             if m["role"] == "user":

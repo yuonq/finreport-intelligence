@@ -9,6 +9,7 @@ import streamlit as st
 import core as C
 from finreport import chatbot as CB
 from finreport import llm as LLM
+from finreport import periods as PR
 from i18n import T
 from ui.components import e
 
@@ -30,7 +31,7 @@ def asker_obj(root_str: str, fp: str):
 def chatbot_obj(root_str: str, fp: str):
     """Chatbot không giữ trạng thái hội thoại (ngữ cảnh nằm trong session_state), nên dùng chung được giữa các phiên."""
     d = load(root_str, fp)
-    return CB.ChatBot(asker_obj(root_str, fp), d["full"], d["th"])
+    return CB.ChatBot(asker_obj(root_str, fp), d["full"], d["th"], PR.Quarterly.load(Path(root_str)))
 
 
 @st.cache_data(show_spinner=False)

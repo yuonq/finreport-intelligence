@@ -88,6 +88,19 @@ EXTRA_PHRASES = ["tai chinh", "tinh hinh", "doanh nghiep", "cong ty", "so sanh",
                  "qua cac nam", "toan nganh", "hang ton kho", "phai thu", "dong tien", "tang truong", "suc khoe", "ty suat"]
 PREFIX_PHRASES = {"inventor"}
 # Raw dataset fields people ask about directly (phrase, field, file, label); checked after the 18 metrics, before generic amounts
+# brand names people use instead of the registered name (accent-free) -> ticker; used only when the ticker is in the data
+BRANDS = {
+    "vinamilk": "VNM", "the gioi di dong": "MWG", "tgdd": "MWG", "dien may xanh": "MWG", "bach hoa xanh": "MWG",
+    "petrolimex": "PLX", "vietjet": "VJC", "vietjet air": "VJC", "vietnam airlines": "HVN", "masan": "MSN",
+    "sabeco": "SAB", "habeco": "BHN", "viettel post": "VTP", "hoa phat": "HPG", "hoa sen": "HSG", "nam kim": "NKG",
+    "dam phu my": "DPM", "dam ca mau": "DCM", "pv gas": "GAS", "petrovietnam gas": "GAS", "pv power": "POW",
+    "loc dau binh son": "BSR", "binh son": "BSR", "cang hang khong": "ACV", "kido": "KDC", "vinh hoan": "VHC",
+    "dabaco": "DBC", "co dien lanh": "REE", "duc giang": "DGC", "gelex": "GEX", "petrosetco": "PET",
+    "gemadept": "GMD", "phu nhuan": "PNJ", "thanh thanh cong": "SBT", "pv drilling": "PVD", "pv trans": "PVT",
+    "an phat": "AAA", "nhua binh minh": "BMP", "nhua tien phong": "NTP", "vinatex": "VGT", "dhg pharma": "DHG",
+    "traphaco": "TRA", "imexpharm": "IMP", "coteccons": "CTD", "hoa binh": "HBC", "vincom retail": "VRE",
+}
+
 RAW_FIELDS = [
     (r"tien mat|tien va tuong duong tien|tien va cac khoan tuong duong", "cash_and_cash_equivalents_vnd_mn", "balance_sheet.csv", "Tiền và tương đương tiền"),
     (r"(no )?vay ngan han|no vay ngan han", "short_term_debt_vnd_mn", "balance_sheet.csv", "Vay ngắn hạn"),
@@ -227,6 +240,9 @@ class Asker:
             words = [w for w in norm(name).split() if w not in NAME_STOP]
             if words:
                 self.alias[" ".join(words)] = c
+        for brand, tk in BRANDS.items():
+            if tk in set(info.company_id):
+                self.alias.setdefault(brand, tk)
         pats = ([p for p, _ in METRIC_PATTERNS] + [p for p, _ in QUANTITY_PATTERNS] + [p for p, _ in SYNONYMS] + [p for p, *_ in RAW_FIELDS]
                 + [W_COMPARE, W_TREND, W_RANK_HI, W_RANK_LO, W_RISK, W_HEALTHY, W_CHANGE, W_GROWTH])
         ph = list(self.alias) + EXTRA_PHRASES + _phrases_from(pats)
