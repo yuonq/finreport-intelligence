@@ -4,7 +4,7 @@
 the thresholds designed on synthetic data, the alert levels add almost nothing over chance, and a one-line rule,
 "the company made a net loss", beats every engine alert level. A second round (level rules that a positive trend can
 no longer switch off, plus thresholds re-fitted on earlier years only) raises recall on unseen years a lot
-(CRITICAL 0.52 → 0.76 on 2024), but precision stays far below the net-loss rule. The one place the engine adds
+(CRITICAL 0.52 → 0.77 on 2024, corrected run), but precision stays far below the net-loss rule. The one place the engine adds
 something the net-loss rule cannot is ranking *profitable* companies (AUC 0.74 on 2024). This page reports both
 rounds as they came out, explains why, and lists what has to change.
 
