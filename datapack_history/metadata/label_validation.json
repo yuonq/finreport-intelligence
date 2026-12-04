@@ -1,0 +1,143 @@
+{
+ "rows": 558,
+ "agree": 0.9552,
+ "published_pos": 66,
+ "mine_pos": 89,
+ "both_pos": 65,
+ "kappa": 0.813,
+ "only_published": [
+  {
+   "company_id": "TSC",
+   "fiscal_year": 2024,
+   "first_event_id": "HOSE_NEWS_1758427"
+  }
+ ],
+ "only_mine": [
+  {
+   "company_id": "ABS",
+   "fiscal_year": 2023,
+   "first_event_title": "ABS: Giải trình và báo cáo tình hình khắc phục diện kiểm soát định kỳ Q4/2023"
+  },
+  {
+   "company_id": "APH",
+   "fiscal_year": 2024,
+   "first_event_title": "APH: Giải trình biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo"
+  },
+  {
+   "company_id": "BBC",
+   "fiscal_year": 2024,
+   "first_event_title": "BBC: Thông báo nhận được công văn của HOSE về việc hủy niêm yết bắt buộc cổ phiếu BBC"
+  },
+  {
+   "company_id": "HCT",
+   "fiscal_year": 2024,
+   "first_event_title": "Quyết định duy trì diện bị cảnh báo và Thông báo tình trạng chứng khoán"
+  },
+  {
+   "company_id": "HKB",
+   "fiscal_year": 2023,
+   "first_event_title": "Quyết định về việc duy trì diện hạn chế giao dịch và Thông báo về trạng thái chứng khoán"
+  },
+  {
+   "company_id": "HKB",
+   "fiscal_year": 2024,
+   "first_event_title": "Quyết định duy trì diện hạn chế giao dịch và Thông báo về trạng thái chứng khoán của cổ phiếu HKB trên HTGD Upcom"
+  },
+  {
+   "company_id": "MCM",
+   "fiscal_year": 2023,
+   "first_event_title": "MCM: Thông báo ngày hủy đăng ký giao dịch"
+  },
+  {
+   "company_id": "OIL",
+   "fiscal_year": 2023,
+   "first_event_title": "Quyết định về việc duy trì diện cảnh báo và Thông báo về trạng thái chứng khoán"
+  },
+  {
+   "company_id": "PHP",
+   "fiscal_year": 2024,
+   "first_event_title": "Quyết định về việc đưa vào diện cảnh báo và Thông báo về trạng thái chứng khoán"
+  },
+  {
+   "company_id": "QNC",
+   "fiscal_year": 2024,
+   "first_event_title": "Quyết định duy trì diện cảnh báo và Thông báo về trạng thái chứng khoán"
+  },
+  {
+   "company_id": "TAR",
+   "fiscal_year": 2024,
+   "first_event_title": "Quyết định về việc duy trì diện hạn chế giao dịch"
+  },
+  {
+   "company_id": "TCD",
+   "fiscal_year": 2024,
+   "first_event_title": "TCD: Quyết định về việc đưa cổ phiếu vào diện cảnh báo"
+  },
+  {
+   "company_id": "TIS",
+   "fiscal_year": 2023,
+   "first_event_title": "Quyết định về việc duy trì diện cảnh báo và Thông báo về trạng thái chứng khoán"
+  },
+  {
+   "company_id": "TS4",
+   "fiscal_year": 2023,
+   "first_event_title": "Quyết định duy trì diện hạn chế giao dịch và Thông báo về trạng thái chứng khoán"
+  },
+  {
+   "company_id": "TS4",
+   "fiscal_year": 2024,
+   "first_event_title": "Quyết định duy trì diện hạn chế giao dịch"
+  },
+  {
+   "company_id": "TVN",
+   "fiscal_year": 2023,
+   "first_event_title": "Quyết định duy trì diện cảnh báo và Thông báo về trạng thái chứng khoán"
+  },
+  {
+   "company_id": "TVN",
+   "fiscal_year": 2024,
+   "first_event_title": "Quyết định duy trì diện cảnh báo và Thông báo về trạng thái chứng khoán"
+  },
+  {
+   "company_id": "VC2",
+   "fiscal_year": 2023,
+   "first_event_title": "Quyết định đưa vào diện bị kiểm soát và Thông báo tình trạng chứng khoán"
+  },
+  {
+   "company_id": "VC9",
+   "fiscal_year": 2023,
+   "first_event_title": "Quyết định về việc duy trì diện bị cảnh báo và Thông báo về tình trạng chứng khoán của cổ phiếu VC9"
+  },
+  {
+   "company_id": "VC9",
+   "fiscal_year": 2024,
+   "first_event_title": "Quyết định về việc duy trì diện bị cảnh báo và Thông báo về tình trạng chứng khoán của cổ phiếu VC9"
+  },
+  {
+   "company_id": "VCA",
+   "fiscal_year": 2024,
+   "first_event_title": "VCA: Quyết định về việc đưa cổ phiếu vào diện cảnh báo"
+  },
+  {
+   "company_id": "VEA",
+   "fiscal_year": 2023,
+   "first_event_title": "Quyết định duy trì diện cảnh báo và Thông báo về trạng thái chứng khoán"
+  },
+  {
+   "company_id": "VGI",
+   "fiscal_year": 2023,
+   "first_event_title": "Quyết định về việc duy trì diện cảnh báo với cổ phiếu VGI"
+  },
+  {
+   "company_id": "VTJ",
+   "fiscal_year": 2023,
+   "first_event_title": "Quyết định về việc duy trì diện bị cảnh báo, kiểm soát và Thông báo về tình trạng chứng khoán của cổ phiếu VTJ"
+  }
+ ],
+ "publication_date": {
+  "found_from_notices": 543,
+  "of": 837,
+  "within_7_days": 0.936,
+  "median_abs_days": 0.0
+ }
+}

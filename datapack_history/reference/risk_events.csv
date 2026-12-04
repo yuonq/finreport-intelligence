@@ -1,0 +1,865 @@
+﻿company_id,source,notice_id,date,title,url,event_type
+AAM,HOSE,1525464,2022-07-21,AAM: Biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1525464,WARNING
+AAM,HOSE,1523077,2022-06-16,AAM: Thông báo về việc giữ nguyên diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1523077,WARNING
+AAM,HOSE,1523723,2022-06-16,AAM: Quyết định về việc giữ nguyên diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1523723,WARNING
+AAM,HOSE,1518414,2022-04-22,AAM: Giải trình về việc đưa ra biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1518414,WARNING
+AAM,HOSE,1517046,2022-04-15,AAM: Giải trình đưa ra biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1517046,WARNING
+AAM,HOSE,1517098,2022-04-13,AAM: Tiếp tục giữ nguyên diện cảnh báo đối với cổ phiếu AAM,https://api.hsx.vn/n/api/v1/1/news/1517098,WARNING
+AAM,HOSE,1450478,2021-03-12,AAM: Thông báo về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1450478,WARNING
+AAM,HOSE,1452612,2021-03-12,AAM: Quyết định chuyển cổ phiếu sang diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1452612,WARNING
+AAM,HOSE,1117996,2019-03-06,AAM: Thông báo về việc cổ phiếu được giao dịch toàn thời gian trở lại dưới dạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1117996,CONTROL
+AAM,HOSE,1111761,2019-02-27,AAM: Tin vắn về nguy cơ hủy niêm yết của cổ phiếu AAM,https://api.hsx.vn/n/api/v1/1/news/1111761,DELISTING
+AAM,HOSE,1106577,2019-02-26,AAM: Thông báo về việc chuyển cổ phiếu sang diện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1106577,CONTROL
+AAM,HOSE,1107982,2019-02-26,AAM: Quyết định chuyển cổ phiếu sang diện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1107982,CONTROL
+AAM,HOSE,1099759,2018-08-27,AAM: Đưa cổ phiếu AAM vào diện cảnh báo và khả năng bị hủy niêm yết,https://api.hsx.vn/n/api/v1/1/news/1099759,DELISTING
+AAM,HOSE,1099936,2018-08-27,AAM: Quyết định về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1099936,WARNING
+AAM,HOSE,1099753,2018-08-27,AAM: Thông báo về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1099753,WARNING
+ABC,UPCOM,467503,2023-04-17,Giải trình nguyên nhân và phương án khắc phục việc cổ phiếu ABC bị đưa vào diện cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=467503,WARNING
+ABC,UPCOM,465133,2023-04-04,Quyết định đưa vào diện cảnh báo đối với cổ phiếu ABC,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=465133,WARNING
+ABC,UPCOM,444242,2022-09-15,Khắc phục nguyên nhân dẫn đến tình trạng chứng khoán bị hạn chế giao dịch,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=444242,RESTRICTED_TRADING
+ABC,UPCOM,443557,2022-09-07,Thông báo về việc duy trì diện bị hạn chế giao dịch trên hệ thống giao dịch UPCoM,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=443557,RESTRICTED_TRADING
+ABC,UPCOM,422592,2022-04-05,Thông báo về việc hạn chế giao dịch trên hệ thống giao dịch UPCoM,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=422592,RESTRICTED_TRADING
+ABS,HOSE,2490469,2026-08-20,ABS: Lưu ý công ty về khả năng hủy niêm yết  bắt buộc,https://api.hsx.vn/n/api/v1/1/news/2490469,DELISTING
+ABS,HOSE,2452898,2026-04-14,ABS: Công văn khắc phục diện cảnh báo và kiểm soát,https://api.hsx.vn/n/api/v1/1/news/2452898,CONTROL
+ABS,HOSE,2450379,2026-04-03,ABS: Quyết định về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/2450379,WARNING
+ABS,HOSE,2450417,2026-04-03,ABS: Quyết định về việc chuyển cổ phiếu từ diện cảnh báo sang diện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/2450417,CONTROL
+ABS,HOSE,2390424,2025-07-22,ABS: Giải trình và khắc phục diện cảnh báo quý 2,https://api.hsx.vn/n/api/v1/1/news/2390424,WARNING
+ABS,HOSE,1762316,2025-04-04,ABS: Giải trình và biện pháp khắc phục tình trạng cổ phiếu bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1762316,WARNING
+ABS,HOSE,1757370,2025-04-03,ABS: Thông báo về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1757370,WARNING
+ABS,HOSE,1755013,2025-04-03,ABS: Quyết định về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1755013,WARNING
+ABS,HOSE,1614859,2024-01-31,ABS: Giải trình và báo cáo tình hình khắc phục diện kiểm soát định kỳ Q4/2023,https://api.hsx.vn/n/api/v1/1/news/1614859,CONTROL
+ABS,HOSE,1597827,2023-10-26,ABS: Giải trình nguyên nhân và báo cáo khắc phục tình trạng chứng khoán bị kiểm soát Quý 3,https://api.hsx.vn/n/api/v1/1/news/1597827,CONTROL
+ABS,HOSE,1585912,2023-08-28,ABS: Giải trình và phương án khắc phục tình trạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1585912,CONTROL
+ABS,HOSE,1572287,2023-05-15,ABS: Giải trình và phương án khắc phục chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1572287,CONTROL
+ABS,HOSE,1573135,2023-05-05,ABS: Thông báo về việc chuyển cổ phiếu từ diện cảnh báo sang diện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1573135,CONTROL
+ABS,HOSE,1570904,2023-05-05,ABS: Quyết định về việc chuyển cổ phiếu từ diện cảnh báo sang điện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1570904,CONTROL
+ABS,HOSE,1567395,2023-04-25,ABS: Công văn giải trình và khắc phục diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1567395,WARNING
+ABS,HOSE,1559834,2023-04-19,ABS: Quyết định đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1559834,WARNING
+ACG,HOSE,1534354,2022-09-21,ACG: CBTT Quyết định và thông báo hủy đăng ký giao dịch Upcom của HNX,https://api.hsx.vn/n/api/v1/1/news/1534354,DELISTING
+ACV,UPCOM,396349,2021-07-26,Thông báo về việc hạn chế giao dịch trên hệ thống giao dịch UPCoM,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=396349,RESTRICTED_TRADING
+ACV,UPCOM,395744,2021-07-21,Thông báo về việc tạm dừng giao dịch trên hệ thống giao dịch UPCoM,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=395744,SUSPENSION
+ALT,HNX,572997,2025-07-29,Về việc tiến trình khắc phục tình trạng cổ phiếu ALT bị đưa vào diện cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=572997,WARNING
+ALT,HNX,561409,2025-05-05,Về việc tiến trình khắc phục tình trạng cổ phiếu ALT bị đưa vào diện cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=561409,WARNING
+ALT,HNX,557933,2025-04-18,Biện pháp và lộ trình khắc phục tình trạng cổ phiếu bị đưa vào diện cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=557933,WARNING
+ALT,HNX,554924,2025-04-03,Quyết định đưa vào diện bị cảnh báo và Thông báo tình trạng chứng khoán của cổ phiếu ALT,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=554924,WARNING
+AME,HNX,642105,2026-11-16,Báo cáo biện pháp và lộ trình khắc phục tình trạng chứng khoán bị kiểm soát,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=642105,CONTROL
+AME,HNX,642099,2026-11-16,Báo cáo biện pháp và lộ trình khắc phục tình trạng chứng khoán bị hạn chế giao dịch,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=642099,RESTRICTED_TRADING
+AME,HNX,637325,2026-10-09,Quyết định việc đưa vào diện bị kiểm soát và Thông báo về tình trạng chứng khoán của cổ phiếu AME,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=637325,CONTROL
+AME,HNX,573622,2025-07-31,Báo cáo tình trạng khắc phục tình trạng chứng khoán bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=573622,WARNING
+AME,HNX,560516,2025-04-28,Báo cáo tình hình khắc phục tình trạng chứng khoán bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=560516,WARNING
+AME,HNX,559343,2025-04-23,Báo cáo biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=559343,WARNING
+AME,HNX,554927,2025-04-03,Quyết định đưa vào diện bị cảnh báo và Thông báo tình trạng chứng khoán của cổ phiếu AME,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=554927,WARNING
+APH,HOSE,2434779,2026-01-29,APH: Giải trình và báo cáo tình hình khắc phục chứng khoán bị cảnh báo quý 4 năm 2025,https://api.hsx.vn/n/api/v1/1/news/2434779,WARNING
+APH,HOSE,2414269,2025-10-29,APH: Giải trình biện pháp và lộ trình khắc phục cổ phiếu bị cảnh báo quý 3/2025,https://api.hsx.vn/n/api/v1/1/news/2414269,WARNING
+APH,HOSE,2402388,2025-09-05,APH: Thông báo về việc xử lý vi phạm đối với cổ phiếu (giữ nguyên diện cảnh báo),https://api.hsx.vn/n/api/v1/1/news/2402388,WARNING
+APH,HOSE,2394024,2025-07-31,APH: Giải trình biện pháp và lộ trình khắc phục cổ phiếu bị đưa vào diện cảnh báo quý 2/2025,https://api.hsx.vn/n/api/v1/1/news/2394024,WARNING
+APH,HOSE,2273766,2025-04-29,APH: Giải trình và báo cáo tình hình khắc phục tình trạng cổ phiếu bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/2273766,WARNING
+APH,HOSE,1760531,2025-04-08,APH: Giải trình biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1760531,WARNING
+APH,HOSE,1746338,2025-01-24,APH: Giải trình khắc phục tình trạng chứng khoán bị cảnh báo quý 4/2024,https://api.hsx.vn/n/api/v1/1/news/1746338,WARNING
+APH,HOSE,1725242,2024-10-28,"APH: Giải trình, báo cáo tình hình khắc phục tình trạng chứng khoán bị cảnh báo quý 2/2024",https://api.hsx.vn/n/api/v1/1/news/1725242,WARNING
+APH,HOSE,1718943,2024-07-29,APH: Giải trình và báo cáo tình hình khắc phục chứng khoán bị cảnh báo quý 2/2024,https://api.hsx.vn/n/api/v1/1/news/1718943,WARNING
+APH,HOSE,1694603,2024-04-26,APH: Báo cáo tình hình khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1694603,WARNING
+APH,HOSE,1695682,2024-04-05,APH: Giải trình và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1695682,WARNING
+APH,HOSE,1690091,2024-04-04,APH: Quyết định về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1690091,WARNING
+ASP,HOSE,2402634,2025-09-08,ASP: Thông báo về việc xử lý vi phạm đối với cổ phiếu (giữ nguyên diện cảnh báo),https://api.hsx.vn/n/api/v1/1/news/2402634,WARNING
+ASP,HOSE,2372545,2025-05-06,ASP: Giải trình biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/2372545,WARNING
+ASP,HOSE,1738961,2024-12-20,ASP: Giải trình tình hình khắc phục tình trạng chứng khoán bị cảnh báo quý 3/2024,https://api.hsx.vn/n/api/v1/1/news/1738961,WARNING
+ASP,HOSE,1719995,2024-09-13,"ASP: Giải trình, biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo",https://api.hsx.vn/n/api/v1/1/news/1719995,WARNING
+ASP,HOSE,1698378,2024-04-17,ASP: Biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1698378,WARNING
+ASP,HOSE,1690485,2024-04-05,ASP: Quyết định số 179 về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1690485,WARNING
+ASP,HOSE,1690484,2024-04-05,ASP: Quyết định số 178 về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1690484,WARNING
+ASP,HOSE,1615749,2024-01-04,ASP: Giải trình và báo cáo tình hình khắc phục tình trạng chứng khoán bị cảnh báo định kỳ Q4/2023,https://api.hsx.vn/n/api/v1/1/news/1615749,WARNING
+ASP,HOSE,1605744,2023-10-30,ASP: Giải trình và báo cáo tình hình khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1605744,WARNING
+ASP,HOSE,1590087,2023-09-22,ASP: Thông báo về việc cổ phiếu bị đưa vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1590087,WARNING
+ASP,HOSE,1587276,2023-09-22,ASP: Giải trình và biện pháp khắc phục tình trạng cổ phiếu bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1587276,WARNING
+ASP,HOSE,1591822,2023-09-15,ASP: Quyết định về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1591822,WARNING
+BBC,HOSE,2424539,2025-12-17,BBC: Thông báo nhận được Quyết định của SGDCK TP.HCM về việc hủy niêm yết cổ phiếu,https://api.hsx.vn/n/api/v1/1/news/2424539,DELISTING
+BBC,HOSE,2424367,2025-12-17,BBC: Quyết định về việc hủy niêm yết cổ phiếu,https://api.hsx.vn/n/api/v1/1/news/2424367,DELISTING
+BBC,HOSE,2424364,2025-12-17,BBC: Thông báo về việc hủy niêm yết đối với cổ phiếu,https://api.hsx.vn/n/api/v1/1/news/2424364,DELISTING
+BBC,HOSE,2423424,2025-12-11,BBC: Thông báo nhận được công văn của HOSE về việc hủy niêm yết bắt buộc cổ phiếu BBC,https://api.hsx.vn/n/api/v1/1/news/2423424,DELISTING
+BBC,HOSE,2423247,2025-12-11,BBC: HOSE sẽ thực hiện hủy niêm yết bắt buộc cổ phiếu BBC,https://api.hsx.vn/n/api/v1/1/news/2423247,DELISTING
+BCC,HNX,605218,2026-03-31,Biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=605218,WARNING
+BCC,HNX,602680,2026-03-18,Quyết định về việc duy trì diện bị cảnh báo và Thông báo về tình trạng chứng khoán của cổ phiếu BCC,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=602680,WARNING
+BCC,HNX,579154,2025-09-04,Đính chính: Biện pháp và lộ trình khắc phục chứng khoán bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=579154,WARNING
+BCC,HNX,578787,2025-09-03,Biện pháp và lộ trình khắc phục chứng khoán bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=578787,WARNING
+BCC,HNX,577644,2025-08-21,Quyết định về việc chuyển từ diện bị kiểm soát sang diện bị cảnh báo và Thông báo về tình trạng chứng khoán của cổ phiếu BCC,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=577644,CONTROL
+BCC,HNX,562447,2025-05-08,"Báo cáo tình hình khắc phục tình trạng chứng khoán bị cảnh báo, bị kiểm soát",https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=562447,CONTROL
+BCC,HNX,552995,2025-03-27,"Biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo, kiểm soát",https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=552995,WARNING
+BCC,HNX,550658,2025-03-13,"Quyết định duy trì cảnh báo, đưa vào diện bị kiểm soát và Thông báo về tình trạng chứng khoán của cổ phiếu BCC",https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=550658,CONTROL
+BCC,HNX,507397,2024-03-27,Quyết định về việc đưa cổ phiếu vào diện bị cảnh báo và Thông báo tình trạng chứng khoán,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=507397,WARNING
+BTS,HNX,603395,2026-03-24,Quyết định về việc chuyển từ diện bị kiểm soát sang diện bị cảnh báo và Thông báo về tình trạng chứng khoán của cổ phiếu BTS,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=603395,CONTROL
+BTS,HNX,578504,2025-08-28,Công bố thông tin Báo cáo tình hình khắc phục tình trạng chứng khoán bị cảnh báo và chứng khoán bị kiểm soát,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=578504,CONTROL
+BTS,HNX,553099,2025-03-27,Báo cáo tình hình khắc phục tình trạng chứng khoán bị cảnh cáo và chứng khoán bị kiểm soát,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=553099,CONTROL
+BTS,HNX,552029,2025-03-21,"Quyết định đưa vào diện bị kiểm soát, duy trì cảnh báo và Thông báo trình trạng chứng khoán của cổ phiếu BTS",https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=552029,CONTROL
+BTS,HNX,506241,2024-03-20,Quyết định và Thông báo đưa cổ phiếu vào diện bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=506241,WARNING
+C69,HNX,513062,2024-04-22,"Công văn giải trình, báo cáo biện pháp và lộ trình khắc phục tình trạng cổ phiếu vào diện cảnh báo.",https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=513062,WARNING
+C69,HNX,509771,2024-04-04,Đưa cổ phiếu vào diện bị cảnh báo và trạng thái chứng khoán của cổ phiếu C69,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=509771,WARNING
+CAN,HNX,611540,2026-04-29,Quyết đinh về việc đưa vào diện bị cảnh báo; Thông báo về trình trạng của cổ phiếu CAN,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=611540,WARNING
+CAN,HNX,311668,2019-04-05,"Báo cáo giải trình nguyên nhân dẫn đến tình trạng chứng khoán bị cảnh báo, đưa ra phương án khắc phục chứng khoán bị cảnh báo",https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=311668,WARNING
+CAN,HNX,310866,2019-04-02,Thông báo về việc đưa cổ phiếu CAN và diện bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=310866,WARNING
+CII,HOSE,1509436,2022-03-30,CII: Giải trình nguyên nhân và phương án khắc phục tình trạng cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1509436,WARNING
+CII,HOSE,1508794,2022-03-24,CII: Quyết định về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1508794,WARNING
+CII,HOSE,1503217,2022-03-24,CII: Thông báo về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1503217,WARNING
+CMX,HOSE,1761868,2025-04-11,CMX: Giải trình biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1761868,WARNING
+CMX,HOSE,1755240,2025-04-04,CMX: Quyết định về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1755240,WARNING
+CMX,HOSE,1113268,2019-04-03,CMX: Tiếp tục duy trì diện cảnh báo đối với cổ phiếu CMX,https://api.hsx.vn/n/api/v1/1/news/1113268,WARNING
+CMX,HOSE,1071271,2017-09-07,CMX: Thông báo chuyển cổ phiếu từ diện kiểm soát sang diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1071271,CONTROL
+CMX,HOSE,1070509,2017-09-07,CMX: Quyết định chuyển cổ phiếu từ diện kiểm soát sang diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1070509,CONTROL
+CMX,HOSE,1050194,2017-04-18,CMX: Thông báo về việc cổ phiếu được giao dịch toàn thời gian trở lại dưới dạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1050194,CONTROL
+CMX,HOSE,1048996,2017-04-04,CMX: Thông báo đưa cổ phiếu vào diện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1048996,CONTROL
+CMX,HOSE,1051461,2017-04-04,CMX: Quyết định đưa cổ phiếu vào diện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1051461,CONTROL
+CVT,HNX,264179,2017-09-27,"Ngày 29/09/2017, ngày hủy niêm yết cổ phiếu của CTCP CMC",https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=264179,DELISTING
+DBC,HNX,322407,2019-07-15,"Ngày 18/07/2019, ngày hủy niêm yết cổ phiếu của CTCP Tập đoàn DABACO Việt Nam",https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=322407,DELISTING
+DBT,HNX,362811,2020-09-03,"Ngày 20/10/2020, ngày hủy niêm yết cổ phiếu của CTCP Dược phẩm Bến Tre",https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=362811,DELISTING
+DGC,HOSE,2476970,2026-07-06,DGC: Giải trình biện pháp và lộ trình khắc phục chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/2476970,WARNING
+DGC,HOSE,2476441,2026-07-03,DGC: Quyết định về việc đưa cổ phiếu vào diện cảnh báo (chưa họp ĐHĐCĐTN 2026),https://api.hsx.vn/n/api/v1/1/news/2476441,WARNING
+DGC,HOSE,2473727,2026-06-25,DGC: Giải trình biện pháp và lộ trình khắc phục cổ phiếu bị cảnh báo do ý kiến kiểm toán ngoại trừ,https://api.hsx.vn/n/api/v1/1/news/2473727,WARNING
+DGC,HOSE,2473190,2026-06-24,DGC: Quyết định về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/2473190,WARNING
+DGC,HOSE,2464182,2026-05-22,DGC: Giải trình biện pháp và lộ trình khắc phục tình trạng chứng khoán bị hạn chế giao dịch,https://api.hsx.vn/n/api/v1/1/news/2464182,RESTRICTED_TRADING
+DGC,HOSE,2463747,2026-05-20,DGC: Quyết định về việc sửa đổi Điều 2 tại Quyết định số 445/QĐ-SGDHCM ngày 19/05/2026 về việc chuyển cổ phiếu từ diện kiểm soát sang diện hạn chế giao dịch,https://api.hsx.vn/n/api/v1/1/news/2463747,RESTRICTED_TRADING
+DGC,HOSE,2463746,2026-05-20,DGC: Quyết định về việc chuyển cổ phiếu từ diện kiểm soát sang diện hạn chế giao dịch,https://api.hsx.vn/n/api/v1/1/news/2463746,RESTRICTED_TRADING
+DGC,HOSE,2462142,2026-05-14,DGC: Giải trình biện pháp và lộ trình khắc phục tình trạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/2462142,CONTROL
+DGC,HOSE,2459992,2026-05-06,DGC: Quyết định về việc chuyển cổ phiếu từ diện cảnh báo sang diện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/2459992,CONTROL
+DGC,HOSE,2459369,2026-05-04,DGC: Giải trình biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/2459369,WARNING
+DGC,HOSE,2453895,2026-04-17,DGC: Quyết định về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/2453895,WARNING
+DGC,HOSE,2453894,2026-04-17,DGC: Thông báo về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/2453894,WARNING
+DGC,HNX,356864,2020-07-13,"Ngày 20/07/2020, ngày hủy niêm yết cổ phiếu của CTCP Tập đoàn Hóa chất Đức Giang",https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=356864,DELISTING
+DQC,HOSE,2485252,2026-07-31,"DQC: Giải trình, báo cáo khắc phục tình trạng cổ phiếu bị cảnh báo và kiểm soát",https://api.hsx.vn/n/api/v1/1/news/2485252,CONTROL
+DQC,HOSE,2456739,2026-04-24,DQC: Giải trình báo cáo khắc phục tình trạng chứng khoán bị cảnh báo và kiểm soát quý 1/2026,https://api.hsx.vn/n/api/v1/1/news/2456739,CONTROL
+DQC,HOSE,2453660,2026-04-16,DQC: Giải trình biện pháp và lộ trình khắc phục tình trạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/2453660,CONTROL
+DQC,HOSE,2449590,2026-04-02,DQC: Quyết định về việc chuyển cổ phiếu từ diện cảnh báo lên diện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/2449590,CONTROL
+DQC,HOSE,2447732,2026-03-30,"DQC: Giải trình, báo cáo khắc phục tình trạng cổ phiếu bị cảnh báo và kiểm soát năm 2025",https://api.hsx.vn/n/api/v1/1/news/2447732,CONTROL
+DQC,HOSE,2435284,2026-01-30,"DQC: Giải trình, báo cáo khắc phục tình trạng cổ phiếu bị cảnh báo và kiểm soát quý 4/2025",https://api.hsx.vn/n/api/v1/1/news/2435284,CONTROL
+DQC,HOSE,2413726,2025-10-28,"DQC: Giải trình, báo cáo khắc phục tình trạng cổ phiếu bị cảnh báo và kiểm soát",https://api.hsx.vn/n/api/v1/1/news/2413726,CONTROL
+DQC,HOSE,2400482,2025-08-28,"DQC: Giải trình, báo cáo khắc phục tình trạng cổ phiếu bị cảnh báo và kiểm soát",https://api.hsx.vn/n/api/v1/1/news/2400482,CONTROL
+DQC,HOSE,2392525,2025-07-29,DQC: Giải trình biện pháp và lộ trình khắc phục cổ phiếu bị cảnh báo và kiểm soát quý 2/2025,https://api.hsx.vn/n/api/v1/1/news/2392525,CONTROL
+DQC,HOSE,2274071,2025-04-28,"DQC: Giải trình biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo, kiểm soát",https://api.hsx.vn/n/api/v1/1/news/2274071,WARNING
+DQC,HOSE,2271619,2025-04-22,"DQC: Giải trình biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo, kiểm soát",https://api.hsx.vn/n/api/v1/1/news/2271619,WARNING
+DQC,HOSE,1757045,2025-04-11,DQC: Quyết định về việc đưa cổ phiếu vào diện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1757045,CONTROL
+DQC,HOSE,1760736,2025-04-11,DQC: Quyết định về việc đưa cổ phiếu vào diện cảnh báo do có ý kiến ngoại trừ,https://api.hsx.vn/n/api/v1/1/news/1760736,WARNING
+DQC,HOSE,1760056,2025-04-11,DQC: Quyết định về việc đưa cổ phiếu vào diện cảnh báo do lỗ lũy kế,https://api.hsx.vn/n/api/v1/1/news/1760056,WARNING
+DTL,HOSE,2495815,2026-09-10,DTL: Thông báo về việc giữ nguyên diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/2495815,WARNING
+DTL,HOSE,2401924,2025-09-03,DTL: Báo cáo tình hình khắc phục tình trạng chứng khoán bị cảnh báo và kiểm soát,https://api.hsx.vn/n/api/v1/1/news/2401924,CONTROL
+DTL,HOSE,2393840,2025-07-31,DTL: Giải trình biện pháp và lộ trình khắc phục cổ phiếu bị đưa vào diện cảnh báo và kiểm soát,https://api.hsx.vn/n/api/v1/1/news/2393840,CONTROL
+DTL,HOSE,2371793,2025-05-05,DTL: Báo cáo tình hình khắc phục tình trạng chứng khoán bị cảnh báo và kiểm soát,https://api.hsx.vn/n/api/v1/1/news/2371793,CONTROL
+DTL,HOSE,1758531,2025-04-04,DTL: Quyết định về việc chuyển cổ phiếu từ diện kiểm soát sang diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1758531,CONTROL
+DTL,HOSE,1756074,2025-04-04,DTL: Thông báo về việc chuyển cổ phiếu từ diện kiểm soát sang diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1756074,CONTROL
+DTL,HOSE,1757909,2025-03-31,DTL: Báo cáo tình hình khắc phục tình trạng chứng khoán bị cảnh báo và kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1757909,CONTROL
+DTL,HOSE,1747406,2025-02-03,DTL: Báo cáo tình hình khắc phục tình trạng chứng khoán bị cảnh báo và kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1747406,CONTROL
+DTL,HOSE,1723596,2024-10-31,DTL: Báo cáo tình hình khắc phục tình trạng chứng khoán bị cảnh báo và kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1723596,CONTROL
+DTL,HOSE,1719525,2024-08-30,DTL: Thông báo về việc giữ nguyên diện cảnh báo và kiểm soát đối với cổ phiếu,https://api.hsx.vn/n/api/v1/1/news/1719525,CONTROL
+DTL,HOSE,1716354,2024-07-31,DTL: Báo cáo tình hình khắc phục tình trạng chứng khoán bị cảnh báo và kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1716354,CONTROL
+DTL,HOSE,1698539,2024-05-02,DTL: Báo cáo tình hình khắc phục tình trạng chứng khoán bị cảnh báo và kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1698539,CONTROL
+DTL,HOSE,1694052,2024-04-17,DTL: Trình bày biện pháp và lộ trình khắc phục lỗ và tình trạng chứng khoán bị cảnh báo và kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1694052,CONTROL
+DTL,HOSE,1689828,2024-04-05,DTL: Quyết định về việc đưa cổ phiếu vào diện cảnh báo và kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1689828,CONTROL
+DTL,HOSE,1206383,2020-09-16,DTL: Tiếp tục duy trì diện kiểm soát đối với cổ phiếu DTL,https://api.hsx.vn/n/api/v1/1/news/1206383,CONTROL
+DTL,HOSE,1184038,2020-04-20,DTL: Thông báo về việc đưa cổ phiếu vào diện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1184038,CONTROL
+DTL,HOSE,1181753,2020-04-20,DTL: Quyết định đưa cổ phiếu vào diện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1181753,CONTROL
+DTL,HOSE,1137141,2019-09-11,DTL: Tiếp tục duy trì diện cảnh báo đối với cổ phiếu DTL,https://api.hsx.vn/n/api/v1/1/news/1137141,WARNING
+DTL,HOSE,1126466,2019-05-21,DTL: Giải trình nguyên nhân cổ phiếu bị đưa vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1126466,WARNING
+DTL,HOSE,1117352,2019-04-23,DTL: Quyết định đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1117352,WARNING
+DTL,HOSE,1118957,2019-04-23,DTL: Thông báo về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1118957,WARNING
+HAG,HOSE,2269782,2025-04-14,HAG: Giải trình biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/2269782,WARNING
+HAG,HOSE,1747048,2025-02-03,HAG: Giải trình biện pháp và lộ trình khắc phục tình trang chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1747048,WARNING
+HAG,HOSE,1732625,2024-10-22,HAG: Biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1732625,WARNING
+HAG,HOSE,1719524,2024-08-30,HAG: Thông báo về việc giữ nguyên diện cảnh báo đối với cổ phiếu,https://api.hsx.vn/n/api/v1/1/news/1719524,WARNING
+HAG,HOSE,1711870,2024-07-31,HAG: Biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1711870,WARNING
+HAG,HOSE,1695711,2024-05-02,HAG: Giải trình biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1695711,WARNING
+HAG,HOSE,1612485,2024-01-31,HAG: Giải trình và báo cáo tình hình khắc phục tình trạng chứng khoán bị cảnh báo định kỳ Q4/2023,https://api.hsx.vn/n/api/v1/1/news/1612485,WARNING
+HAG,HOSE,1597727,2023-10-30,HAG: Biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1597727,WARNING
+HAG,HOSE,1578140,2023-07-31,HAG: Giải trình biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1578140,WARNING
+HAG,HOSE,1568678,2023-05-04,HAG: Biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1568678,WARNING
+HAG,HOSE,1553857,2023-02-01,HAG: Biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1553857,WARNING
+HAG,HOSE,1536161,2022-10-13,HAG: Giải trình biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1536161,WARNING
+HAG,HOSE,1537549,2022-10-07,HAG: Quyết định về việc chuyển cổ phiếu từ diện kiểm soát sang diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1537549,CONTROL
+HAG,HOSE,1540966,2022-10-07,HAG: Thông báo về việc chuyển cổ phiếu từ diện kiểm soát sang diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1540966,CONTROL
+HAG,HOSE,1530792,2022-08-01,HAG: Giải trình và phương án khắc phục tình trạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1530792,CONTROL
+HAG,HOSE,1478084,2021-09-06,HAG: Tiếp tục duy trì diện kiểm soát đối với cổ phiếu HAG,https://api.hsx.vn/n/api/v1/1/news/1478084,CONTROL
+HAG,HOSE,1460243,2021-04-28,HAG: Thông báo về việc cổ phiếu được giao dịch toàn thời gian trở lại dưới dạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1460243,CONTROL
+HAG,HOSE,1458655,2021-04-20,HAG: Quyết định về việc chuyển cổ phiếu từ diện cảnh báo sang điện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1458655,CONTROL
+HAG,HOSE,1458959,2021-04-20,HAG: Thông báo về việc chuyển cổ phiếu từ diện cảnh báo sang điện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1458959,CONTROL
+HAG,HOSE,1194599,2020-09-03,HAG: Tiếp tục duy trì diện cảnh báo đối với cổ phiếu HAG,https://api.hsx.vn/n/api/v1/1/news/1194599,WARNING
+HAG,HOSE,1184752,2020-04-17,HAG: Tiếp tục duy trì diện cảnh báo đối với cổ phiếu HAG,https://api.hsx.vn/n/api/v1/1/news/1184752,WARNING
+HAG,HOSE,1134733,2019-09-11,HAG: Tiếp tục duy trì diện cảnh báo đối với cổ phiếu HAG,https://api.hsx.vn/n/api/v1/1/news/1134733,WARNING
+HAG,HOSE,1118200,2019-04-09,HAG: Tiếp tục duy trì diện cảnh báo đối với cổ phiếu HAG,https://api.hsx.vn/n/api/v1/1/news/1118200,WARNING
+HAG,HOSE,1096927,2018-10-11,HAG: Nghị quyết HĐQT về việc hủy niêm yết chứng chỉ lưu ký toàn cầu,https://api.hsx.vn/n/api/v1/1/news/1096927,DELISTING
+HAG,HOSE,1100206,2018-09-05,HAG: Tiếp tục duy trì diện cảnh báo đối với cổ phiếu HAG,https://api.hsx.vn/n/api/v1/1/news/1100206,WARNING
+HAG,HOSE,1082380,2018-04-26,HAG: Quyết định đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1082380,WARNING
+HAG,HOSE,1085294,2018-04-26,HAG: Thông báo đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1085294,WARNING
+HAG,HOSE,1057526,2017-05-08,HAG: Quyết định đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1057526,WARNING
+HAG,HOSE,1057343,2017-05-08,HAG: Thông báo về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1057343,WARNING
+HBC,HOSE,1721285,2024-08-09,HBC: Quyết định về việc hủy niêm yết cổ phiếu,https://api.hsx.vn/n/api/v1/1/news/1721285,DELISTING
+HBC,HOSE,1721286,2024-08-09,HBC: Thông báo về việc hủy niêm yết cổ phiếu,https://api.hsx.vn/n/api/v1/1/news/1721286,DELISTING
+HBC,HOSE,1711907,2024-08-06,HBC: Giải trình biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo và kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1711907,CONTROL
+HBC,HOSE,1721274,2024-07-26,HBC: Thông báo về việc hủy niêm yết bắt buộc,https://api.hsx.vn/n/api/v1/1/news/1721274,DELISTING
+HBC,HOSE,1616976,2024-02-02,HBC: Lưu ý Công ty về khả năng hủy niêm yết,https://api.hsx.vn/n/api/v1/1/news/1616976,DELISTING
+HBC,HOSE,1615593,2024-01-31,HBC: Giải trình biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo và kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1615593,CONTROL
+HBC,HOSE,1617248,2024-01-18,HBC: Quyết định về việc chuyển cổ phiếu từ diện hạn chế giao dịch sang diện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1617248,RESTRICTED_TRADING
+HBC,HOSE,1578772,2023-07-31,HBC: Giải trình biện pháp và lộ trình khắc phục tình trạng chứng khoán bị kiểm soát đặc biệt,https://api.hsx.vn/n/api/v1/1/news/1578772,CONTROL
+HBC,HOSE,1575893,2023-07-07,HBC: Quyết định về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1575893,WARNING
+HBC,HOSE,1570864,2023-05-24,HBC: Giải trình khắc phục tình trạng cổ phiếu vào diện hạn chế giao dịch,https://api.hsx.vn/n/api/v1/1/news/1570864,RESTRICTED_TRADING
+HBC,HOSE,1566971,2023-05-17,HBC: Quyết định về việc chuyển cổ phiếu từ diện kiểm soát sang diện hạn chế giao dịch,https://api.hsx.vn/n/api/v1/1/news/1566971,RESTRICTED_TRADING
+HBC,HOSE,1571644,2023-05-17,HBC: Thông báo về việc chuyển cổ phiếu từ diện kiểm soát sang diện hạn chế giao dịch,https://api.hsx.vn/n/api/v1/1/news/1571644,RESTRICTED_TRADING
+HBC,HOSE,1567364,2023-05-11,HBC: Giải trình khắc phục tình trạng cổ phiếu vào diện cảnh báo và kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1567364,CONTROL
+HBC,HOSE,1567249,2023-05-09,HBC: Thông báo về việc đưa cổ phiếu vào diện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1567249,CONTROL
+HBC,HOSE,1567248,2023-05-09,HBC: Quyết định về việc chuyển cổ phiếu từ diện cảnh báo sang diện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1567248,CONTROL
+HBC,HOSE,1573890,2023-05-04,HBC: Giải trình biện pháp khắc phục tình trạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1573890,CONTROL
+HBC,HOSE,1565600,2023-04-19,HBC: Quyết định đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1565600,WARNING
+HBC,HOSE,1558606,2023-04-11,HBC: Thông báo về việc đưa cổ phiếu vào diện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1558606,CONTROL
+HBC,HOSE,1559214,2023-04-11,HBC: Quyết định về việc đưa cổ phiếu vào diện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1559214,CONTROL
+HCT,HNX,634939,2026-09-16,Báo cáo biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=634939,WARNING
+HCT,HNX,630671,2026-08-14,"Quyết định về việc duy trì diện bị cảnh báo, đưa vào diện bị kiểm soát và Thông báo tình trạng chứng khoán của cổ phiếu HCT",https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=630671,CONTROL
+HCT,HNX,629902,2026-08-07,HCT - Báo cáo biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo theo quyết định 996,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=629902,WARNING
+HCT,HNX,626517,2026-07-27,Quyết định về việc duy trì diện bị cảnh báo và Thông báo về tình trạng chứng khoán của cổ phiếu HCT,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=626517,WARNING
+HCT,HNX,622412,2026-07-01,HCT - Báo cáo biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo theo quyết định 652,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=622412,WARNING
+HCT,HNX,616681,2026-05-26,Quyết định về việc duy trì diện bị cảnh báo và Thông báo về tình trạng chứng khoán của cổ phiếu HCT,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=616681,WARNING
+HCT,HNX,604266,2026-03-27,Quyết định duy trì diện bị cảnh báo; Thông báo tình trạng chứng khoán,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=604266,WARNING
+HCT,HNX,550013,2025-03-10,Quyết định duy trì diện bị cảnh báo và Thông báo tình trạng chứng khoán,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=550013,WARNING
+HCT,HNX,511006,2024-04-09,HCT - Báo cáo biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo theo quyết định 142/QĐ-SGDHN,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=511006,WARNING
+HCT,HNX,506587,2024-03-21,"Quyết định đưa vào diện bị cảnh báo, Thông báo tình trạng chứng khoán",https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=506587,WARNING
+HDG,HNX,453006,2023-01-05,"Ngày 09/01/2023, ngày hủy niêm yết cổ phiếu của CTCP Tập đoàn Hà Đô",https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=453006,DELISTING
+HHP,HNX,374106,2021-02-04,"Ngày 19/02/2021, ngày hủy niêm yết cổ phiếu của CTCP Giấy Hoàng Hà Hải Phòng",https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=374106,DELISTING
+HHP,HNX,295497,2018-09-19,Đưa cổ phiếu HHP vào diện bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=295497,WARNING
+HHV,HOSE,1494273,2021-12-30,HHV: Thông báo hủy đăng ký giao dịch trên sàn UPCOM tại HNX,https://api.hsx.vn/n/api/v1/1/news/1494273,DELISTING
+HKB,HNX,392434,2021-06-24,"Ngày 20/07/2021, ngày hủy niêm yết cổ phiếu của CTCP Nông nghiệp và Thực phẩm Hà Nội-Kinh Bắc",https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=392434,DELISTING
+HKB,HNX,390964,2021-06-09,Thông báo về việc cổ phiếu HKB của Công ty cổ phần Nông nghiệp và Thực phẩm Hà Nội - Kinh Bắc có khả năng bị hủy bỏ niêm yết,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=390964,DELISTING
+HKB,HNX,367884,2020-11-19,Giải trình nguyên nhân và khắc phục tình trạng chứng khoán bị tạm dừng giao dịch,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=367884,SUSPENSION
+HKB,HNX,367611,2020-11-16,Thông báo về việc tạm ngừng giao dịch cổ phiếu,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=367611,SUSPENSION
+HKB,HNX,358301,2020-07-23,Thông báo đưa chứng khoán vào diện bị kiểm soát,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=358301,CONTROL
+HKB,HNX,350972,2020-05-20,Thông báo về việc bổ sung lý do đưa cổ phiếu vào diện bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=350972,WARNING
+HKB,HNX,312858,2019-04-12,Thông báo dỡ bỏ hạn chế giao dịch,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=312858,RESTRICTED_TRADING
+HKB,HNX,311249,2019-04-03,Thông báo đưa cổ phiếu vào diện bị kiểm soát,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=311249,CONTROL
+HKB,HNX,279157,2018-04-09,Thông báo bổ sung lý do đưa chứng khoán vào diện bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=279157,WARNING
+HKB,HNX,256343,2017-06-21,Đưa cổ phiếu vào diện bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=256343,WARNING
+HKB,UPCOM,617340,2026-05-28,Quyết định về việc đưa vào diện cảnh báo và Thông báo về trạng thái chứng khoán của cổ phiếu HKB trên hệ thống giao dịch UPCoM,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=617340,WARNING
+HKB,UPCOM,605739,2026-04-02,"Quyết định duy trì diện hạn chế giao dịch, Thông báo về trạng thái chứng khoán của cổ phiếu HKB của CTCP Nông nghiệp và Thực phẩm Hà Nội – Kinh Bắc",https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=605739,RESTRICTED_TRADING
+HKB,UPCOM,554180,2025-04-01,Quyết định duy trì diện hạn chế giao dịch và Thông báo về trạng thái chứng khoán của cổ phiếu HKB trên HTGD Upcom,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=554180,RESTRICTED_TRADING
+HKB,UPCOM,509774,2024-04-04,Quyết định về việc duy trì diện hạn chế giao dịch và Thông báo về trạng thái chứng khoán,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=509774,RESTRICTED_TRADING
+HKB,UPCOM,467105,2023-04-13,Giải trình về việc duy trì diện hạn chế giao dịch,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=467105,RESTRICTED_TRADING
+HKB,UPCOM,465392,2023-04-05,Quyết định về việc duy trì diện hạn chế giao dịch,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=465392,RESTRICTED_TRADING
+HKB,UPCOM,427848,2022-05-01,Thông báo duy trì diện bị hạn chế giao dịch trên hệ thống giao dịch UPCoM,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=427848,RESTRICTED_TRADING
+HKB,UPCOM,406867,2021-11-12,Thông báo bổ sung lý do hạn chế giao dịch trên hệ thống giao dịch UPCoM,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=406867,RESTRICTED_TRADING
+HKB,UPCOM,60012471,2021-07-27,Thông báo về việc hạn chế giao dịch trên hệ thống giao dịch UPCoM đối với cổ phiếu của CTCP Nông nghiệp và Thực phẩm Hà Nội - Kinh Bắc (HKB),https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=60012471,RESTRICTED_TRADING
+HKB,UPCOM,396697,2021-07-27,Thông báo về việc hạn chế giao dịch trên hệ thống giao dịch UPCoM,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=396697,RESTRICTED_TRADING
+HNG,HOSE,1712025,2024-08-09,HNG: Thông báo về việc hủy niêm yết cổ phiếu,https://api.hsx.vn/n/api/v1/1/news/1712025,DELISTING
+HNG,HOSE,1712026,2024-08-09,HNG: Quyết định hủy niêm yết cổ phiếu,https://api.hsx.vn/n/api/v1/1/news/1712026,DELISTING
+HNG,HOSE,1717164,2024-08-01,HNG: Giải trình biện pháp và lộ trình khắc phục tình trạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1717164,CONTROL
+HNG,HOSE,1721314,2024-07-26,HNG: Thông báo về việc hủy niêm yết bắt buộc,https://api.hsx.vn/n/api/v1/1/news/1721314,DELISTING
+HNG,HOSE,1696668,2024-05-07,HNG: Trình bày biện pháp và lộ trình khắc phục lỗ và tình trạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1696668,CONTROL
+HNG,HOSE,1609456,2024-02-02,HNG: Công văn về việc HNG có khả năng hủy bỏ niêm yết bắt buộc,https://api.hsx.vn/n/api/v1/1/news/1609456,DELISTING
+HNG,HOSE,1616234,2024-01-30,HNG: Giải trình biện pháp và lộ trình khắc phục tình trạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1616234,CONTROL
+HNG,HOSE,1600242,2023-10-30,HNG: Giải trình biện pháp và lộ trình khắc phục tình trạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1600242,CONTROL
+HNG,HOSE,1576636,2023-07-28,HNG: Giải trình biện pháp và lộ trình khắc phục tình trạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1576636,CONTROL
+HNG,HOSE,1569926,2023-04-20,HNG: Giải trình biện pháp và lộ trình khắc phục tình trạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1569926,CONTROL
+HNG,HOSE,1565545,2023-04-06,HNG: Quyết định chuyển cổ phiếu từ diện cảnh báo sang diện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1565545,CONTROL
+HNG,HOSE,1553270,2023-01-31,HNG: Giải trình biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1553270,WARNING
+HNG,HOSE,1538959,2022-10-27,HNG: Giải trình biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1538959,WARNING
+HNG,HOSE,1535518,2022-09-06,HNG: Thông báo về việc giữ nguyên diện cảnh báo đối với cổ phiếu,https://api.hsx.vn/n/api/v1/1/news/1535518,WARNING
+HNG,HOSE,1532764,2022-08-02,HNG: Giải trình về việc đưa ra biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1532764,WARNING
+HNG,HOSE,1522011,2022-06-16,HNG: Quyết định về việc giữ nguyên diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1522011,WARNING
+HNG,HOSE,1522010,2022-06-16,HNG: Thông báo về việc giữ nguyên diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1522010,WARNING
+HNG,HOSE,1512177,2022-04-27,HNG: Giải trình biện pháp và lộ trình khắc phục tình trạng chứng khoán đưa vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1512177,WARNING
+HNG,HOSE,1518366,2022-04-13,HNG: Tiếp tục duy trì diện cảnh báo đối với cổ phiếu HNG,https://api.hsx.vn/n/api/v1/1/news/1518366,WARNING
+HNG,HOSE,1478162,2021-09-09,HNG: Tiếp tục duy trì diện cảnh báo đối với cổ phiếu HNG,https://api.hsx.vn/n/api/v1/1/news/1478162,WARNING
+HNG,HOSE,1459920,2021-04-05,HNG: Tiếp tục duy trì diện cảnh báo đối với cổ phiếu HNG,https://api.hsx.vn/n/api/v1/1/news/1459920,WARNING
+HNG,HOSE,1200634,2020-09-04,HNG: Thông báo về việc chuyển cổ phiếu từ diện kiểm soát sang điện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1200634,CONTROL
+HNG,HOSE,1194144,2020-09-04,HNG: Quyết định chuyển cổ phiếu từ diện kiểm soát sang điện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1194144,CONTROL
+HNG,HOSE,1179773,2020-04-23,HNG: Thông báo về việc cổ phiếu được giao dịch toàn thời gian trở lại dưới dạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1179773,CONTROL
+HNG,HOSE,1181550,2020-04-17,HNG: Thông báo về việc đưa cổ phiếu vào diện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1181550,CONTROL
+HNG,HOSE,1181549,2020-04-17,HNG: Quyết định đưa cổ phiếu vào diện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1181549,CONTROL
+HNG,HOSE,1134609,2019-09-11,HNG: Tiếp tục duy trì diện cảnh báo đối với cổ phiếu HNG,https://api.hsx.vn/n/api/v1/1/news/1134609,WARNING
+HNG,HOSE,1118083,2019-04-09,HNG: Giải trình nguyên nhân chứng khoán bị đưa vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1118083,WARNING
+HNG,HOSE,1113145,2019-04-03,HNG: Quyết định về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1113145,WARNING
+HNG,HOSE,1113144,2019-04-03,HNG: Thông báo về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1113144,WARNING
+HNG,HOSE,1057525,2017-05-08,HNG: Quyết định đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1057525,WARNING
+HNG,HOSE,1063248,2017-05-08,HNG: Thông báo về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1063248,WARNING
+HNM,HNX,350723,2020-05-19,"Ngày 12/06/2020, ngày hủy niêm yết cổ phiếu của CTCP Sữa Hà Nội",https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=350723,DELISTING
+HNM,HNX,347911,2020-04-27,Báo cáo giải trình tình trạng bị hủy niêm yết,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=347911,DELISTING
+HNM,HNX,329398,2019-10-04,Thông báo tạm ngừng giao dịch cổ phiếu,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=329398,SUSPENSION
+HNM,HNX,299494,2018-11-20,Thông báo đưa cổ phiếu vào diện bị kiểm soát,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=299494,CONTROL
+HNM,HNX,295588,2018-09-20,Thông báo bổ sung lý do đưa cổ phiếu vào diện bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=295588,WARNING
+HNM,HNX,284714,2018-05-16,Báo cáo giải trình tình trạng bị hủy niêm yết,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=284714,DELISTING
+HNM,HNX,258885,2017-07-24,Thông báo tạm ngừng giao dịch,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=258885,SUSPENSION
+HNM,HNX,256014,2017-06-16,Giải trình về nguyên nhân chứng khoán bị đưa vào diện kiểm soát,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=256014,CONTROL
+HNM,HNX,255275,2017-06-06,Đưa chứng khoán vào diện bị kiểm soát và hạn chế giao dịch,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=255275,RESTRICTED_TRADING
+HNM,HNX,250615,2017-04-20,Đưa cổ phiếu vào diện bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=250615,WARNING
+HNM,UPCOM,413134,2022-01-25,Thay đổi lý do hạn chế giao dịch trên hệ thống giao dịch Upcom,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=413134,RESTRICTED_TRADING
+HNM,UPCOM,411126,2022-01-07,Thông báo về việc thay đổi lý do hạn chế giao dịch trên hệ thống giao dịch UPCoM,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=411126,RESTRICTED_TRADING
+HNM,UPCOM,410669,2021-12-31,Thông báo về việc bổ sung lý do hạn chế giao dịch trên hệ thống giao dịch UPCoM,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=410669,RESTRICTED_TRADING
+HNM,UPCOM,396415,2021-07-26,Thông báo về việc bổ sung lý do hạn chế giao dịch trên hệ thống giao dịch UPCoM đối với cổ phiếu của tổ chức đăng ký giao dịch không công bố thông tin hop Đại hội đồng cổ đông thường niên năm 2021,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=396415,RESTRICTED_TRADING
+HNM,UPCOM,389673,2021-05-28,Thông báo về việc bổ sung lý do hạn chế giao dịch trên hệ thống giao dịch UPCoM,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=389673,RESTRICTED_TRADING
+HNM,UPCOM,364814,2020-10-12,Bổ sung lý do hạn chế giao dịch trên hệ thống giao dịch UPCoM đối với cổ phiếu của tổ chức đăng ký giao dịch chậm công bố báo cáo tài chính soát xét bán niên 2020,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=364814,RESTRICTED_TRADING
+HNM,UPCOM,60008707,2020-06-18,Thông báo về việc hạn chế giao dịch trên hệ thống giao dịch UPCoM đối với cổ phiếu của CTCP Sữa Hà Nội (HNM),https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=60008707,RESTRICTED_TRADING
+HOM,HNX,608359,2026-04-13,Báo cáo biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=608359,WARNING
+HOM,HNX,604267,2026-03-27,Quyết định chuyển từ diện bị kiểm soát sang diện bị cảnh báo; Thông báo tình trạng chứng khoán,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=604267,CONTROL
+HOM,HNX,555645,2025-04-04,"V/v báo cáo biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo, chứng khoán bị kiểm soát",https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=555645,CONTROL
+HOM,HNX,553275,2025-03-28,Quyết định duy trì diện bị cảnh báo; Quyết định đưa vào diện bị kiểm soát; Thông báo tình trạng chứng khoán,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=553275,CONTROL
+HOM,HNX,552907,2025-03-26,Báo cáo biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo trong năm 2025,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=552907,WARNING
+HOM,HNX,529583,2024-08-19,HOM_Báo cáo biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=529583,WARNING
+HOM,HNX,512343,2024-04-17,HOM- báo cáo biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=512343,WARNING
+HOM,HNX,508045,2024-03-29,"Quyết định đưa vào diện bị cảnh báo, Thông báo trạng thái chứng khoán của cổ phiếu",https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=508045,WARNING
+HT1,HNX,434416,2022-06-30,"Ngày 04/07/2022, ngày hủy niêm yết cổ phiếu của CTCP Tập đoàn Sông Hồng Thủ đô",https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=434416,DELISTING
+HUT,HNX,383304,2021-04-16,Giải trình nguyên nhân và đưa ra phương án khắc phục bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=383304,WARNING
+HUT,HNX,381938,2021-04-08,Thông báo về việc đưa cổ phiếu HUT vào diện bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=381938,WARNING
+HVN,HOSE,2478472,2026-07-10,HVN: Quyết định về việc chuyển cổ phiếu từ diện kiểm soát sang diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/2478472,CONTROL
+HVN,HOSE,2449326,2026-04-01,HVN: Giải trình biến động LNST trên BCTC kiểm toán năm 2025 và lộ trình khắc phục tình trạng bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/2449326,CONTROL
+HVN,HOSE,2393886,2025-07-31,HVN: Giải trình biến động LNST quý 2/2025 và lộ trình khắc phục tình trạng bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/2393886,CONTROL
+HVN,HOSE,2372306,2025-05-05,"HVN: Giải trình biến động LNST BCTC quý 1/2025 so với cùng kỳ năm trước, biện pháp và lộ trình khắc phục tình trạng chứng khoán bị kiểm soát",https://api.hsx.vn/n/api/v1/1/news/2372306,CONTROL
+HVN,HOSE,1757316,2025-04-01,HVN: Giải trình biến động LNST năm 2024 và lộ trình khắc phục chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1757316,CONTROL
+HVN,HOSE,1747493,2025-02-03,HVN: Giải trình chênh lệch lợi nhuận sau thuế quý 4/2024 và lộ trình khắc phục tình trạng bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1747493,CONTROL
+HVN,HOSE,1731756,2024-10-31,HVN: Giải trình biến động LNST BCTC quý 3/2024 và lộ trình khắc phục tình trạng bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1731756,CONTROL
+HVN,HOSE,1718303,2024-08-30,HVN: Giải trình biến động LNST BCTC soát xét bán niên năm 2024 và lộ trình khắc phục tình trạng bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1718303,CONTROL
+HVN,HOSE,1713010,2024-08-01,HVN: Giải trình chênh lệch LNST Q2/2024 so với cùng kỳ năm trước và lộ trình khắc phục tình trạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1713010,CONTROL
+HVN,HOSE,1698976,2024-05-02,HVN: Giải trình chênh lệch lợi nhuận sau thuế quý 1/2024 và lộ trình khắc phục tình trạng bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1698976,CONTROL
+HVN,HOSE,1696102,2024-03-29,HVN: Giải trình chênh lệch LNST năm 2023 so với năm trước và lộ trình khắc phục tình trạng cổ phiếu bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1696102,CONTROL
+HVN,HOSE,1604078,2023-12-29,HVN: Giải trình biến động lợi nhuận sau thuế 6 tháng năm 2023 và lộ trình khắc phục tình trạng bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1604078,CONTROL
+HVN,HOSE,1598320,2023-12-08,HVN: Giải trình chênh lệch LNST năm 2022 kiểm toán và lộ trình khắc phục tình trạng bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1598320,CONTROL
+HVN,HOSE,1598319,2023-12-08,HVN: Giải trình biến động lợi nhuận sau thuế năm 2022 kiểm toán  và lộ trình khắc phục bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1598319,CONTROL
+HVN,HOSE,1603611,2023-11-01,HVN: Giải trình chênh lệch lợi nhuận sau thuế quý 3/2023 so với quý 3/2022 và lộ trình khắc phục tình trạng bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1603611,CONTROL
+HVN,HOSE,1575800,2023-07-05,HVN: Quyết định về việc chuyển cổ phiếu từ diện kiểm soát sang diện hạn chế giao dịch,https://api.hsx.vn/n/api/v1/1/news/1575800,RESTRICTED_TRADING
+HVN,HOSE,1575765,2023-07-05,HVN: Quyết định về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1575765,WARNING
+HVN,HOSE,1571163,2023-05-15,HVN: Giải trình biện pháp khắc phục tình trạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1571163,CONTROL
+HVN,HOSE,1573962,2023-05-05,HVN: Giải trình biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1573962,WARNING
+HVN,HOSE,1573132,2023-05-05,HVN: Quyết định về việc chuyển cổ phiếu từ diện cảnh báo sang điện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1573132,CONTROL
+HVN,HOSE,1572244,2023-05-05,HVN: Thông báo về việc chuyển cổ phiếu từ diện cảnh báo sang điện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1572244,CONTROL
+HVN,HOSE,1571668,2023-05-05,HVN: Thông báo về việc chuyển cổ phiếu từ diện cảnh báo sang diện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1571668,CONTROL
+HVN,HOSE,1573137,2023-05-05,HVN: Quyết định về việc chuyển cổ phiếu từ diện cảnh báo sang diện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1573137,CONTROL
+HVN,HOSE,1571512,2023-04-28,HVN: Giải trình chênh lệch lợi nhuận sau thuế quý 1/2023 so với quý 1/2022 và lộ trình khắc phục  tình trạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1571512,CONTROL
+HVN,HOSE,1559758,2023-04-19,HVN: Quyết định đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1559758,WARNING
+HVN,HOSE,1553507,2023-02-02,HVN: Lưu ý về khả năng hủy niêm yết,https://api.hsx.vn/n/api/v1/1/news/1553507,DELISTING
+HVN,HOSE,1552447,2023-01-19,HVN: Giải trình LNST quý 4/2022 và lộ trình khắc phục tình trạng bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1552447,CONTROL
+HVN,HOSE,1538095,2022-11-03,HVN: Giải trình biện pháp và lộ trình khắc phục tình trạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1538095,CONTROL
+HVN,HOSE,1528607,2022-09-07,HVN: Lưu ý Công ty về khả năng hủy niêm yết,https://api.hsx.vn/n/api/v1/1/news/1528607,DELISTING
+HVN,HOSE,1532555,2022-09-07,HVN: Thông báo về việc giữ nguyên diện kiểm soát đối với cổ phiếu,https://api.hsx.vn/n/api/v1/1/news/1532555,CONTROL
+HVN,HOSE,1532701,2022-08-04,HVN: Giải trình biện pháp và lộ trình khắc phục tình trạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1532701,CONTROL
+HVN,HOSE,1519634,2022-06-13,HVN: Giải trình biện pháp và lộ trình khắc phục tình trạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1519634,CONTROL
+HVN,HOSE,1522205,2022-06-02,HVN: Quyết định về việc giữ nguyên diện kiểm soát đối với cổ phiếu,https://api.hsx.vn/n/api/v1/1/news/1522205,CONTROL
+HVN,HOSE,1520948,2022-06-02,HVN: Thông báo về việc giữ nguyên diện kiểm soát đối với cổ phiếu,https://api.hsx.vn/n/api/v1/1/news/1520948,CONTROL
+HVN,HOSE,1481718,2021-11-05,HVN: Thông báo về việc cổ phiếu được giao dịch toàn thời gian trở lại dưới dạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1481718,CONTROL
+HVN,HOSE,1482203,2021-10-27,HVN: Quyết định về việc chuyển cổ phiếu từ diện cảnh báo sang diện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1482203,CONTROL
+HVN,HOSE,1483092,2021-10-27,HVN: Thông báo về việc chuyển cổ phiếu từ diện cảnh báo sang diện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1483092,CONTROL
+HVN,HOSE,1456632,2021-04-09,HVN: Thông báo về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1456632,WARNING
+HVN,HOSE,1461258,2021-04-09,HVN: Quyết định về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1461258,WARNING
+HVX,HOSE,2436968,2026-02-03,HVX: Quyết định về việc hủy niêm yết cổ phiếu,https://api.hsx.vn/n/api/v1/1/news/2436968,DELISTING
+HVX,HOSE,2436967,2026-02-03,HVX: Thông báo về việc hủy niêm yết đối với cổ phiếu,https://api.hsx.vn/n/api/v1/1/news/2436967,DELISTING
+HVX,HOSE,2433831,2026-01-27,HVX: Công văn về việc hủy niêm yết bắt buộc cổ phiếu HVX,https://api.hsx.vn/n/api/v1/1/news/2433831,DELISTING
+HVX,HOSE,2432778,2026-01-22,HVX: Lưu ý công ty về khả năng hủy niêm yết,https://api.hsx.vn/n/api/v1/1/news/2432778,DELISTING
+HVX,HOSE,2432244,2026-01-20,HVX: Giải trình biện pháp và lộ trình khắc phục cổ phiếu bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/2432244,WARNING
+HVX,HOSE,2411937,2025-10-20,HVX: Giải trình biện pháp và lộ trình khắc phục cổ phiếu bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/2411937,WARNING
+HVX,HOSE,2389806,2025-07-21,HVX: Giải trình các biện pháp và lộ trình khắc phục chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/2389806,WARNING
+HVX,HOSE,2274375,2025-04-18,HVX: Biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/2274375,WARNING
+HVX,HOSE,1755372,2025-03-26,HVX: Giải trình các biện pháp khắc phục tình trạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1755372,CONTROL
+HVX,HOSE,1760517,2025-03-13,HVX: Quyết định về việc đưa cổ phiếu vào diện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1760517,CONTROL
+HVX,HOSE,1721697,2024-08-14,HVX: Thông báo về việc giữ nguyên diện cảnh báo đối với cổ phiếu,https://api.hsx.vn/n/api/v1/1/news/1721697,WARNING
+HVX,HOSE,1684588,2024-03-15,HVX: Quyết định về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1684588,WARNING
+ICF,UPCOM,396406,2021-07-26,Thông báo về việc hạn chế giao dịch trên hệ thống giao dịch UPCoM,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=396406,RESTRICTED_TRADING
+ICF,UPCOM,395653,2021-07-21,Thông báo về việc tạm dừng giao dịch trên hệ thống giao dịch UPCoM đối với cổ phiếu của các tổ chức đăng ký giao dịch không công bố thông tin họp ĐHĐCĐ thường niên năm 2021,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=395653,SUSPENSION
+ICT,HOSE,1720907,2024-08-30,ICT: Thông báo về việc giữ nguyên diện cảnh báo đối với cổ phiếu,https://api.hsx.vn/n/api/v1/1/news/1720907,WARNING
+ICT,HOSE,1691129,2024-04-02,ICT: Quyết định về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1691129,WARNING
+ICT,HOSE,1688689,2024-04-02,ICT: Thông báo về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1688689,WARNING
+KPF,HOSE,2382350,2025-06-20,KPF: Quyết định về việc hủy niêm yết đối với cổ phiếu,https://api.hsx.vn/n/api/v1/1/news/2382350,DELISTING
+KPF,HOSE,2382415,2025-06-20,KPF: Thông báo về việc hủy niêm yết đối với cổ phiếu,https://api.hsx.vn/n/api/v1/1/news/2382415,DELISTING
+KPF,HOSE,2380847,2025-06-13,KPF: Công văn hủy bỏ niêm yết bắt buộc,https://api.hsx.vn/n/api/v1/1/news/2380847,DELISTING
+KPF,HOSE,2373223,2025-05-09,KPF: Thông báo về việc chuyển cổ phiếu từ diện cảnh báo sang diện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/2373223,CONTROL
+KPF,HOSE,2373222,2025-05-09,KPF: Quyết định về việc chuyển cổ phiếu từ diện cảnh báo sang diện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/2373222,CONTROL
+KPF,HOSE,2273148,2025-04-26,KPF: Phương án tiếp tục khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/2273148,WARNING
+KPF,HOSE,2274539,2025-04-18,KPF: Quyết định về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/2274539,WARNING
+KPF,HOSE,1751592,2025-02-27,KPF: Giải trình về việc cổ phiếu bị đình chỉ giao dịch,https://api.hsx.vn/n/api/v1/1/news/1751592,SUSPENSION
+KPF,HOSE,1750288,2025-02-20,KPF: Quyết định về việc chuyển cổ phiếu từ diện hạn chế giao dịch sang diện đình chỉ giao dịch,https://api.hsx.vn/n/api/v1/1/news/1750288,SUSPENSION
+KPF,HOSE,1749512,2025-02-18,KPF: Cổ phiếu KPF rơi vào diện đình chỉ giao dịch,https://api.hsx.vn/n/api/v1/1/news/1749512,SUSPENSION
+KPF,HOSE,1745570,2025-01-22,KPF: Giải trình phương án khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1745570,WARNING
+KPF,HOSE,1726455,2024-10-23,KPF: Giải trình và biện pháp khắc phục tình trạng cổ phiếu bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1726455,WARNING
+KPF,HOSE,1732535,2024-10-17,KPF: Biện pháp và lộ trình khắc phục tình trạng chứng khoán bị hạn chế giao dịch,https://api.hsx.vn/n/api/v1/1/news/1732535,RESTRICTED_TRADING
+KPF,HOSE,1724786,2024-10-04,KPF: Quyết định về việc chuyển cổ phiếu từ diện kiểm soát sang diện hạn chế giao dịch,https://api.hsx.vn/n/api/v1/1/news/1724786,RESTRICTED_TRADING
+KPF,HOSE,1732016,2024-09-24,"KPF: Giải trình, biện pháp và lộ trình khắc phục tình trạng chứng khoán bị kiểm soát",https://api.hsx.vn/n/api/v1/1/news/1732016,CONTROL
+KPF,HOSE,1730558,2024-09-20,KPF: Quyết định về việc chuyển cổ phiếu từ diện cảnh báo sang diện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1730558,CONTROL
+KPF,HOSE,1727314,2024-09-18,KPF: Giải trình và biện pháp khắc phục tình trạng cổ phiếu bị đưa vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1727314,WARNING
+KPF,HOSE,1714295,2024-09-05,KPF: Quyết định về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1714295,WARNING
+KPF,HOSE,1715756,2024-07-24,KPF: Giải trình phương án khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1715756,WARNING
+KPF,HOSE,1696189,2024-04-12,KPF: Trình bày biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1696189,WARNING
+KPF,HOSE,1696021,2024-04-05,KPF: Quyết định về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1696021,WARNING
+KPF,UPCOM,623878,2026-07-10,Quyết định về việc đưa vào diện cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=623878,WARNING
+KPF,UPCOM,582379,2025-10-06,Quyết định về việc đưa vào diện hạn chế giao dịch,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=582379,RESTRICTED_TRADING
+KPF,UPCOM,60021259,2025-07-03,Quyết định đưa vào diện đình chỉ giao dịch và Thông báo trạng thái chứng khoán của cổ phiếu KPF trên hệ thống giao dịch UPCoM,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=60021259,SUSPENSION
+KVC,HNX,468494,2023-04-20,"Giải trình, báo cáo về việc chứng khoán bị kiểm soát quý 1 năm 2023",https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=468494,CONTROL
+KVC,HNX,468407,2023-04-20,"Ngày 16/05/2023, ngày hủy niêm yết cổ phiếu của CTCP Sản xuất Xuất nhập khẩu Inox Kim Vĩ",https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=468407,DELISTING
+KVC,HNX,464158,2023-03-31,"Giải trình, báo cáo về việc cổ phiếu có khả năng bị hủy bỏ niêm yết",https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=464158,DELISTING
+KVC,HNX,463583,2023-03-29,Thông báo cổ phiếu KVC của CTCP Sản xuất Xuất nhập khẩu Inox Kim Vĩ có khả năng bị hủy bỏ niêm yết,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=463583,DELISTING
+KVC,HNX,457416,2023-02-10,Thông báo Công ty cổ phần Sản xuất Xuất nhập khẩu Inox Kim Vĩ có khả năng bị hủy niêm yết,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=457416,DELISTING
+KVC,HNX,454133,2023-01-18,"Giải trình, báo cáo tình hình khắc phục tình trạng chứng khoán bị kiểm soát quý 4/2022",https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=454133,CONTROL
+KVC,HNX,446952,2022-10-20,"Giải trình, báo cáo tình hình khắc phục tình trạng chứng khoán bị kiểm soát quý 3/2022",https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=446952,CONTROL
+KVC,HNX,436648,2022-07-20,"Giải trình, báo cáo tình hình khắc phục chứng khoán bị kiểm soát Q2.2022",https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=436648,CONTROL
+KVC,HNX,426119,2022-04-22,Giải trình tình hình khắc phục chứng khoán bị kiểm soát,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=426119,CONTROL
+KVC,HNX,423361,2022-04-07,Quyết định đưa vào diện bị kiểm soát,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=423361,CONTROL
+KVC,HNX,423360,2022-04-07,Quyết định duy trì diện bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=423360,WARNING
+KVC,HNX,380469,2021-04-02,Thông báo về việc đưa cổ phiếu KVC vào diện bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=380469,WARNING
+KVC,UPCOM,625419,2026-07-21,Giải trình nguyên nhân và phương án khắc phục về việc cổ phiếu bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=625419,WARNING
+KVC,UPCOM,623847,2026-07-10,Quyết định về việc đưa vào diện cảnh báo và Thông báo về trạng thái chứng khoán,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=623847,WARNING
+L18,HNX,527062,2024-07-31,Giải trình việc khắc phục tình trạng mã chứng khoán bị cảnh báo.,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=527062,WARNING
+L18,HNX,510011,2024-04-04,Quyết định về việc đưa vào diện bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=510011,WARNING
+L35,HNX,469476,2023-04-25,"Ngày 19/05/2023, ngày hủy niêm yết cổ phiếu của Công ty Cổ phần Cơ khí lắp máy Lilama",https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=469476,DELISTING
+L35,HNX,465080,2023-04-04,Thông báo cổ phiếu L35 của CTCP Cơ khí Lắp máy Lilama có khả năng bị hủy bỏ niêm yết,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=465080,DELISTING
+L35,HNX,457413,2023-02-10,Thông báo Công ty cổ phần Cơ khí Lắp máy Lilama có khả năng bị hủy niêm yết,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=457413,DELISTING
+L35,HNX,420479,2022-03-25,Phương án khắc phục tình trạng bị kiểm soát,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=420479,CONTROL
+L35,HNX,420283,2022-03-25,Thông báo đưa vào diện bị kiểm soát đối với cổ phiếu L35 của CTCP cơ khí Lắp máy Lilama,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=420283,CONTROL
+L35,HNX,378274,2021-03-22,Thông báo đưa vào cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=378274,WARNING
+L35,UPCOM,606775,2026-04-06,Giải trình nguyên nhân cổ phiếu trong diện cảnh báo và phương án khắc phục,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=606775,WARNING
+L35,UPCOM,604894,2026-03-31,Quyết định duy trì diện cảnh báo và Thông báo trạng thái chứng khoán,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=604894,WARNING
+L35,UPCOM,553241,2025-03-28,Giải trình nguyên nhân cổ phiếu bị đưa vào diện cảnh báo và phương án khắc phục,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=553241,WARNING
+L35,UPCOM,551558,2025-03-19,Quyết định đưa vào diện cảnh báo và Thông báo trạng thái chứng khoán,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=551558,WARNING
+LAF,HOSE,1455466,2021-04-01,LAF: Tiếp tục giữ nguyên diện cảnh báo đối với cổ phiếu LAF,https://api.hsx.vn/n/api/v1/1/news/1455466,WARNING
+LAF,HOSE,1180192,2020-03-27,LAF: Tiếp tục giữ nguyên diện cảnh báo đối với cổ phiếu LAF,https://api.hsx.vn/n/api/v1/1/news/1180192,WARNING
+LAF,HOSE,1137717,2019-08-23,LAF: Thông báo về việc chuyển cổ phiếu từ diện kiểm soát sang diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1137717,CONTROL
+LAF,HOSE,1134137,2019-08-23,LAF: Quyết định chuyển cổ phiếu từ diện kiểm soát sang diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1134137,CONTROL
+LAF,HOSE,1116164,2019-04-03,LAF: Thông báo cổ phiếu được giao dịch toàn thời gian trở lại dưới dạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1116164,CONTROL
+LAF,HOSE,1119648,2019-03-28,LAF: Thông báo về việc đưa cổ phiếu vào diện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1119648,CONTROL
+LAF,HOSE,1112502,2019-03-28,LAF: Quyết định về việc đưa cổ phiếu vào diện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1112502,CONTROL
+LAF,HOSE,1096783,2018-08-15,LAF: Giữ nguyên diện bị cảnh báo đối với cổ phiếu LAF,https://api.hsx.vn/n/api/v1/1/news/1096783,WARNING
+LAF,HOSE,1085011,2018-03-27,LAF: Tiếp tục giữ nguyên diện cảnh báo đối với cổ phiếu LAF,https://api.hsx.vn/n/api/v1/1/news/1085011,WARNING
+LAF,HOSE,1071469,2017-08-17,LAF: Tiếp tục giữ nguyên diện bị cảnh báo đối với cổ phiếu LAF,https://api.hsx.vn/n/api/v1/1/news/1071469,WARNING
+LAF,HOSE,1051865,2017-03-15,LAF: Thông báo giữ nguyên diện bị cảnh báo đối với cổ phiếu LAF,https://api.hsx.vn/n/api/v1/1/news/1051865,WARNING
+LDP,HNX,626665,2026-07-27,Biện pháp và lộ trình khắc phục tình trạng chứng khoán LDP bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=626665,WARNING
+LDP,HNX,623463,2026-07-08,Quyết định duy trì cảnh báo và Thông báo về tình trạng chứng khoán,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=623463,WARNING
+LDP,HNX,611868,2026-04-29,Biện pháp và lộ trình khắc phục tình trạng chứng khoán LDP bị cảnh báo và kiểm soát,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=611868,CONTROL
+LDP,HNX,607840,2026-04-10,Quyết định đưa vào kiểm soát; Quyết định duy trì cảnh báo và Thông báo về tình trạng chứng khoán của cổ phiếu LDP,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=607840,CONTROL
+LDP,HNX,570136,2025-07-11,"Giải trình, biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo",https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=570136,WARNING
+LDP,HNX,569004,2025-07-03,Quyết định chuyển từ diện bị kiểm soát sang cảnh báo; Thông báo tình trạng chứng khoán của cổ phiếu LDP,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=569004,CONTROL
+LDP,HNX,557458,2025-04-16,"Biện pháp và lộ trình khắc phục tình trạng chứng khoán LDP bị cảnh báo, bị kiểm soát",https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=557458,CONTROL
+LDP,HNX,556089,2025-04-09,"Quyết định duy trì diện bị kiểm soát, Quyết định duy trì diện bị cảnh báo, Thông báo tình trạng chứng khoán của cổ phiếu LDP",https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=556089,CONTROL
+LDP,HNX,542268,2025-01-10,Biện pháp là lộ trình khắc phục tình trạng chứng khoán bị cảnh báo và kiểm soát,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=542268,CONTROL
+LDP,HNX,534356,2024-10-14,Biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo và bị kiểm soát,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=534356,CONTROL
+LDP,HNX,524839,2024-07-22,Biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo và kiểm soát,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=524839,CONTROL
+LDP,HNX,511599,2024-04-15,Công bố thông tin về biện pháp và lộ trình khắc phục tình trạng cổ phiếu LDP duy trì diện bị cảnh báo và đưa vào diện bị kiểm soát kể từ ngày 01/04/2024,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=511599,CONTROL
+LDP,HNX,509400,2024-04-03,Quyết định về việc đưa vào diện bị kiểm soát,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=509400,CONTROL
+LDP,HNX,509399,2024-04-03,Quyết định về việc duy trì diện bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=509399,WARNING
+LDP,HNX,463625,2023-03-29,Giải trình chứng khoán bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=463625,WARNING
+LDP,HNX,461871,2023-03-20,Quyết định đưa vào diện bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=461871,WARNING
+LDP,HNX,379789,2021-03-31,Thông báo đưa cổ phiếu LDP vào diện bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=379789,WARNING
+LDP,HNX,308640,2019-03-20,Giải trình nguyên nhân bị đưa vào cảnh báo và phương án khắc phục,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=308640,WARNING
+LDP,HNX,307746,2019-03-14,Thông báo đưa cổ phiếu LDP vào diện bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=307746,WARNING
+MCM,HOSE,1703098,2024-06-04,MCM: Thông báo ngày hủy đăng ký giao dịch,https://api.hsx.vn/n/api/v1/1/news/1703098,DELISTING
+MSN,HNX,444059,2022-09-13,"Ngày 15/09/2022, ngày hủy niêm yết cổ phiếu của Công ty Cổ phần Tập đoàn Masan",https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=444059,DELISTING
+MST,HNX,511136,2024-04-10,Công văn giải trình kế hoạch và báo cáo tình hình khắc phục tình trạng bị chứng khoán bị đưa vào diện cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=511136,WARNING
+MST,HNX,509679,2024-04-03,Đưa cổ phiếu vào diện bị cảnh báo và Thông báo trình trạng chứng khoán của cổ phiếu MST,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=509679,WARNING
+MST,HNX,468744,2023-04-21,Quyết định về việc đưa cổ phiếu vào diện bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=468744,WARNING
+NHA,HNX,370630,2021-01-07,"Ngày 13/01/2021, ngày hủy niêm yết cổ phiếu của Tổng công ty Đầu tư Phát triển Nhà và đô thị Nam Hà Nội",https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=370630,DELISTING
+OIL,UPCOM,602409,2026-03-17,Quyết định về việc duy trì diện cảnh báo và Thông báo về trạng thái chứng khoán,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=602409,WARNING
+OIL,UPCOM,550656,2025-03-13,Quyết định về việc duy trì diện cảnh báo và Thông báo về trạng thái chứng khoán,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=550656,WARNING
+OIL,UPCOM,506943,2024-03-25,Giải trình về việc cổ phiếu bị duy trì diện cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=506943,WARNING
+OIL,UPCOM,505584,2024-03-14,Quyết định về việc duy trì diện cảnh báo và Thông báo về trạng thái chứng khoán,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=505584,WARNING
+OIL,UPCOM,465471,2023-04-05,Giải trình về việc cổ phiếu bị đưa vào diện cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=465471,WARNING
+OIL,UPCOM,461987,2023-03-21,Quyết định về việc đưa vào diện cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=461987,WARNING
+PAT,UPCOM,623843,2026-07-10,Quyết định về viêc đưa vào diện cảnh báo và Thông báo về trạng thái chứng khoán của cổ phiếu trên hệ thống giao dịch UPCoM,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=623843,WARNING
+PAT,UPCOM,617341,2026-05-28,Quyết định về việc đưa vào diện hạn chế giao dịch và Thông báo về trạng thái chứng khoán,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=617341,RESTRICTED_TRADING
+PHP,HNX,441619,2022-08-18,"Ngày 31/08/2022, ngày hủy niêm yết cổ phiếu của CTCP Cảng Hải Phòng",https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=441619,DELISTING
+PHP,HNX,420638,2022-03-28,Thông báo về việc cổ phiếu PHP có khả năng bị hủy bỏ niêm yết,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=420638,DELISTING
+PHP,UPCOM,548230,2025-02-26,Quyết định về việc đưa vào diện cảnh báo và Thông báo về trạng thái chứng khoán,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=548230,WARNING
+PLP,HOSE,2508114,2026-10-26,PLP: Giải trình biện pháp và lộ trình khắc phục tình trạng chứng khoán bị hạn chế giao dịch,https://api.hsx.vn/n/api/v1/1/news/2508114,RESTRICTED_TRADING
+PLP,HOSE,2505100,2026-10-16,PLP: Quyết định về việc chuyển cổ phiếu từ diện kiểm soát sang diện hạn chế giao dịch,https://api.hsx.vn/n/api/v1/1/news/2505100,RESTRICTED_TRADING
+PLP,HOSE,2504849,2026-10-16,PLP: Giải trình biện pháp và lộ trình khắc phục tình trạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/2504849,CONTROL
+PLP,HOSE,2501949,2026-10-02,PLP: Quyết định về việc chuyển cổ phiếu từ diện cảnh báo sang diện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/2501949,CONTROL
+PLP,HOSE,2499559,2026-09-24,PLP: Giải trình biện pháp và lộ trình khắc phục tình trạng CK bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/2499559,WARNING
+PLP,HOSE,2497439,2026-09-16,PLP: Quyết định về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/2497439,WARNING
+PLP,HOSE,1576080,2023-07-31,PLP: Giải trình biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1576080,WARNING
+PLP,HOSE,1558939,2023-04-14,PLP: Giải trình chứng khoán bị đưa vào diện cảnh báo và phương án khắc phục,https://api.hsx.vn/n/api/v1/1/news/1558939,WARNING
+PLP,HOSE,1561548,2023-04-11,PLP: Quyết định đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1561548,WARNING
+PMG,HOSE,2493472,2026-09-03,PMG: Báo cáo tiến độ khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/2493472,WARNING
+PMG,HOSE,2483362,2026-07-28,PMG: Báo cáo tiến độ khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/2483362,WARNING
+PMG,HOSE,2458817,2026-04-29,PMG: Giải trình biện pháp và lộ trình khắc phục cổ phiếu bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/2458817,WARNING
+PMG,HOSE,2447737,2026-03-30,PMG: Báo cáo tiến độ khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/2447737,WARNING
+PMG,HOSE,2435796,2026-01-30,PMG: Giải trình báo cáo khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/2435796,WARNING
+PMG,HOSE,2413024,2025-10-23,PMG: Giải trình biện pháp và lộ trình khắc phục cổ phiếu bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/2413024,WARNING
+PMG,HOSE,2402419,2025-09-05,PMG: Thông báo về việc xử lý vi phạm đối với cổ phiếu (giữ nguyên diện cảnh báo),https://api.hsx.vn/n/api/v1/1/news/2402419,WARNING
+PMG,HOSE,2400496,2025-08-28,PMG: Báo cáo tiến độ khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/2400496,WARNING
+PMG,HOSE,2392954,2025-07-30,PMG: Báo cáo tiến độ khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/2392954,WARNING
+PMG,HOSE,2271402,2025-04-29,PMG: Báo cáo tiến độ khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/2271402,WARNING
+PMG,HOSE,1759701,2025-03-28,PMG: Giải trình biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1759701,WARNING
+PMG,HOSE,1745851,2025-01-23,PMG: Báo cáo tiến độ khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1745851,WARNING
+PMG,HOSE,1724723,2024-10-29,PMG: Báo cáo tiến độ khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1724723,WARNING
+PMG,HOSE,1727497,2024-10-15,PMG: Biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1727497,WARNING
+PMG,HOSE,1731169,2024-10-04,PMG: Quyết định về việc chuyển cổ phiếu từ diện kiểm soát sang diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1731169,CONTROL
+PMG,HOSE,1713983,2024-09-06,PMG: Thông báo về việc xử lý vi phạm đối với cổ phiếu (giữ nguyên diện kiểm soát),https://api.hsx.vn/n/api/v1/1/news/1713983,CONTROL
+PMG,HOSE,1719473,2024-08-29,PMG: Báo cáo tiến độ khắc phục tình trạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1719473,CONTROL
+PMG,HOSE,1720438,2024-07-30,PMG: Báo cáo tiến độ khắc phục tình trạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1720438,CONTROL
+PMG,HOSE,1689903,2024-05-02,PMG: Biện pháp và lộ trình khắc phục tình trạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1689903,CONTROL
+PMG,HOSE,1697916,2024-04-01,PMG: Báo cáo tiến độ khắc phục tình trạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1697916,CONTROL
+PMG,HOSE,1612760,2024-01-30,PMG: Báo cáo tiến độ khắc phục tình trạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1612760,CONTROL
+PMG,HOSE,1602084,2023-10-30,PMG: Báo cáo tiến độ khắc phục tình trạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1602084,CONTROL
+PMG,HOSE,1588782,2023-08-29,PMG: Báo cáo tiến độ khắc phục tình trạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1588782,CONTROL
+PMG,HOSE,1578229,2023-07-31,PMG: Báo cáo tiến độ khắc phục tình trạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1578229,CONTROL
+PMG,HOSE,1569848,2023-04-28,PMG: Báo cáo khắc phục tình trạng chứng khóan bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1569848,CONTROL
+PMG,HOSE,1573554,2023-04-28,PMG: Giải trình biện pháp và lộ trình khắc phục tình trạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1573554,CONTROL
+PMG,HOSE,1565627,2023-03-30,PMG: Báo cáo tiến độ khắc phục tình trạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1565627,CONTROL
+PMG,HOSE,1553048,2023-01-30,PMG: Báo cáo tiến độ khắc phục tình trạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1553048,CONTROL
+PMG,HOSE,1539035,2022-10-31,PMG: Biện pháp và lộ trình khắc phục tình trạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1539035,CONTROL
+PMG,HOSE,1529760,2022-08-29,PMG: Báo cáo tiến độ khắc phục tình trạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1529760,CONTROL
+PMG,HOSE,1528338,2022-08-01,PMG: Biện pháp và lộ trình khắc phục tình trạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1528338,CONTROL
+PMG,HOSE,1511004,2022-04-29,PMG: Biện pháp và lộ trình khắc phục tình trạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1511004,CONTROL
+PMG,HOSE,1510763,2022-04-22,PMG: Biện pháp và lộ trình khắc phục tình trạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1510763,CONTROL
+PMG,HOSE,1517935,2022-04-13,PMG: Thông báo về việc chuyển cổ phiếu từ diện cảnh báo sang điện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1517935,CONTROL
+PMG,HOSE,1507814,2022-04-12,PMG: Quyết định chuyển cổ phiếu từ diện cảnh báo sang diện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1507814,CONTROL
+PMG,HOSE,1509213,2022-03-31,"PMG: Giải trình nguyên nhân và phương án khắc phục lỗ, khắc phục tình trạng chứng khoán bị cảnh báo",https://api.hsx.vn/n/api/v1/1/news/1509213,WARNING
+PMG,HOSE,1480641,2021-10-20,PMG: Tiếp tục giữ nguyên diện cảnh báo đối với cổ phiếu PMG,https://api.hsx.vn/n/api/v1/1/news/1480641,WARNING
+PMG,HOSE,1458672,2021-04-16,PMG: Quyết định về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1458672,WARNING
+PMG,HOSE,1458560,2021-04-16,PMG: Thông báo về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1458560,WARNING
+POW,UPCOM,301185,2018-12-24,"Ngày 28/12/2018, ngày hủy đăng ký giao dịch cổ phiếu của Tổng công ty Điện lực Dầu khí Việt Nam- CTCP",https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=301185,DELISTING
+PPC,HOSE,1611462,2024-01-26,"PPC: Giải trình, báo cáo biện pháp khắc phục tình trạng chứng khoán bị cảnh báo quý 4/2023",https://api.hsx.vn/n/api/v1/1/news/1611462,WARNING
+PPC,HOSE,1603290,2023-10-20,PPC: Giải trình và biện pháp khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1603290,WARNING
+PPC,HOSE,1590932,2023-08-31,"PPC: Giải trình, báo cáo biện pháp và lộ trình khắc phục tình trạng chứng khoán vào diện cảnh báo",https://api.hsx.vn/n/api/v1/1/news/1590932,WARNING
+PPC,HOSE,1576626,2023-07-25,"PPC: Giải trình, báo cáo biện pháp và lộ trình khắc phục tình trạng chứng khoán vào diện cảnh báo",https://api.hsx.vn/n/api/v1/1/news/1576626,WARNING
+PPC,HOSE,1560592,2023-04-11,"PPC: Giải trình, báo cáo biện pháp và lộ trình khắc phục tình trạng chứng khoán vào diện cảnh báo",https://api.hsx.vn/n/api/v1/1/news/1560592,WARNING
+PPC,HOSE,1561833,2023-03-23,PPC: Quyết định đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1561833,WARNING
+PTD,HNX,606384,2026-04-03,Quyết định duy trì cảnh báo và Thông báo về tình trạng chứng khoán,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=606384,WARNING
+PTD,HNX,553010,2025-03-27,Quyết định đưa vào diện bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=553010,WARNING
+PVB,HNX,242808,2017-02-24,Thông báo đưa cổ phiếu PVB vào diện cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=242808,WARNING
+PVC,HNX,280338,2018-04-16,Thông báo về việc dỡ bỏ hạn chế giao dịch đối với cổ phiếu của Tổng Công ty Dung dịch khoan và Hóa phẩm Dầu khí - CTCP,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=280338,RESTRICTED_TRADING
+PVC,HNX,279962,2018-04-13,Giải trình cổ phiếu đưa vào diện bị kiểm soát và phương án khắc phục,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=279962,CONTROL
+PVC,HNX,279246,2018-04-09,Thông báo về việc đưa cổ phiếu PVC vào diện bị kiểm soát,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=279246,CONTROL
+PVC,HNX,247400,2017-03-31,Công văn giải trình nguyên nhân và phương án khắc phục lý do chứng khoán bị đưa vào diện cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=247400,WARNING
+PVC,HNX,246208,2017-03-24,V/v đưa cổ phiếu PVC vào diện bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=246208,WARNING
+QNC,HNX,363783,2020-09-21,"Ngày 29/09/2020, ngày hủy niêm yết cổ phiếu của CTCP Xi măng và Xây dựng Quảng Ninh",https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=363783,DELISTING
+QNC,HNX,295825,2018-09-26,Báo cáo giải trình và công bố thông tin liên quan đến khắc phục tình trạng chứng khoán bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=295825,WARNING
+QNC,HNX,295583,2018-09-20,Thông báo về việc bổ sung lý do đưa cổ phiếu vào diện bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=295583,WARNING
+QNC,HNX,287989,2018-06-28,Thông báo về việc dỡ bỏ hạn chế giao dịch đối với cổ phiếu của CTCP Xi măng và Xây dựng Quảng Ninh,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=287989,RESTRICTED_TRADING
+QNC,HNX,287084,2018-06-15,Thông báo đưa cổ phiếu vào diện bị kiểm soát,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=287084,CONTROL
+QNC,HNX,284487,2018-05-11,Thông báo về việc bổ sung lý do đưa cổ phiếu QNC vào diện bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=284487,WARNING
+QNC,HNX,250288,2017-04-19,Giải trình và đưa ra phương án khắc phục tình trạng chứng khoán bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=250288,WARNING
+QNC,HNX,248291,2017-04-05,Về việc đưa cổ phiếu QNC vào diện bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=248291,WARNING
+QNC,UPCOM,554454,2025-04-02,Quyết định duy trì diện cảnh báo và Thông báo về trạng thái chứng khoán,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=554454,WARNING
+QNC,UPCOM,510193,2024-04-05,Quyết định duy trì diện cảnh báo và Thông báo về trạng thái chứng khoán,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=510193,WARNING
+QNC,UPCOM,465768,2023-04-06,Quyết định về việc đưa vào diện cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=465768,WARNING
+S99,HNX,283432,2018-05-03,Giải trình nguyên nhân chứng khoán bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=283432,WARNING
+S99,HNX,281142,2018-04-19,Đưa cổ phiếu S99 vào diện bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=281142,WARNING
+SAV,HOSE,1087964,2018-03-15,SAV: Tiếp tục duy trì  diện cảnh báo đối với cổ phiếu SAV,https://api.hsx.vn/n/api/v1/1/news/1087964,WARNING
+SAV,HOSE,1049376,2017-03-29,SAV: Quyết định chuyển cổ phiếu từ diện kiểm soát sang diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1049376,CONTROL
+SAV,HOSE,1052175,2017-03-29,SAV: Thông báo về việc chuyển cổ phiếu từ diện kiểm soát sang diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1052175,CONTROL
+SGT,HOSE,1559797,2023-04-19,"SGT: Giải trình, báo cáo tình hình khắc phục tình trạng chứng khoán bị cảnh báo quý 1/2023",https://api.hsx.vn/n/api/v1/1/news/1559797,WARNING
+SGT,HOSE,1553869,2023-01-31,SGT: Giải trình phương án khắc phục tình trạng chứng khoán bị cảnh báo quý 4/2022,https://api.hsx.vn/n/api/v1/1/news/1553869,WARNING
+SGT,HOSE,1541413,2022-11-07,"SGT: Giải trình nguyên nhân, biện pháp khắc phục tình trạng chứng khoán bị cảnh báo",https://api.hsx.vn/n/api/v1/1/news/1541413,WARNING
+SGT,HOSE,1543498,2022-10-27,SGT: Quyết định đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1543498,WARNING
+SGT,HOSE,1103473,2018-08-30,SGT: Tiếp tục giữ nguyên diện cảnh báo đối với cổ phiếu SGT,https://api.hsx.vn/n/api/v1/1/news/1103473,WARNING
+SGT,HOSE,1084079,2018-04-04,SGT: Tiếp tục giữ nguyên diện cảnh báo đối với cổ phiếu SGT,https://api.hsx.vn/n/api/v1/1/news/1084079,WARNING
+SGT,HOSE,1064775,2017-08-31,SGT: Tiếp tục giữ nguyên diện cảnh báo đối với cổ phiếu SGT,https://api.hsx.vn/n/api/v1/1/news/1064775,WARNING
+SGT,HOSE,1048224,2017-04-05,SGT: Thông báo tiếp tục giữ nguyên diện cảnh báo đối với cổ phiếu SGT,https://api.hsx.vn/n/api/v1/1/news/1048224,WARNING
+SII,HOSE,1560460,2023-04-07,SII: Thông báo về việc hủy niêm yết cổ phiếu,https://api.hsx.vn/n/api/v1/1/news/1560460,DELISTING
+SII,HOSE,1564843,2023-04-07,SII: Quyết định hủy niêm yết cổ phiếu,https://api.hsx.vn/n/api/v1/1/news/1564843,DELISTING
+SII,HOSE,1562046,2023-04-07,SII: Công văn về việc hủy niêm yết bắt buộc,https://api.hsx.vn/n/api/v1/1/news/1562046,DELISTING
+SII,HOSE,1552194,2023-01-19,SII: Lưu ý Công ty về khả năng hủy niêm yết,https://api.hsx.vn/n/api/v1/1/news/1552194,DELISTING
+SII,HOSE,1552624,2023-01-17,SII: Giải trình cổ phiếu bị kiểm soát do KQKD,https://api.hsx.vn/n/api/v1/1/news/1552624,CONTROL
+SII,HOSE,1537637,2022-10-24,SII: Giải trình và đưa ra biện pháp cùng lộ trình khắc phục tình trạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1537637,CONTROL
+SII,HOSE,1535378,2022-09-08,SII: Lưu ý công ty về khả năng hủy niêm yết,https://api.hsx.vn/n/api/v1/1/news/1535378,DELISTING
+SII,HOSE,1531802,2022-07-27,SII: Biện pháp và lộ trình khắc phục tình trạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1531802,CONTROL
+SII,HOSE,1515922,2022-04-19,SII: Biện pháp và lộ trình khắc phục tình trạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1515922,CONTROL
+SII,HOSE,1511033,2022-04-15,SII: Quyết định chuyển cổ phiếu từ diện cảnh báo sang điện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1511033,CONTROL
+SII,HOSE,1517572,2022-04-15,SII: Thông báo về việc chuyển cổ phiếu từ diện cảnh báo sang điện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1517572,CONTROL
+SII,HOSE,1473368,2021-08-26,SII: Tiếp tục giữ nguyên diện cảnh báo đối với cổ phiếu SII,https://api.hsx.vn/n/api/v1/1/news/1473368,WARNING
+SII,HOSE,1460397,2021-04-06,SII: Giải trình nguyên nhân và phương án khắc phục tình trạng dẫn đến cổ phiếu bị đưa vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1460397,WARNING
+SII,HOSE,1454917,2021-04-01,SII: Quyết định về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1454917,WARNING
+SII,HOSE,1460964,2021-04-01,SII: Thông báo về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1460964,WARNING
+SJD,HOSE,1553078,2023-01-30,SJD: CBTT tình hình khắc phục việc CK bị đưa vào diện kiểm soát và giải trình BCTC Q4/2022,https://api.hsx.vn/n/api/v1/1/news/1553078,CONTROL
+SJD,HOSE,1538434,2022-10-20,SJD: Giải trình biện pháp và lộ trình khắc phục tình trạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1538434,CONTROL
+SJD,HOSE,1529321,2022-07-29,SJD: Giải trình số liệu BCTC quý 2/2022 và cổ phiếu đưa vào diện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1529321,CONTROL
+SJD,HOSE,1514987,2022-04-22,SJD: Giải trình số liệu BCTC quý 1 năm 2022 và cổ phiếu đưa vào diện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1514987,CONTROL
+SJD,HOSE,1516708,2022-04-15,SJD: Giải trình về việc bị đưa vào diện kiểm soát và phương án khắc phục,https://api.hsx.vn/n/api/v1/1/news/1516708,CONTROL
+SJD,HOSE,1511100,2022-04-13,SJD: Thông báo về việc đưa cổ phiếu vào diện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1511100,CONTROL
+SJD,HOSE,1506366,2022-04-12,SJD: Quyết định về việc đưa cổ phiếu vào diện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1506366,CONTROL
+SMC,HOSE,2448573,2026-03-31,SMC: Giải trình KQKD năm 2025 và khắc phục chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/2448573,WARNING
+SMC,HOSE,2403226,2025-09-10,SMC: Quyết định về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/2403226,WARNING
+SMC,HOSE,2396261,2025-08-11,SMC: Giải trình biện pháp và lộ trình khắc phục cổ phiếu bị cảnh báo quý 2/2025,https://api.hsx.vn/n/api/v1/1/news/2396261,WARNING
+SMC,HOSE,2377519,2025-05-29,SMC: Quyết định về việc chuyển cổ phiếu từ diện kiểm soát sang diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/2377519,CONTROL
+SMC,HOSE,2271291,2025-04-18,SMC: Giải trình và biện pháp khắc phục tình trạng cổ phiếu bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/2271291,WARNING
+SMC,HOSE,2273424,2025-04-17,SMC: Quyết định về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/2273424,WARNING
+SMC,HOSE,1748372,2025-02-07,SMC: Cổ phiếu có khả năng bị hủy niêm yết,https://api.hsx.vn/n/api/v1/1/news/1748372,DELISTING
+SMC,HOSE,1746190,2025-02-03,"SMC: Báo cáo tình hình khắc phục tình trạng chứng khoán bị cảnh báo, kiểm soát năm 2024",https://api.hsx.vn/n/api/v1/1/news/1746190,WARNING
+SMC,HOSE,1730202,2024-11-11,SMC: Báo cáo khắc phục tình trạng chứng khoán bị cảnh báo và kiểm soát Quý 3/2024,https://api.hsx.vn/n/api/v1/1/news/1730202,CONTROL
+SMC,HOSE,1717193,2024-09-05,SMC: Thông báo về việc giữ nguyên diện cảnh báo và kiểm soát đối với cổ phiếu,https://api.hsx.vn/n/api/v1/1/news/1717193,CONTROL
+SMC,HOSE,1713794,2024-07-30,SMC: Giải trình khắc phục tình trạng chứng khoán bị cảnh báo và kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1713794,CONTROL
+SMC,HOSE,1697740,2024-04-08,"SMC: Giải trình và đưa ra biện pháp, lộ trình khắc phục tình trạng cổ phiếu bị cảnh báo,kiểm soát",https://api.hsx.vn/n/api/v1/1/news/1697740,WARNING
+SMC,HOSE,1690031,2024-04-04,SMC: Quyết định về việc đưa cổ phiếu vào diện cảnh báo và kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1690031,CONTROL
+TAR,HNX,514317,2024-04-25,"Ngày 21/05/2024, Thông báo hủy niêm yết cổ phiếu của CTCP Nông nghiệp Công nghệ cao Trung An",https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=514317,DELISTING
+TAR,HNX,510595,2024-04-08,Thông báo về việc cổ phiếu TAR của Công ty cổ phần Nông nghiệp Công nghệ cao Trung An có khả năng bị hủy bỏ niêm yết,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=510595,DELISTING
+TAR,HNX,488457,2023-09-22,Thông báo về việc đưa vào diện bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=488457,WARNING
+TAR,UPCOM,607095,2026-04-07,Quyết định về việc duy trì diện hạn chế giao dịch,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=607095,RESTRICTED_TRADING
+TAR,UPCOM,560917,2025-04-29,Giải trình về việc duy trì diện hạn chế giao dịch,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=560917,RESTRICTED_TRADING
+TAR,UPCOM,555722,2025-04-08,Quyết định về việc duy trì diện hạn chế giao dịch,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=555722,RESTRICTED_TRADING
+TAR,UPCOM,520349,2024-06-13,Giải trình về việc đưa vào diện hạn chế giao dịch,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=520349,RESTRICTED_TRADING
+TAR,UPCOM,60018869,2024-05-30,Quyết định về việc đưa chứng khoán vào diện hạn chế giao dịch (TAR),https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=60018869,RESTRICTED_TRADING
+TCD,HOSE,2478116,2026-07-09,TCD: Thông báo về việc hủy niêm yết cổ phiếu,https://api.hsx.vn/n/api/v1/1/news/2478116,DELISTING
+TCD,HOSE,2478114,2026-07-09,TCD: Quyết định về việc hủy niêm yết cổ phiếu,https://api.hsx.vn/n/api/v1/1/news/2478114,DELISTING
+TCD,HOSE,2475792,2026-07-01,TCD: Công văn về việc cổ phiếu TCD có khả năng  bị hủy niêm yết bắt buộc,https://api.hsx.vn/n/api/v1/1/news/2475792,DELISTING
+TCD,HOSE,2411338,2025-10-17,TCD: Giải trình cổ phiếu bị đưa vào diện hạn chế giao dịch và biện pháp khắc phục,https://api.hsx.vn/n/api/v1/1/news/2411338,RESTRICTED_TRADING
+TCD,HOSE,2411133,2025-10-17,TCD: Quyết định về việc chuyển cổ phiếu từ diện kiểm soát sang diện hạn chế giao dịch,https://api.hsx.vn/n/api/v1/1/news/2411133,RESTRICTED_TRADING
+TCD,HOSE,2408222,2025-10-03,TCD: Giải trình cổ phiếu bị đưa vào diện đình chỉ giao dịch và biện pháp khắc phục,https://api.hsx.vn/n/api/v1/1/news/2408222,SUSPENSION
+TCD,HOSE,2408042,2025-10-02,TCD: Quyết định về việc chuyển cổ phiếu từ diện hạn chế giao dịch sang diện đình chỉ giao dịch,https://api.hsx.vn/n/api/v1/1/news/2408042,SUSPENSION
+TCD,HOSE,2407923,2025-10-02,TCD: Giải trình cổ phiếu bị đưa vào diện kiểm soát và biện pháp khắc phục,https://api.hsx.vn/n/api/v1/1/news/2407923,CONTROL
+TCD,HOSE,2407751,2025-10-01,TCD: Cổ phiếu TCD rơi vào diện đình chỉ giao dịch,https://api.hsx.vn/n/api/v1/1/news/2407751,SUSPENSION
+TCD,HOSE,2407496,2025-10-01,TCD: Thông báo về việc chuyển cổ phiếu từ diện cảnh báo sang diện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/2407496,CONTROL
+TCD,HOSE,2407495,2025-10-01,TCD: Quyết định về việc chuyển cổ phiếu từ diện cảnh báo sang diện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/2407495,CONTROL
+TCD,HOSE,2404689,2025-09-17,TCD: Giải trình cổ phiếu bị đưa vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/2404689,WARNING
+TCD,HOSE,2404348,2025-09-16,TCD: Quyết định về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/2404348,WARNING
+TCD,HOSE,2404347,2025-09-16,TCD: Thông báo về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/2404347,WARNING
+TCD,HOSE,2386868,2025-07-08,TCD: Giải trình giá cổ phiếu bị đưa vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/2386868,WARNING
+TCD,HOSE,2385576,2025-07-03,TCD: Quyết định về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/2385576,WARNING
+TCD,HOSE,2385575,2025-07-03,TCD: Thông báo về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/2385575,WARNING
+TCD,HOSE,2376653,2025-05-23,TCD: Giải trình cổ phiếu bị đưa vào diện hạn chế giao dịch và biện pháp khắc phục,https://api.hsx.vn/n/api/v1/1/news/2376653,RESTRICTED_TRADING
+TCD,HOSE,2375799,2025-05-21,TCD: Quyết định về việc chuyển cổ phiếu từ diện kiểm soát sang diện hạn chế giao dịch,https://api.hsx.vn/n/api/v1/1/news/2375799,RESTRICTED_TRADING
+TCD,HOSE,2373038,2025-05-08,TCD: Giải trình biện pháp và lộ trình khắc phục tình trạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/2373038,CONTROL
+TCD,HOSE,2372614,2025-05-07,TCD: Quyết định về việc chuyển cổ phiếu từ diện cảnh báo sang diện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/2372614,CONTROL
+TCD,HOSE,2372613,2025-05-07,TCD: Thông báo về việc chuyển cổ phiếu từ diện cảnh báo sang diện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/2372613,CONTROL
+TCD,HOSE,2270610,2025-04-21,TCD: Giải trình biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/2270610,WARNING
+TCD,HOSE,2270728,2025-04-17,TCD: Quyết định về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/2270728,WARNING
+TCD,HOSE,2270726,2025-04-17,TCD: Thông báo về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/2270726,WARNING
+TCD,UPCOM,60023083,2026-07-21,Quyết định đưa vào diện hạn chế giao dịch và Thông báo về trạng thái chứng khoán đối với cổ phiếu TCD của CTCP Tập đoàn xây dựng Tracodi,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=60023083,RESTRICTED_TRADING
+TDM,UPCOM,296566,2018-10-11,"Ngày 16/10/2018, ngày hủy đăng ký giao dịch cổ phiếu của CTCP Nước Thủ Dầu Một",https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=296566,DELISTING
+TIS,UPCOM,604846,2026-03-30,Giải trình nguyên nhân cổ phiếu bị cảnh báo và biện pháp khắc phục,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=604846,WARNING
+TIS,UPCOM,602373,2026-03-17,Quyết định duy trì diện cảnh báo và Thông báo về trạng thái chứng khoán,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=602373,WARNING
+TIS,UPCOM,555172,2025-04-03,Giải trình về việc cổ phiếu bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=555172,WARNING
+TIS,UPCOM,551701,2025-03-20,Quyết định duy trì diện cảnh báo và Thông báo về trạng thái chứng khoán,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=551701,WARNING
+TIS,UPCOM,508145,2024-03-29,Giải trình về việc cổ phiếu bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=508145,WARNING
+TIS,UPCOM,505591,2024-03-14,Quyết định về việc duy trì diện cảnh báo và Thông báo về trạng thái chứng khoán,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=505591,WARNING
+TIS,UPCOM,466550,2023-04-11,Giải trình nguyên nhân cổ phiếu bị đưa vào diện cảnh báo và biện pháp khắc phục,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=466550,WARNING
+TIS,UPCOM,463311,2023-03-28,Quyết định về việc đưa vào diện cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=463311,WARNING
+TLD,HOSE,1696435,2024-04-09,"TLD: Giải trình và biện pháp, lộ trình khắc phục tình trạng cổ phiếu bị cảnh báo",https://api.hsx.vn/n/api/v1/1/news/1696435,WARNING
+TLD,HOSE,1688731,2024-04-02,TLD: Thông báo về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1688731,WARNING
+TLD,HOSE,1691320,2024-04-02,TLD: Quyết định về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1691320,WARNING
+TLH,HOSE,2401271,2025-08-29,TLH: Thông báo về việc giữ nguyên diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/2401271,WARNING
+TLH,HOSE,2271979,2025-04-29,TLH: Giải trình phương án và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/2271979,WARNING
+TLH,HOSE,2274290,2025-04-16,TLH: Giải trình biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/2274290,WARNING
+TLH,HOSE,1763701,2025-04-04,TLH: Quyết định về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1763701,WARNING
+TLH,HOSE,1194170,2020-09-01,TLH: Tiếp tục giữ nguyên diện cảnh báo đối với cổ phiếu TLH,https://api.hsx.vn/n/api/v1/1/news/1194170,WARNING
+TLH,HOSE,1175919,2020-03-11,TLH: Thông báo về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1175919,WARNING
+TLH,HOSE,1175922,2020-03-11,TLH: Quyết định đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1175922,WARNING
+TMW,UPCOM,462895,2023-03-27,Quyết định về việc đưa vào diện cảnh báo với cổ phiếu TMW,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=462895,WARNING
+TNC,HOSE,2481999,2026-07-23,"TNC: Giải trình nguyên nhân, biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo",https://api.hsx.vn/n/api/v1/1/news/2481999,WARNING
+TNC,HOSE,2480970,2026-07-21,TNC: Quyết định về việc đưa cổ phiếu vào diện cảnh báo (Do chưa họp ĐHĐCĐTN),https://api.hsx.vn/n/api/v1/1/news/2480970,WARNING
+TNC,HOSE,2480910,2026-07-21,TNC: Thông báo về việc đưa cổ phiếu vào diện cảnh báo (Do chưa họp ĐHĐCĐTN),https://api.hsx.vn/n/api/v1/1/news/2480910,WARNING
+TPP,HNX,266527,2017-10-31,Giải trình chậm công bố thông tin về việc bị đưa vào diện bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=266527,WARNING
+TPP,HNX,266071,2017-10-27,v/v đưa cổ phiếu TPP vào diện bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=266071,WARNING
+TS4,UPCOM,584006,2025-10-21,Quyết định duy trì diện hạn chế giao dịch và Thông báo về trạng thái chứng khoán,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=584006,RESTRICTED_TRADING
+TS4,UPCOM,570024,2025-07-11,Quyết định duy trì diện hạn chế giao dịch và Thông báo về trạng thái chứng khoán,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=570024,RESTRICTED_TRADING
+TS4,UPCOM,564343,2025-05-26,Quyết định duy trì diện hạn chế giao dịch,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=564343,RESTRICTED_TRADING
+TS4,UPCOM,564342,2025-05-26,Quyết định duy trì diện đình chỉ giao dịch,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=564342,SUSPENSION
+TS4,UPCOM,534977,2024-10-21,Quyết định duy trì diện hạn chế giao dịch và Thông báo về trạng thái chứng khoán,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=534977,RESTRICTED_TRADING
+TS4,UPCOM,523285,2024-07-09,Quyết định duy trì diện hạn chế giao dịch và Thông báo về trạng thái chứng khoán,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=523285,RESTRICTED_TRADING
+TS4,UPCOM,518474,2024-05-24,Quyết định duy trì diện hạn chế giao dịch và Thông báo về trạng thái chứng khoán,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=518474,RESTRICTED_TRADING
+TS4,UPCOM,490819,2023-10-24,Quyết định về việc duy trì diện hạn chế giao dịch,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=490819,RESTRICTED_TRADING
+TS4,UPCOM,478976,2023-07-11,Quyết đinh về việc đưa vào diện cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=478976,WARNING
+TS4,UPCOM,473582,2023-05-23,Quyết định về việc duy trì diện hạn chế giao dịch,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=473582,RESTRICTED_TRADING
+TS4,UPCOM,457539,2023-02-14,Quyết định về việc đưa vào diện đình chỉ giao dịch,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=457539,SUSPENSION
+TS4,UPCOM,447219,2022-10-21,Thông báo về việc duy trì diện bị hạn chế giao dịch trên hệ thống giao dịch UPCoM,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=447219,RESTRICTED_TRADING
+TS4,UPCOM,402398,2021-09-24,Thông báo về việc hạn chế giao dịch trên hệ thống giao dịch UPCoM đối với cổ phiếu của Công ty cổ phần Thủy sản số 4 (MCK: TS4),https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=402398,RESTRICTED_TRADING
+TS4,UPCOM,60012921,2021-09-23,Thông báo về việc hạn chế giao dịch trên hệ thống giao dịch UPCoM đối với cổ phiếu của CTCP Thủy sản số 4 (MCK: TS4),https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=60012921,RESTRICTED_TRADING
+TSC,HOSE,2452448,2026-04-13,TSC: Giải trình biện pháp và lộ trình khắc phục cổ phiếu bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/2452448,WARNING
+TSC,HOSE,2449334,2026-04-01,TSC: Quyết định về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/2449334,WARNING
+TSC,HOSE,2449422,2026-04-01,TSC: Thông báo về việc xử lý vi phạm đối với cổ phiếu (đưa vào diện cảnh báo),https://api.hsx.vn/n/api/v1/1/news/2449422,WARNING
+TSC,HOSE,1745873,2025-01-23,"TSC: Báo cáo khắc phục tình trạng chứng khoán cổ phiếu bị đưa vào diện cảnh báo, kiểm soát",https://api.hsx.vn/n/api/v1/1/news/1745873,WARNING
+TSC,HOSE,1726917,2024-10-30,"TSC: Báo cáo tình hình khắc phục tình trạng chứng khoán bị đưa vào diện cảnh báo, kiểm soát",https://api.hsx.vn/n/api/v1/1/news/1726917,WARNING
+TSC,HOSE,1722346,2024-07-30,TSC: Trình bày biện pháp và lộ trình khắc phục lỗ và tình trạng chứng khoán bị cảnh báo và kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1722346,CONTROL
+TSC,HOSE,1691618,2024-04-19,"TSC: Biện pháp và lộ trình khắc phục tình trạng chứng khoán bị đưa vào diện cảnh báo, kiểm soát",https://api.hsx.vn/n/api/v1/1/news/1691618,WARNING
+TSC,HOSE,1698171,2024-04-05,TSC: Quyết định về việc đưa cổ phiếu vào diện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1698171,CONTROL
+TSC,HOSE,1696020,2024-04-05,TSC: Quyết định về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1696020,WARNING
+TSC,HOSE,1114929,2019-04-16,TSC: Thông báo về việc cổ phiếu được giao dịch toàn thời gian trở lại dưới dạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1114929,CONTROL
+TSC,HOSE,1120080,2019-04-03,TSC: Thông báo về việc chuyển cổ phiếu sang diện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1120080,CONTROL
+TSC,HOSE,1116808,2019-04-03,TSC: Quyết định về việc chuyển cổ phiếu sang diện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1116808,CONTROL
+TSC,HOSE,1098763,2018-09-05,TSC: Tiếp tục duy trì diện cảnh báo đối với cổ phiếu TSC,https://api.hsx.vn/n/api/v1/1/news/1098763,WARNING
+TSC,HOSE,1087188,2018-04-02,TSC: Giải trình nguyên nhân và phương án khắc phục tình trạng bị kiểm soát đặc biệt,https://api.hsx.vn/n/api/v1/1/news/1087188,CONTROL
+TSC,HOSE,1081412,2018-03-19,TSC: Quyết định đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1081412,WARNING
+TSC,HOSE,1081411,2018-03-19,TSC: Thông báo về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1081411,WARNING
+TTF,HOSE,2513920,2026-11-12,TTF: Giải trình chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/2513920,WARNING
+TTF,HOSE,2511854,2026-11-05,TTF: Quyết định về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/2511854,WARNING
+TTF,HOSE,2506503,2026-10-21,TTF: Lưu ý về khả năng hủy niêm yết bắt buộc,https://api.hsx.vn/n/api/v1/1/news/2506503,DELISTING
+TTF,HOSE,2505347,2026-10-19,TTF: Biện pháp và lộ trình khắc phục tình trạng CK vào diện hạn chế giao dịch,https://api.hsx.vn/n/api/v1/1/news/2505347,RESTRICTED_TRADING
+TTF,HOSE,2504536,2026-10-15,TTF: Quyết định về việc đưa cổ phiếu vào diện hạn chế giao dịch,https://api.hsx.vn/n/api/v1/1/news/2504536,RESTRICTED_TRADING
+TTF,HOSE,2501887,2026-10-02,TTF: Biện pháp và lộ trình khắc phục tình trạng CK bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/2501887,CONTROL
+TTF,HOSE,2501383,2026-10-01,TTF: Quyết định về việc đưa cổ phiếu vào diện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/2501383,CONTROL
+TTF,HOSE,2498574,2026-09-21,"TTF: Giải trình nguyên nhân và biện pháp, lộ trình khắc phục tình trạng chứng khoán cảnh báo",https://api.hsx.vn/n/api/v1/1/news/2498574,WARNING
+TTF,HOSE,2497626,2026-09-16,TTF: Quyết định về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/2497626,WARNING
+TTF,HOSE,2450932,2026-04-07,TTF: Thông báo về việc xử lý vi phạm đối với cổ phiếu (giữ nguyên diện cảnh báo),https://api.hsx.vn/n/api/v1/1/news/2450932,WARNING
+TTF,HOSE,2394373,2025-08-01,TTF: Giải trình biện pháp và lộ trình khắc phục cổ phiếu bị cảnh báo quý 2/2025,https://api.hsx.vn/n/api/v1/1/news/2394373,WARNING
+TTF,HOSE,2372243,2025-05-05,TTF: Giải trình biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo quý 1/2025,https://api.hsx.vn/n/api/v1/1/news/2372243,WARNING
+TTF,HOSE,1748041,2025-02-07,TTF: Giải trình biện pháp và lộ trình khắc phục tình trang chứng khoán bị cảnh báo quý 4/2024,https://api.hsx.vn/n/api/v1/1/news/1748041,WARNING
+TTF,HOSE,1726191,2024-10-31,"TTF: Giải trình, biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo quý 3/2024",https://api.hsx.vn/n/api/v1/1/news/1726191,WARNING
+TTF,HOSE,1712958,2024-07-31,TTF: Giải trình biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1712958,WARNING
+TTF,HOSE,1695710,2024-05-02,TTF: Giải trình biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1695710,WARNING
+TTF,HOSE,1610472,2024-01-31,TTF: Biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1610472,WARNING
+TTF,HOSE,1600204,2023-10-31,TTF: Trình bày biện pháp và lộ trình khắc phục lỗ và tình trạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1600204,CONTROL
+TTF,HOSE,1577208,2023-08-01,TTF: Giải trình biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1577208,WARNING
+TTF,HOSE,1571633,2023-05-05,TTF: Giải trình biện pháp và lộ trình khắc phục tình trạng chứng khoán vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1571633,WARNING
+TTF,HOSE,1572637,2023-05-05,TTF: Giải trình biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1572637,WARNING
+TTF,HOSE,1562672,2023-04-05,TTF: Thông báo về việc tiếp tục giữ nguyên diện cảnh báo đối với cổ phiếu,https://api.hsx.vn/n/api/v1/1/news/1562672,WARNING
+TTF,HOSE,1553827,2023-01-31,TTF: Giải trình phương án khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1553827,WARNING
+TTF,HOSE,1541821,2022-10-31,TTF: Giải trình khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1541821,WARNING
+TTF,HOSE,1534596,2022-09-06,TTF: Thông báo về việc giữ nguyên diện cảnh báo đối với cổ phiếu,https://api.hsx.vn/n/api/v1/1/news/1534596,WARNING
+TTF,HOSE,1528658,2022-08-01,TTF: Giải trình và báo cáo tình hình khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1528658,WARNING
+TTF,HOSE,1510208,2022-04-29,TTF: Giải trình biện pháp và lộ trình khắc phục tình trạng chứng khoán đưa vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1510208,WARNING
+TTF,HOSE,1516784,2022-04-20,TTF: Thông báo về việc chuyển cổ phiếu từ diện kiểm soát sang diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1516784,CONTROL
+TTF,HOSE,1512788,2022-04-20,TTF: Quyết định về việc chuyển cổ phiếu từ diện kiểm soát sang diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1512788,CONTROL
+TTF,HOSE,1485275,2021-09-14,"TTF: Giữ nguyên diện kiểm soát, khả năng hủy niêm yết bắt buộc đối với cổ phiếu TTF",https://api.hsx.vn/n/api/v1/1/news/1485275,DELISTING
+TTF,HOSE,1457859,2021-04-15,TTF: Tiếp tục giữ nguyên diện kiểm soát đối với cổ phiếu TTF,https://api.hsx.vn/n/api/v1/1/news/1457859,CONTROL
+TTF,HOSE,1208239,2020-09-09,TTF: Tiếp tục giữ nguyên diện kiểm soát đối với cổ phiếu TTF,https://api.hsx.vn/n/api/v1/1/news/1208239,CONTROL
+TTF,HOSE,1203959,2020-04-23,TTF: Tiếp tục giữ nguyên diện kiểm soát đối với cổ phiếu TTF,https://api.hsx.vn/n/api/v1/1/news/1203959,CONTROL
+TTF,HOSE,1116224,2019-05-04,TTF: Thông báo về việc cổ phiếu được giao dịch toàn thời gian trở lại dưới dạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1116224,CONTROL
+TTF,HOSE,1117898,2019-04-25,TTF: Thông báo về việc chuyển cổ phiếu sang diện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1117898,CONTROL
+TTF,HOSE,1112712,2019-04-25,TTF: Quyết định về việc chuyển cổ phiếu sang diện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1112712,CONTROL
+TTF,HOSE,1098638,2018-09-05,TTF: Tiếp tục duy trì diện cảnh báo đối với cổ phiếu TTF,https://api.hsx.vn/n/api/v1/1/news/1098638,WARNING
+TTF,HOSE,1083867,2018-04-17,TTF: Thông báo chuyển cổ phiếu từ diện kiểm soát sang diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1083867,CONTROL
+TTF,HOSE,1080434,2018-04-17,TTF: Quyết định chuyển cổ phiếu từ diện kiểm soát sang diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1080434,CONTROL
+TTF,HOSE,1071485,2017-10-25,TTF: Phương án cải thiện và khắc phục việc hủy niêm yết,https://api.hsx.vn/n/api/v1/1/news/1071485,DELISTING
+TTF,HOSE,1069383,2017-09-18,TTF: Cổ phiếu TTF có khả năng bị hủy niêm yết bắt buộc,https://api.hsx.vn/n/api/v1/1/news/1069383,DELISTING
+TTF,HOSE,1049987,2017-04-17,TTF: Quyết định đưa cổ phiếu vào diện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1049987,CONTROL
+TTF,HOSE,1049983,2017-04-17,TTF: Thông báo về việc đưa cổ phiếu vào diện kiểm soát và duy trì diện kiểm soát đặc biệt,https://api.hsx.vn/n/api/v1/1/news/1049983,CONTROL
+TTF,HOSE,1054962,2017-02-07,TTF: Cổ phiếu TTF có khả năng bị hủy niêm yết bắt buộc,https://api.hsx.vn/n/api/v1/1/news/1054962,DELISTING
+TV2,HNX,317920,2019-05-16,"Ngày 28/05/2019, ngày hủy niêm yết cổ phiếu của CTCP Tư vấn Xây dựng Điện 2",https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=317920,DELISTING
+TVN,UPCOM,610651,2026-04-22,Giải trình báo cáo tình hình khắc phục tình trạng cổ phiếu bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=610651,WARNING
+TVN,UPCOM,606801,2026-04-06,Thông báo về trạng thái chứng khoán và Quyết định về việc duy trì diện cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=606801,WARNING
+TVN,UPCOM,557581,2025-04-17,Giải trình về việc cổ phiếu bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=557581,WARNING
+TVN,UPCOM,554452,2025-04-02,Quyết định duy trì diện cảnh báo và Thông báo về trạng thái chứng khoán,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=554452,WARNING
+TVN,UPCOM,508136,2024-03-29,Quyết định duy trì diện cảnh báo và Thông báo về trạng thái chứng khoán,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=508136,WARNING
+TVN,UPCOM,467598,2023-04-17,Giải trình báo cáo tình hình khắc phục tình trạng cổ phiếu bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=467598,WARNING
+TVN,UPCOM,465558,2023-04-05,Quyết định về việc đưa vào diện cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=465558,WARNING
+VAF,HOSE,2447690,2026-03-27,VAF: Thông báo về việc hủy niêm yết đối với cổ phiếu,https://api.hsx.vn/n/api/v1/1/news/2447690,DELISTING
+VAF,HOSE,2447689,2026-03-27,VAF: Quyết định về việc hủy niêm yết cổ phiếu,https://api.hsx.vn/n/api/v1/1/news/2447689,DELISTING
+VAF,HOSE,2446123,2026-03-23,VAF: Giải trình ý kiến kiểm toán ngoại trừ tại BCTC kiểm toán năm 2025 và biện pháp khắc phục tình trạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/2446123,CONTROL
+VAF,HOSE,2397799,2025-08-15,VAF: Lưu ý công ty về khả năng hủy niêm yết,https://api.hsx.vn/n/api/v1/1/news/2397799,DELISTING
+VAF,HOSE,2396928,2025-08-13,VAF: Giải trình biện pháp và lộ trình khắc phục tình trạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/2396928,CONTROL
+VAF,HOSE,1758023,2025-03-18,VAF: Biện pháp và lộ trình khắc phục tình trạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1758023,CONTROL
+VAF,HOSE,1758070,2025-03-14,VAF: Quyết định về việc chuyển cổ phiếu từ diện cảnh báo sang diện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1758070,CONTROL
+VAF,HOSE,1760721,2025-03-11,VAF: Biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1760721,WARNING
+VAF,HOSE,1724937,2024-10-22,"VAF: Giải trình, biện pháp và lộ trình khắc phục tình trạng chứng khoán bị kiểm soát",https://api.hsx.vn/n/api/v1/1/news/1724937,CONTROL
+VAF,HOSE,1718058,2024-08-06,VAF: Thông báo về việc xử lý vi phạm đối với cổ phiếu (giữ nguyên diện cảnh báo),https://api.hsx.vn/n/api/v1/1/news/1718058,WARNING
+VAF,HOSE,1717211,2024-08-01,"VAF: Trình bày biện pháp, lộ trình khắc phục tình trạng chứng khoán bị kiểm soát và ý kiến ngoại trừ trên BCTC bán niên 2024",https://api.hsx.vn/n/api/v1/1/news/1717211,CONTROL
+VAF,HOSE,1693446,2024-05-02,VAF: Giải trình biện pháp và lộ trình khắc phục tình trạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1693446,CONTROL
+VAF,HOSE,1698208,2024-03-29,VAF: Giải trình biện pháp và lộ trình khắc phục tình trạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1698208,CONTROL
+VAF,HOSE,1684454,2024-03-15,VAF: Quyết định về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1684454,WARNING
+VAF,HOSE,1530604,2022-08-05,VAF: Giải trình khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1530604,WARNING
+VAF,HOSE,1518093,2022-04-29,VAF: Giải trình biện pháp và lộ trình khắc phục tình trạng chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1518093,CONTROL
+VAF,HOSE,1514928,2022-04-14,VAF: Thông báo về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1514928,WARNING
+VAF,HOSE,1507815,2022-04-12,VAF: Quyết định về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1507815,WARNING
+VAF,UPCOM,614915,2026-05-13,Quyết định đưa vào diện cảnh báo và Thông báo trạng thái đối với cổ phiếu VAF,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=614915,WARNING
+VC2,HNX,514659,2024-04-26,Quyết định đưa vào diện bị kiểm soát và Thông báo tình trạng chứng khoán,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=514659,CONTROL
+VC2,HNX,512957,2024-04-22,Quyết định đưa vào diện bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=512957,WARNING
+VC9,HNX,609631,2026-04-20,Công văn về Lộ trình và biện pháp khắc phục cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=609631,WARNING
+VC9,HNX,605364,2026-04-01,Quyết định về việc duy trì diện bị cảnh báo và Thông báo về tình trạng chứng khoán của cổ phiếu VC9,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=605364,WARNING
+VC9,HNX,554855,2025-04-03,Quyết định về việc duy trì diện bị cảnh báo và Thông báo về tình trạng chứng khoán của cổ phiếu VC9,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=554855,WARNING
+VC9,HNX,511766,2024-04-15,Công văn về lộ trình và biện pháp khắc phục tình trạng chứng khoán bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=511766,WARNING
+VC9,HNX,507819,2024-03-29,Quyết định về việc duy trì diện bị cảnh báo và Thông báo về tình trạng chứng khoán của cổ phiếu VC9,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=507819,WARNING
+VC9,HNX,466502,2023-04-11,Duy trì diện bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=466502,WARNING
+VC9,HNX,466165,2023-04-07,Quyết định về việc duy trì diện bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=466165,WARNING
+VC9,HNX,445486,2022-10-03,Quyết định về việc duy trì diện bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=445486,WARNING
+VC9,HNX,431527,2022-06-01,"Công văn giải trình nguyên nhân, biện pháp khắc phục tình trạng chứng khoán bị cảnh báo",https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=431527,WARNING
+VC9,HNX,418092,2022-03-10,Về việc VC9 có khả năng bị hủy niêm yết,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=418092,DELISTING
+VC9,HNX,381950,2021-04-08,Thông báo về việc dỡ bỏ hạn chế giao dịch đối với cổ phiếu của CTCP Xây dựng số 9 (MCK: VC9),https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=381950,RESTRICTED_TRADING
+VC9,HNX,380150,2021-04-01,Giải trình về việc đưa cổ phiếu VC9 vào diện kiểm soát,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=380150,CONTROL
+VC9,HNX,379313,2021-03-29,Thông báo về việc đưa cổ phiếu VC9 vào diện kiểm soát,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=379313,CONTROL
+VC9,HNX,345311,2020-04-13,Giải trình nguyên nhân và phương án khắc phục chứng khoán bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=345311,WARNING
+VC9,HNX,344768,2020-04-09,Thông báo về việc đưa cổ phiếu VC9 vào diện bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=344768,WARNING
+VCA,HOSE,2471861,2026-06-18,VCA: Biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/2471861,WARNING
+VCA,HOSE,2468599,2026-06-08,VCA: Quyết định giữ nguyên diện cảnh báo đối với cổ phiếu,https://api.hsx.vn/n/api/v1/1/news/2468599,WARNING
+VCA,HOSE,2457052,2026-04-24,VCA: Giải trình nguyên nhân cổ phiếu bị đưa vào diện cảnh báo và biện pháp khắc phục,https://api.hsx.vn/n/api/v1/1/news/2457052,WARNING
+VCA,HOSE,2457005,2026-04-24,"VCA: Giải trình nguyên nhân, biện pháp khắc phục tình trạng chứng khoán bị cảnh báo",https://api.hsx.vn/n/api/v1/1/news/2457005,WARNING
+VCA,HOSE,2451315,2026-04-08,VCA: Quyết định về việc đưa cổ phiếu vào diện cảnh báo (do ngoại trừ),https://api.hsx.vn/n/api/v1/1/news/2451315,WARNING
+VCA,HOSE,2451314,2026-04-08,VCA: Quyết định về việc đưa cổ phiếu vào diện cảnh báo (do LNST chưa phân phối âm),https://api.hsx.vn/n/api/v1/1/news/2451314,WARNING
+VCA,HOSE,2414362,2025-10-29,"VCA: Giải trình nguyên nhân, biện pháp khắc phục tình trạng chứng khoán bị cảnh báo",https://api.hsx.vn/n/api/v1/1/news/2414362,WARNING
+VCA,HOSE,2411134,2025-10-17,VCA: Quyết định về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/2411134,WARNING
+VCA,HOSE,1585491,2023-07-19,VCA: Biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1585491,WARNING
+VCA,HOSE,1562244,2023-04-12,"VCA: Biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo, kết quả SXKD Quý 1 năm 2023",https://api.hsx.vn/n/api/v1/1/news/1562244,WARNING
+VCA,HOSE,1557161,2023-02-27,VCA: Biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1557161,WARNING
+VCA,HOSE,1555865,2023-02-16,VCA: Quyết định đưa vào diện cảnh báo cổ phiếu,https://api.hsx.vn/n/api/v1/1/news/1555865,WARNING
+VCA,UPCOM,373048,2021-01-29,"Ngày 23/02/2021, ngày hủy đăng ký giao dịch cổ phiếu của Công ty cổ phần Thép VICASA - VNSTEEL",https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=373048,DELISTING
+VCG,HNX,369364,2020-12-17,"Ngày 22/12/2020, ngày hủy niêm yết cổ phiếu của Tổng CTCP XNK và Xây dựng Việt Nam",https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=369364,DELISTING
+VCM,HNX,509769,2024-04-04,Quyết định về việc đưa vào diện bị kiểm soát và Thông báo về tình trạng chứng khoán của cổ phiếu VCM,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=509769,CONTROL
+VCM,HNX,465842,2023-04-06,Công bố thông tin quyết định của Sở Giao dịch Chứng khoán Hà Nội; Biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=465842,WARNING
+VCM,HNX,464140,2023-03-31,Đưa vào diện bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=464140,WARNING
+VEA,UPCOM,612257,2026-04-29,Giải trình nguyên nhân và đưa ra phương án khắc phục tình trạng cổ phiếu VEA bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=612257,WARNING
+VEA,UPCOM,607518,2026-04-08,Quyết định duy trì diện cảnh báo và Thông báo về trạng thái chứng khoán,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=607518,WARNING
+VEA,UPCOM,557607,2025-04-17,Giải trình nguyên nhân và đưa ra phương án khắc phục tình trạng cổ phiếu bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=557607,WARNING
+VEA,UPCOM,556046,2025-04-09,Quyết định duy trì diện cảnh báo và Thông báo về trạng thái chứng khoán,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=556046,WARNING
+VEA,UPCOM,513970,2024-04-24,Giải trình nguyên nhân và đưa ra phương án khắc phục tình trạng cổ phiếu bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=513970,WARNING
+VEA,UPCOM,510174,2024-04-05,Quyết định duy trì diện cảnh báo và Thông báo về trạng thái chứng khoán,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=510174,WARNING
+VEA,UPCOM,469928,2023-04-26,Giải trình nguyên nhân và đưa ra phương án khắc phục tình trạng chứng khoán bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=469928,WARNING
+VEA,UPCOM,465982,2023-04-06,Quyết định về việc đưa vào diện cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=465982,WARNING
+VFR,HNX,252747,2017-05-05,"Ngày 02/06/2017, ngày hủy niêm yết cổ phiếu của CTCP Vận tải và Thuê tàu",https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=252747,DELISTING
+VFR,HNX,248949,2017-04-11,Công văn giải trình nguyên nhân và đưa ra phương án khắc phục tình trạng bị hủy niêm yết,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=248949,DELISTING
+VFR,HNX,248316,2017-04-05,Giải trình nguyên nhân và đưa ra phương án khắc phục tình trạng bị hủy niêm yết,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=248316,DELISTING
+VGC,HNX,317550,2019-05-13,"Ngày 20/05/2019, ngày hủy niêm yết cổ phiếu của Tổng Công ty Viglacera - CTCP",https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=317550,DELISTING
+VGI,UPCOM,612267,2026-04-29,Giải trình về việc cổ phiếu VGI bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=612267,WARNING
+VGI,UPCOM,607521,2026-04-08,Quyết định duy trì diện cảnh báo và Thông báo về trạng thái chứng khoán,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=607521,WARNING
+VGI,UPCOM,557281,2025-04-15,Giải trình nguyên nhân cổ phiếu bị cảnh báo và phương án khắc phục,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=557281,WARNING
+VGI,UPCOM,555392,2025-04-04,Quyết định duy trì diện cảnh báo và Thông báo về trạng thái chứng khoán,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=555392,WARNING
+VGI,UPCOM,511799,2024-04-15,Công văn giải trình về việc duy trì diện cảnh báo của Tổng Công ty Cổ phần Đầu tư Quốc tế Viettel,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=511799,WARNING
+VGI,UPCOM,509535,2024-04-03,Quyết định về việc duy trì diện cảnh báo với cổ phiếu VGI,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=509535,WARNING
+VGI,UPCOM,469850,2023-04-26,Công văn giải trình về việc cổ phiểu bị đưa vào diện cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=469850,WARNING
+VGI,UPCOM,465696,2023-04-05,Quyết định về việc đưa vào diện cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=465696,WARNING
+VGT,UPCOM,360084,2020-08-06,Thông báo về việc hạn chế giao dịch trên hệ thống giao dịch UPCoM,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=360084,RESTRICTED_TRADING
+VGT,UPCOM,359512,2020-08-03,Thông báo về việc tạm dừng giao dịch trên hệ thống giao dịch UPCoM đối với cổ phiếu của các tổ chức đăng ký giao dịch không công bố thông tin họp Đại hội đồng cổ đông thường niên năm 2020,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=359512,SUSPENSION
+VHL,HNX,600684,2026-03-05,Giải trình về việc duy trì diện bị cảnh báo đối với cổ phiếu VHL,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=600684,WARNING
+VHL,HNX,598873,2026-02-13,Quyết định về việc duy trì diện bị cảnh báo và Thông báo về tình trạng chứng khoán của cổ phiếu VHL,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=598873,WARNING
+VHL,HNX,575701,2025-08-11,Quyết định về việc chuyển từ diện bị kiểm soát sang diện bị cảnh báo và Thông báo tình trạng chứng khoán,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=575701,CONTROL
+VHL,HNX,548253,2025-02-26,"Quyết định về việc duy trì diện cảnh báo, đưa vào diện kiểm soát và Thông báo về tình trạng chứng khoán",https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=548253,CONTROL
+VHL,HNX,502767,2024-02-26,Quyết định về việc đưa vào diện bị cảnh báo và Thông báo về tình trạng chứng khoán của cổ phiếu VHL,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=502767,WARNING
+VIT,HNX,617589,2026-05-29,Báo cáo biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=617589,WARNING
+VIT,HNX,617153,2026-05-27,Quyết định đưa vào diện bị cảnh báo và Thông báo tình trạng cổ phiếu,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=617153,WARNING
+VJC,HNX,435703,2022-07-12,"Ngày 15/07/2022, ngày hủy niêm yết cổ phiếu của Công ty Cổ phần Hàng không Vietjet",https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=435703,DELISTING
+VMC,HNX,445497,2022-10-03,Quyết định đưa vào diện bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=445497,WARNING
+VNE,HOSE,2465531,2026-05-28,VNE: Quyết định về việc hủy niêm yết cổ phiếu,https://api.hsx.vn/n/api/v1/1/news/2465531,DELISTING
+VNE,HOSE,2465530,2026-05-28,VNE: Thông báo về việc hủy niêm yết đối với cổ phiếu,https://api.hsx.vn/n/api/v1/1/news/2465530,DELISTING
+VNE,HOSE,2463462,2026-05-20,VNE: Thông báo về việc hủy niêm yết bắt buộc,https://api.hsx.vn/n/api/v1/1/news/2463462,DELISTING
+VNE,HOSE,2463267,2026-05-19,VNE: Giải trình về việc cổ phiếu bị kiểm soát do chậm nộp BCTC kiểm toán năm 2025 quá 30 ngày,https://api.hsx.vn/n/api/v1/1/news/2463267,CONTROL
+VNE,HOSE,2460409,2026-05-08,"VNE: Giải trình chậm nộp BCTC quý 1/2026 và biện pháp, lộ trình khắc phục tình trạng chứng khoán bị cảnh báo",https://api.hsx.vn/n/api/v1/1/news/2460409,WARNING
+VNE,HOSE,2460385,2026-05-07,VNE: Quyết định về việc chuyển cổ phiếu từ diện cảnh báo sang diện kiểm soát,https://api.hsx.vn/n/api/v1/1/news/2460385,CONTROL
+VNE,HOSE,2459960,2026-05-06,"VNE: Giải trình chậm công bố Báo cáo thường niên năm 2025, biện pháp và lộ trình khắc phục cổ phiếu bị cảnh báo",https://api.hsx.vn/n/api/v1/1/news/2459960,WARNING
+VNE,HOSE,2454230,2026-04-17,VNE: Quyết định về việc đưa cổ phiếu vào diện cảnh báo (chậm nộp BCTC kiểm toán 2025 qua 15 ngày,https://api.hsx.vn/n/api/v1/1/news/2454230,WARNING
+VNE,HOSE,2454229,2026-04-17,VNE: Thông báo về việc xử lý vi phạm đối với cổ phiếu (đưa vào diện cảnh báo do BCTC kiểm toán 2025 qua 15 ngày),https://api.hsx.vn/n/api/v1/1/news/2454229,WARNING
+VNE,HOSE,2402598,2025-09-05,VNE: Lưu ý công ty về khả năng hủy niêm yết,https://api.hsx.vn/n/api/v1/1/news/2402598,DELISTING
+VNE,HOSE,2272943,2025-04-21,VNE: Biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/2272943,WARNING
+VNE,HOSE,1757444,2025-04-04,VNE: Quyết định về việc chuyển cổ phiếu từ diện cảnh báo sang diện kiểm soát (Do YKKT ngoại trừ 02 năm),https://api.hsx.vn/n/api/v1/1/news/1757444,CONTROL
+VNE,HOSE,1758885,2025-04-04,VNE: Quyết định về việc đưa cổ phiếu vào diện kiểm soát (Do lỗ 02 năm),https://api.hsx.vn/n/api/v1/1/news/1758885,CONTROL
+VNE,HOSE,1758533,2025-04-04,VNE: Quyết định về việc đưa cổ phiếu vào diện cảnh báo (do lợi nhuận sau thuế chưa phân phối âm),https://api.hsx.vn/n/api/v1/1/news/1758533,WARNING
+VNE,HOSE,1759660,2025-04-04,"VNE: Giải trình biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo, kiểm soát",https://api.hsx.vn/n/api/v1/1/news/1759660,WARNING
+VNE,HOSE,1748328,2025-02-10,VNE: Công văn về việc VNE có khả năng bị hủy niêm yết,https://api.hsx.vn/n/api/v1/1/news/1748328,DELISTING
+VNE,HOSE,1735209,2024-12-20,VNE: Biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo và kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1735209,CONTROL
+VNE,HOSE,1712328,2024-09-06,VNE: Thông báo về việc xử lý vi phạm đối với cổ phiếu (giữ nguyên diện cảnh báo),https://api.hsx.vn/n/api/v1/1/news/1712328,WARNING
+VNE,HOSE,1721284,2024-08-09,VNE: Trình bày lộ trình khắc phục ý kiến ngoại trừ trong BCTC kiểm toán và chứng khoán bị kiểm soát,https://api.hsx.vn/n/api/v1/1/news/1721284,CONTROL
+VNE,HOSE,1709876,2024-07-04,VNE: Quyết định về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1709876,WARNING
+VNE,HOSE,1692550,2024-04-23,"VNE: Giải trình chậm CBTT BCTC Kiểm toán 2023 và biện pháp, lộ trình khắc phục tình trạng chứng khoán bị kiểm soát",https://api.hsx.vn/n/api/v1/1/news/1692550,CONTROL
+VNE,HOSE,1688420,2024-04-17,VNE: Quyết định về việc đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1688420,WARNING
+VNE,HOSE,1688411,2024-04-05,VNE: Quyết định về việc đưa cổ phiếu vào diện kiểm soát (chậm nộp BCTCKT 2 năm),https://api.hsx.vn/n/api/v1/1/news/1688411,CONTROL
+VNE,HOSE,1689729,2024-04-05,VNE: Thông báo về việc xử lý vi phạm đối với cổ phiếu (diện kiểm soát do chậm nộp BCTCKT 2 năm),https://api.hsx.vn/n/api/v1/1/news/1689729,CONTROL
+VNE,UPCOM,630944,2026-08-17,Mã chứng khoán VNE vào diện cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=630944,WARNING
+VNE,UPCOM,630415,2026-08-12,Công bố thông tin Giải trình nguyên nhân và phương án khắc phục tình trạng mã chứng khoán VNE bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=630415,WARNING
+VNE,UPCOM,623681,2026-07-13,Quyết định đưa vào diện cảnh báo và Thông báo trạng thái chứng khoán,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=623681,WARNING
+VNL,HOSE,1575547,2023-07-12,VNL: Báo cáo khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1575547,WARNING
+VNL,HOSE,1572688,2023-04-25,VNL: Giải trình biện pháp và lộ trình khắc phục tình trạng chứng khoán bị cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1572688,WARNING
+VNL,HOSE,1564535,2023-04-14,"VNL: Biện pháp, lộ trình khắc phục tình trạng chứng khoán bị cảnh báo và CBTT theo quy định của Sở",https://api.hsx.vn/n/api/v1/1/news/1564535,WARNING
+VNL,HOSE,1566448,2023-03-31,VNL: Quyết định đưa cổ phiếu vào diện cảnh báo,https://api.hsx.vn/n/api/v1/1/news/1566448,WARNING
+VNT,HNX,605418,2026-04-01,Giải trình và công bố thông tin về việc khắc phục tình trạng cổ phiếu bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=605418,WARNING
+VNT,HNX,603392,2026-03-24,Quyết định về việc duy trì diện bị cảnh báo và Thông báo về tình trạng chứng khoán,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=603392,WARNING
+VNT,HNX,596525,2026-02-02,Giải trình và công bố thông tin về việc khắc phuc tình trạng cổ phiếu bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=596525,WARNING
+VNT,HNX,585827,2025-10-31,Báo cáo khắc phục tình trạng cổ phiếu trong diện cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=585827,WARNING
+VNT,HNX,573751,2025-07-31,Giải trình việc khắc phục tinh trạng cổ phiếu trong diện bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=573751,WARNING
+VNT,HNX,568756,2025-07-02,Quyết định về việc chuyển từ diện bị kiểm soát sang diện bị cảnh báo và Thông báo về tình trạng chứng khoán của cổ phiếu,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=568756,CONTROL
+VNT,HNX,559347,2025-04-23,Báo cáo định kỳ khắc phục tình trạng duy trì diện bị cảnh báo và duy trì diện bị kiểm soát của cổ phiếu,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=559347,CONTROL
+VNT,HNX,554455,2025-04-02,"Quyết định về việc duy trì diện bị cảnh báo, Quyết định về việc duy trì diện bị kiểm soát, Thông báo về tình trạng chứng khoán của cổ phiếu",https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=554455,CONTROL
+VNT,HNX,545303,2025-02-04,Giải trình việc khắc phục tình trạng cổ phiếu trong diện kiểm soát,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=545303,CONTROL
+VNT,HNX,535996,2024-10-28,Giải trình và công bố thông tin về việc khắc phục cổ phiếu bị đưa vào diện kiểm soát,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=535996,CONTROL
+VNT,HNX,526446,2024-07-30,Báo cáo định kỳ về việc khắc phục tình trạng cổ phiếu bị đưa vào diện kiểm soát,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=526446,CONTROL
+VNT,HNX,512596,2024-04-19,Giải trình và công bố thông tin về việc cổ phiếu bị đưa vào diện bị kiểm soát,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=512596,CONTROL
+VNT,HNX,512594,2024-04-19,Giải trình và công bố thông tin về việc tiếp tục duy trì diện bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=512594,WARNING
+VNT,HNX,509672,2024-04-03,"Quyết định về việc duy trì diện bị cảnh báo, đưa vào diện bị kiểm soát và Thông báo về tình trạng chứng khoán của cổ phiếu VNT",https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=509672,CONTROL
+VNT,HNX,468257,2023-04-19,Giải trình và công bố thông tin việc chứng khoán bị đưa vào diện bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=468257,WARNING
+VNT,HNX,465635,2023-04-05,Quyết định đưa cổ phiếu vào diện cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=465635,WARNING
+VNT,HNX,453757,2023-01-16,"Ngày 27/01/2023, ngày hủy niêm yết cổ phiếu của CTCP Giao nhận Vận tải Ngoại thương",https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=453757,DELISTING
+VNT,HNX,453266,2023-01-10,Thông báo có khả năng bị hủy niêm yết VNT421032,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=453266,DELISTING
+VNT,HNX,380863,2021-04-05,Giải trình lý do bị đưa vào diện cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=380863,WARNING
+VNT,HNX,379346,2021-03-29,Đưa cổ phiếu VNT vào diện bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=379346,WARNING
+VTJ,HNX,607038,2026-04-07,Quyết định về việc duy trì diện bị cảnh báo và Thông báo về tình trạng chứng khoán,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=607038,WARNING
+VTJ,HNX,568759,2025-07-02,Quyết định về việc chuyển từ diện bị kiểm soát sang diện bị cảnh báo và Thông báo về tình trạng chứng khoán của cổ phiếu,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=568759,CONTROL
+VTJ,HNX,556203,2025-04-09,Giải trình v/v cổ phiếu VTJ duy trì diện kiểm soát và phương án khắc phục,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=556203,CONTROL
+VTJ,HNX,554450,2025-04-02,"Quyết định về việc duy trì diện bị cảnh báo, Quyết định về việc duy trì diện bị kiểm soát, Thông báo về tình trạng chứng khoán của cổ phiếu",https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=554450,CONTROL
+VTJ,HNX,510449,2024-04-05,"Quyết định về việc duy trì diện bị cảnh báo, kiểm soát và Thông báo về tình trạng chứng khoán của cổ phiếu VTJ",https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=510449,WARNING
+VTJ,HNX,426658,2022-04-26,Công văn giải trình việc cổ phiếu VTJ bị đưa và diện kiếm soát và phương án khắc phục,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=426658,CONTROL
+VTJ,HNX,423387,2022-04-07,Quyết định về việc duy trì diện bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=423387,WARNING
+VTJ,HNX,423385,2022-04-07,Quyết định về việc đưa vào diện bị kiểm soát,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=423385,CONTROL
+VTJ,HNX,383657,2021-04-20,Giải trình tình trạng chứng khoán bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=383657,WARNING
+VTJ,HNX,382665,2021-04-13,Thông báo đưa cổ phiếu VTJ vào diện bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=382665,WARNING
+VTJ,HNX,311431,2019-04-04,Thông báo đưa cổ phiếu VTJ vào diện bị cảnh báo,https://www.hnx.vn/ModuleArticles/ArticlesCPEtfs/PopupTinCongBoDetail?pArticlesID=311431,WARNING

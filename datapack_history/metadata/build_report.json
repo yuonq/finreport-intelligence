@@ -1,0 +1,53 @@
+{
+ "source": "Public data: annual statements from VNDirect's public finance API (VAS line items); exchange notices from HOSE/HNX.",
+ "years": [
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021
+ ],
+ "companies_kept": 279,
+ "company_years": 1644,
+ "dropped": [
+  "ABS 2016: revenue/total assets/CFO/net income missing",
+  "ACG 2016: revenue/total assets/CFO/net income missing",
+  "APH 2016: revenue/total assets/CFO/net income missing",
+  "APH 2017: revenue/total assets/CFO/net income missing",
+  "BAF 2016: revenue/total assets/CFO/net income missing",
+  "BAF 2017: revenue/total assets/CFO/net income missing",
+  "DRG 2016: revenue/total assets/CFO/net income missing",
+  "DRG 2017: revenue/total assets/CFO/net income missing",
+  "DRG 2018: revenue/total assets/CFO/net income missing",
+  "GTX 2016: revenue/total assets/CFO/net income missing",
+  "GTX 2017: revenue/total assets/CFO/net income missing",
+  "GTX 2018: revenue/total assets/CFO/net income missing",
+  "GTX 2019: revenue/total assets/CFO/net income missing",
+  "GTX 2020: revenue/total assets/CFO/net income missing",
+  "ICT 2016: revenue/total assets/CFO/net income missing",
+  "IDP 2016: revenue/total assets/CFO/net income missing",
+  "IDP 2017: revenue/total assets/CFO/net income missing",
+  "MCM 2016: revenue/total assets/CFO/net income missing",
+  "PAT 2016: revenue/total assets/CFO/net income missing",
+  "PAT 2017: revenue/total assets/CFO/net income missing",
+  "SCG 2016: revenue/total assets/CFO/net income missing",
+  "SCG 2017: revenue/total assets/CFO/net income missing",
+  "SCG 2018: revenue/total assets/CFO/net income missing",
+  "SJ1 2016: revenue/total assets/CFO/net income missing",
+  "SJ1 2017: revenue/total assets/CFO/net income missing",
+  "SJ1 2019: revenue/total assets/CFO/net income missing",
+  "SJ1 2021: revenue/total assets/CFO/net income missing",
+  "TTA 2016: revenue/total assets/CFO/net income missing",
+  "VPL 2020: revenue/total assets/CFO/net income missing",
+  "VPL 2021: revenue/total assets/CFO/net income missing"
+ ],
+ "by_year": {
+  "2016": 266,
+  "2017": 271,
+  "2018": 276,
+  "2019": 277,
+  "2020": 277,
+  "2021": 277
+ }
+}

@@ -1,0 +1,851 @@
+{
+ "registration": "docs/preregistration-round4.md",
+ "set": "all",
+ "primary_12m": {
+  "rows": 8018,
+  "positives": 1256,
+  "base_rate": 0.157,
+  "auc_all": 0.722,
+  "auc_profitable": 0.643,
+  "profitable_rows": 6713,
+  "profitable_positives": 575,
+  "critical": {
+   "tp": 1074,
+   "fp": 2990,
+   "fn": 182,
+   "flagged_share": 0.507,
+   "precision": 0.264,
+   "recall": 0.855,
+   "f1": 0.404,
+   "lift": 1.69
+  },
+  "net_loss": {
+   "tp": 681,
+   "fp": 624,
+   "fn": 575,
+   "flagged_share": 0.163,
+   "precision": 0.522,
+   "recall": 0.542,
+   "f1": 0.532,
+   "lift": 3.33
+  },
+  "f1_critical_minus_net_loss": -0.128,
+  "high_plus": {
+   "tp": 1150,
+   "fp": 4566,
+   "fn": 106,
+   "flagged_share": 0.713,
+   "precision": 0.201,
+   "recall": 0.916,
+   "f1": 0.33,
+   "lift": 1.28
+  },
+  "top_decile": {
+   "tp": 298,
+   "fp": 504,
+   "fn": 958,
+   "flagged_share": 0.1,
+   "precision": 0.372,
+   "recall": 0.237,
+   "f1": 0.29,
+   "lift": 2.37
+  },
+  "loss_or_cfo_negative": {
+   "tp": 881,
+   "fp": 2302,
+   "fn": 375,
+   "flagged_share": 0.397,
+   "precision": 0.277,
+   "recall": 0.701,
+   "f1": 0.397,
+   "lift": 1.77
+  }
+ },
+ "intervals_12m": {
+  "auc_all": [
+   0.702,
+   0.742
+  ],
+  "auc_profitable": [
+   0.614,
+   0.669
+  ],
+  "critical_precision": [
+   0.241,
+   0.288
+  ],
+  "critical_recall": [
+   0.829,
+   0.878
+  ],
+  "critical_f1": [
+   0.375,
+   0.432
+  ],
+  "net_loss_f1": [
+   0.499,
+   0.565
+  ],
+  "f1_critical_minus_net_loss": [
+   -0.156,
+   -0.101
+  ]
+ },
+ "secondary": {
+  "label_24m": {
+   "rows": 8018,
+   "positives": 1857,
+   "base_rate": 0.232,
+   "auc_all": 0.711,
+   "auc_profitable": 0.641,
+   "profitable_rows": 6713,
+   "profitable_positives": 1003,
+   "critical": {
+    "tp": 1488,
+    "fp": 2576,
+    "fn": 369,
+    "flagged_share": 0.507,
+    "precision": 0.366,
+    "recall": 0.801,
+    "f1": 0.503,
+    "lift": 1.58
+   },
+   "net_loss": {
+    "tp": 854,
+    "fp": 451,
+    "fn": 1003,
+    "flagged_share": 0.163,
+    "precision": 0.654,
+    "recall": 0.46,
+    "f1": 0.54,
+    "lift": 2.83
+   },
+   "f1_critical_minus_net_loss": -0.037,
+   "high_plus": {
+    "tp": 1652,
+    "fp": 4064,
+    "fn": 205,
+    "flagged_share": 0.713,
+    "precision": 0.289,
+    "recall": 0.89,
+    "f1": 0.436,
+    "lift": 1.25
+   },
+   "top_decile": {
+    "tp": 403,
+    "fp": 399,
+    "fn": 1454,
+    "flagged_share": 0.1,
+    "precision": 0.502,
+    "recall": 0.217,
+    "f1": 0.303,
+    "lift": 2.17
+   },
+   "loss_or_cfo_negative": {
+    "tp": 1220,
+    "fp": 1963,
+    "fn": 637,
+    "flagged_share": 0.397,
+    "precision": 0.383,
+    "recall": 0.657,
+    "f1": 0.484,
+    "lift": 1.65
+   }
+  },
+  "intervals_24m": {
+   "auc_all": [
+    0.692,
+    0.729
+   ],
+   "auc_profitable": [
+    0.616,
+    0.663
+   ],
+   "critical_precision": [
+    0.339,
+    0.392
+   ],
+   "critical_recall": [
+    0.776,
+    0.824
+   ],
+   "critical_f1": [
+    0.474,
+    0.529
+   ],
+   "net_loss_f1": [
+    0.509,
+    0.569
+   ],
+   "f1_critical_minus_net_loss": [
+    -0.064,
+    -0.011
+   ]
+  },
+  "by_year": {
+   "2018": {
+    "rows": 1229,
+    "positives": 108,
+    "base_rate": 0.088,
+    "auc_all": 0.742,
+    "auc_profitable": 0.649,
+    "profitable_rows": 1058,
+    "profitable_positives": 36,
+    "critical": {
+     "tp": 95,
+     "fp": 539,
+     "fn": 13,
+     "flagged_share": 0.516,
+     "precision": 0.15,
+     "recall": 0.88,
+     "f1": 0.256,
+     "lift": 1.71
+    },
+    "net_loss": {
+     "tp": 72,
+     "fp": 99,
+     "fn": 36,
+     "flagged_share": 0.139,
+     "precision": 0.421,
+     "recall": 0.667,
+     "f1": 0.516,
+     "lift": 4.79
+    },
+    "f1_critical_minus_net_loss": -0.26,
+    "high_plus": {
+     "tp": 104,
+     "fp": 820,
+     "fn": 4,
+     "flagged_share": 0.752,
+     "precision": 0.113,
+     "recall": 0.963,
+     "f1": 0.202,
+     "lift": 1.28
+    },
+    "top_decile": {
+     "tp": 31,
+     "fp": 92,
+     "fn": 77,
+     "flagged_share": 0.1,
+     "precision": 0.252,
+     "recall": 0.287,
+     "f1": 0.268,
+     "lift": 2.87
+    },
+    "loss_or_cfo_negative": {
+     "tp": 89,
+     "fp": 405,
+     "fn": 19,
+     "flagged_share": 0.402,
+     "precision": 0.18,
+     "recall": 0.824,
+     "f1": 0.296,
+     "lift": 2.05
+    }
+   },
+   "2019": {
+    "rows": 1211,
+    "positives": 110,
+    "base_rate": 0.091,
+    "auc_all": 0.744,
+    "auc_profitable": 0.676,
+    "profitable_rows": 1028,
+    "profitable_positives": 37,
+    "critical": {
+     "tp": 103,
+     "fp": 501,
+     "fn": 7,
+     "flagged_share": 0.499,
+     "precision": 0.171,
+     "recall": 0.936,
+     "f1": 0.289,
+     "lift": 1.88
+    },
+    "net_loss": {
+     "tp": 73,
+     "fp": 110,
+     "fn": 37,
+     "flagged_share": 0.151,
+     "precision": 0.399,
+     "recall": 0.664,
+     "f1": 0.498,
+     "lift": 4.39
+    },
+    "f1_critical_minus_net_loss": -0.209,
+    "high_plus": {
+     "tp": 107,
+     "fp": 766,
+     "fn": 3,
+     "flagged_share": 0.721,
+     "precision": 0.123,
+     "recall": 0.973,
+     "f1": 0.218,
+     "lift": 1.35
+    },
+    "top_decile": {
+     "tp": 25,
+     "fp": 96,
+     "fn": 85,
+     "flagged_share": 0.1,
+     "precision": 0.207,
+     "recall": 0.227,
+     "f1": 0.216,
+     "lift": 2.27
+    },
+    "loss_or_cfo_negative": {
+     "tp": 85,
+     "fp": 363,
+     "fn": 25,
+     "flagged_share": 0.37,
+     "precision": 0.19,
+     "recall": 0.773,
+     "f1": 0.305,
+     "lift": 2.09
+    }
+   },
+   "2020": {
+    "rows": 1186,
+    "positives": 164,
+    "base_rate": 0.138,
+    "auc_all": 0.734,
+    "auc_profitable": 0.634,
+    "profitable_rows": 989,
+    "profitable_positives": 73,
+    "critical": {
+     "tp": 132,
+     "fp": 421,
+     "fn": 32,
+     "flagged_share": 0.466,
+     "precision": 0.239,
+     "recall": 0.805,
+     "f1": 0.368,
+     "lift": 1.73
+    },
+    "net_loss": {
+     "tp": 91,
+     "fp": 106,
+     "fn": 73,
+     "flagged_share": 0.166,
+     "precision": 0.462,
+     "recall": 0.555,
+     "f1": 0.504,
+     "lift": 3.34
+    },
+    "f1_critical_minus_net_loss": -0.136,
+    "high_plus": {
+     "tp": 143,
+     "fp": 654,
+     "fn": 21,
+     "flagged_share": 0.672,
+     "precision": 0.179,
+     "recall": 0.872,
+     "f1": 0.298,
+     "lift": 1.3
+    },
+    "top_decile": {
+     "tp": 46,
+     "fp": 73,
+     "fn": 118,
+     "flagged_share": 0.1,
+     "precision": 0.387,
+     "recall": 0.28,
+     "f1": 0.325,
+     "lift": 2.8
+    },
+    "loss_or_cfo_negative": {
+     "tp": 117,
+     "fp": 313,
+     "fn": 47,
+     "flagged_share": 0.363,
+     "precision": 0.272,
+     "recall": 0.713,
+     "f1": 0.394,
+     "lift": 1.97
+    }
+   },
+   "2021": {
+    "rows": 1132,
+    "positives": 171,
+    "base_rate": 0.151,
+    "auc_all": 0.685,
+    "auc_profitable": 0.611,
+    "profitable_rows": 954,
+    "profitable_positives": 86,
+    "critical": {
+     "tp": 145,
+     "fp": 466,
+     "fn": 26,
+     "flagged_share": 0.54,
+     "precision": 0.237,
+     "recall": 0.848,
+     "f1": 0.371,
+     "lift": 1.57
+    },
+    "net_loss": {
+     "tp": 85,
+     "fp": 93,
+     "fn": 86,
+     "flagged_share": 0.157,
+     "precision": 0.478,
+     "recall": 0.497,
+     "f1": 0.487,
+     "lift": 3.16
+    },
+    "f1_critical_minus_net_loss": -0.116,
+    "high_plus": {
+     "tp": 157,
+     "fp": 666,
+     "fn": 14,
+     "flagged_share": 0.727,
+     "precision": 0.191,
+     "recall": 0.918,
+     "f1": 0.316,
+     "lift": 1.26
+    },
+    "top_decile": {
+     "tp": 32,
+     "fp": 81,
+     "fn": 139,
+     "flagged_share": 0.1,
+     "precision": 0.283,
+     "recall": 0.187,
+     "f1": 0.225,
+     "lift": 1.87
+    },
+    "loss_or_cfo_negative": {
+     "tp": 115,
+     "fp": 379,
+     "fn": 56,
+     "flagged_share": 0.436,
+     "precision": 0.233,
+     "recall": 0.673,
+     "f1": 0.346,
+     "lift": 1.54
+    }
+   },
+   "2022": {
+    "rows": 1115,
+    "positives": 238,
+    "base_rate": 0.213,
+    "auc_all": 0.727,
+    "auc_profitable": 0.648,
+    "profitable_rows": 917,
+    "profitable_positives": 116,
+    "critical": {
+     "tp": 203,
+     "fp": 379,
+     "fn": 35,
+     "flagged_share": 0.522,
+     "precision": 0.349,
+     "recall": 0.853,
+     "f1": 0.495,
+     "lift": 1.63
+    },
+    "net_loss": {
+     "tp": 122,
+     "fp": 76,
+     "fn": 116,
+     "flagged_share": 0.178,
+     "precision": 0.616,
+     "recall": 0.513,
+     "f1": 0.56,
+     "lift": 2.89
+    },
+    "f1_critical_minus_net_loss": -0.065,
+    "high_plus": {
+     "tp": 215,
+     "fp": 573,
+     "fn": 23,
+     "flagged_share": 0.707,
+     "precision": 0.273,
+     "recall": 0.903,
+     "f1": 0.419,
+     "lift": 1.28
+    },
+    "top_decile": {
+     "tp": 55,
+     "fp": 57,
+     "fn": 183,
+     "flagged_share": 0.1,
+     "precision": 0.491,
+     "recall": 0.231,
+     "f1": 0.314,
+     "lift": 2.3
+    },
+    "loss_or_cfo_negative": {
+     "tp": 163,
+     "fp": 310,
+     "fn": 75,
+     "flagged_share": 0.424,
+     "precision": 0.345,
+     "recall": 0.685,
+     "f1": 0.459,
+     "lift": 1.61
+    }
+   },
+   "2023": {
+    "rows": 1083,
+    "positives": 235,
+    "base_rate": 0.217,
+    "auc_all": 0.754,
+    "auc_profitable": 0.712,
+    "profitable_rows": 881,
+    "profitable_positives": 106,
+    "critical": {
+     "tp": 208,
+     "fp": 352,
+     "fn": 27,
+     "flagged_share": 0.517,
+     "precision": 0.371,
+     "recall": 0.885,
+     "f1": 0.523,
+     "lift": 1.71
+    },
+    "net_loss": {
+     "tp": 129,
+     "fp": 73,
+     "fn": 106,
+     "flagged_share": 0.187,
+     "precision": 0.639,
+     "recall": 0.549,
+     "f1": 0.59,
+     "lift": 2.94
+    },
+    "f1_critical_minus_net_loss": -0.067,
+    "high_plus": {
+     "tp": 219,
+     "fp": 542,
+     "fn": 16,
+     "flagged_share": 0.703,
+     "precision": 0.288,
+     "recall": 0.932,
+     "f1": 0.44,
+     "lift": 1.33
+    },
+    "top_decile": {
+     "tp": 55,
+     "fp": 53,
+     "fn": 180,
+     "flagged_share": 0.1,
+     "precision": 0.509,
+     "recall": 0.234,
+     "f1": 0.321,
+     "lift": 2.35
+    },
+    "loss_or_cfo_negative": {
+     "tp": 169,
+     "fp": 270,
+     "fn": 66,
+     "flagged_share": 0.405,
+     "precision": 0.385,
+     "recall": 0.719,
+     "f1": 0.501,
+     "lift": 1.77
+    }
+   },
+   "2024": {
+    "rows": 1062,
+    "positives": 230,
+    "base_rate": 0.217,
+    "auc_all": 0.712,
+    "auc_profitable": 0.629,
+    "profitable_rows": 886,
+    "profitable_positives": 121,
+    "critical": {
+     "tp": 188,
+     "fp": 332,
+     "fn": 42,
+     "flagged_share": 0.49,
+     "precision": 0.362,
+     "recall": 0.817,
+     "f1": 0.501,
+     "lift": 1.67
+    },
+    "net_loss": {
+     "tp": 109,
+     "fp": 67,
+     "fn": 121,
+     "flagged_share": 0.166,
+     "precision": 0.619,
+     "recall": 0.474,
+     "f1": 0.537,
+     "lift": 2.86
+    },
+    "f1_critical_minus_net_loss": -0.036,
+    "high_plus": {
+     "tp": 205,
+     "fp": 545,
+     "fn": 25,
+     "flagged_share": 0.706,
+     "precision": 0.273,
+     "recall": 0.891,
+     "f1": 0.418,
+     "lift": 1.26
+    },
+    "top_decile": {
+     "tp": 49,
+     "fp": 57,
+     "fn": 181,
+     "flagged_share": 0.1,
+     "precision": 0.462,
+     "recall": 0.213,
+     "f1": 0.292,
+     "lift": 2.13
+    },
+    "loss_or_cfo_negative": {
+     "tp": 143,
+     "fp": 262,
+     "fn": 87,
+     "flagged_share": 0.381,
+     "precision": 0.353,
+     "recall": 0.622,
+     "f1": 0.45,
+     "lift": 1.63
+    }
+   }
+  },
+  "by_exchange": {
+   "DELISTED": {
+    "rows": 1129,
+    "positives": 223,
+    "base_rate": 0.198,
+    "auc_all": 0.703,
+    "auc_profitable": 0.624,
+    "profitable_rows": 875,
+    "profitable_positives": 95,
+    "critical": {
+     "tp": 185,
+     "fp": 466,
+     "fn": 38,
+     "flagged_share": 0.577,
+     "precision": 0.284,
+     "recall": 0.83,
+     "f1": 0.423,
+     "lift": 1.44
+    },
+    "net_loss": {
+     "tp": 128,
+     "fp": 126,
+     "fn": 95,
+     "flagged_share": 0.225,
+     "precision": 0.504,
+     "recall": 0.574,
+     "f1": 0.537,
+     "lift": 2.55
+    },
+    "f1_critical_minus_net_loss": -0.114,
+    "high_plus": {
+     "tp": 200,
+     "fp": 649,
+     "fn": 23,
+     "flagged_share": 0.752,
+     "precision": 0.236,
+     "recall": 0.897,
+     "f1": 0.373,
+     "lift": 1.19
+    },
+    "top_decile": {
+     "tp": 51,
+     "fp": 62,
+     "fn": 172,
+     "flagged_share": 0.1,
+     "precision": 0.451,
+     "recall": 0.229,
+     "f1": 0.304,
+     "lift": 2.28
+    },
+    "loss_or_cfo_negative": {
+     "tp": 165,
+     "fp": 372,
+     "fn": 58,
+     "flagged_share": 0.476,
+     "precision": 0.307,
+     "recall": 0.74,
+     "f1": 0.434,
+     "lift": 1.56
+    }
+   },
+   "HNX": {
+    "rows": 1390,
+    "positives": 132,
+    "base_rate": 0.095,
+    "auc_all": 0.706,
+    "auc_profitable": 0.646,
+    "profitable_rows": 1316,
+    "profitable_positives": 74,
+    "critical": {
+     "tp": 110,
+     "fp": 475,
+     "fn": 22,
+     "flagged_share": 0.421,
+     "precision": 0.188,
+     "recall": 0.833,
+     "f1": 0.307,
+     "lift": 1.98
+    },
+    "net_loss": {
+     "tp": 58,
+     "fp": 16,
+     "fn": 74,
+     "flagged_share": 0.053,
+     "precision": 0.784,
+     "recall": 0.439,
+     "f1": 0.563,
+     "lift": 8.25
+    },
+    "f1_critical_minus_net_loss": -0.256,
+    "high_plus": {
+     "tp": 122,
+     "fp": 821,
+     "fn": 10,
+     "flagged_share": 0.678,
+     "precision": 0.129,
+     "recall": 0.924,
+     "f1": 0.227,
+     "lift": 1.36
+    },
+    "top_decile": {
+     "tp": 33,
+     "fp": 106,
+     "fn": 99,
+     "flagged_share": 0.1,
+     "precision": 0.237,
+     "recall": 0.25,
+     "f1": 0.244,
+     "lift": 2.5
+    },
+    "loss_or_cfo_negative": {
+     "tp": 91,
+     "fp": 378,
+     "fn": 41,
+     "flagged_share": 0.337,
+     "precision": 0.194,
+     "recall": 0.689,
+     "f1": 0.303,
+     "lift": 2.04
+    }
+   },
+   "HOSE": {
+    "rows": 1013,
+    "positives": 106,
+    "base_rate": 0.105,
+    "auc_all": 0.687,
+    "auc_profitable": 0.634,
+    "profitable_rows": 948,
+    "profitable_positives": 59,
+    "critical": {
+     "tp": 94,
+     "fp": 330,
+     "fn": 12,
+     "flagged_share": 0.419,
+     "precision": 0.222,
+     "recall": 0.887,
+     "f1": 0.355,
+     "lift": 2.12
+    },
+    "net_loss": {
+     "tp": 47,
+     "fp": 18,
+     "fn": 59,
+     "flagged_share": 0.064,
+     "precision": 0.723,
+     "recall": 0.443,
+     "f1": 0.55,
+     "lift": 6.91
+    },
+    "f1_critical_minus_net_loss": -0.195,
+    "high_plus": {
+     "tp": 100,
+     "fp": 586,
+     "fn": 6,
+     "flagged_share": 0.677,
+     "precision": 0.146,
+     "recall": 0.943,
+     "f1": 0.253,
+     "lift": 1.39
+    },
+    "top_decile": {
+     "tp": 25,
+     "fp": 76,
+     "fn": 81,
+     "flagged_share": 0.1,
+     "precision": 0.248,
+     "recall": 0.236,
+     "f1": 0.242,
+     "lift": 2.37
+    },
+    "loss_or_cfo_negative": {
+     "tp": 66,
+     "fp": 268,
+     "fn": 40,
+     "flagged_share": 0.33,
+     "precision": 0.198,
+     "recall": 0.623,
+     "f1": 0.3,
+     "lift": 1.89
+    }
+   },
+   "UPCoM": {
+    "rows": 4486,
+    "positives": 795,
+    "base_rate": 0.177,
+    "auc_all": 0.728,
+    "auc_profitable": 0.649,
+    "profitable_rows": 3574,
+    "profitable_positives": 347,
+    "critical": {
+     "tp": 685,
+     "fp": 1719,
+     "fn": 110,
+     "flagged_share": 0.536,
+     "precision": 0.285,
+     "recall": 0.862,
+     "f1": 0.428,
+     "lift": 1.61
+    },
+    "net_loss": {
+     "tp": 448,
+     "fp": 464,
+     "fn": 347,
+     "flagged_share": 0.203,
+     "precision": 0.491,
+     "recall": 0.564,
+     "f1": 0.525,
+     "lift": 2.77
+    },
+    "f1_critical_minus_net_loss": -0.097,
+    "high_plus": {
+     "tp": 728,
+     "fp": 2510,
+     "fn": 67,
+     "flagged_share": 0.722,
+     "precision": 0.225,
+     "recall": 0.916,
+     "f1": 0.361,
+     "lift": 1.27
+    },
+    "top_decile": {
+     "tp": 184,
+     "fp": 265,
+     "fn": 611,
+     "flagged_share": 0.1,
+     "precision": 0.41,
+     "recall": 0.231,
+     "f1": 0.296,
+     "lift": 2.31
+    },
+    "loss_or_cfo_negative": {
+     "tp": 559,
+     "fp": 1284,
+     "fn": 236,
+     "flagged_share": 0.411,
+     "precision": 0.303,
+     "recall": 0.703,
+     "f1": 0.424,
+     "lift": 1.71
+    }
+   }
+  }
+ },
+ "decision_endpoint_1": "SUPPORTED"
+}

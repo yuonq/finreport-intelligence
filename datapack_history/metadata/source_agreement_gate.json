@@ -1,0 +1,152 @@
+{
+ "revenue_vnd_mn": {
+  "compared": 1109,
+  "agree_within_1pct": 1085,
+  "share": 0.9784,
+  "examples_disagree": [
+   {
+    "company_id": "CMG",
+    "fiscal_year": 2023,
+    "revenue_vnd_mn_ref": 7341773.4,
+    "revenue_vnd_mn_vnd": 7504763.3
+   },
+   {
+    "company_id": "CMG",
+    "fiscal_year": 2024,
+    "revenue_vnd_mn_ref": 8202642.3,
+    "revenue_vnd_mn_vnd": 7933915.6
+   },
+   {
+    "company_id": "CMG",
+    "fiscal_year": 2025,
+    "revenue_vnd_mn_ref": 9560786.2,
+    "revenue_vnd_mn_vnd": 9111140.9
+   },
+   {
+    "company_id": "CTR",
+    "fiscal_year": 2022,
+    "revenue_vnd_mn_ref": 9369884.4,
+    "revenue_vnd_mn_vnd": 9466997.5
+   },
+   {
+    "company_id": "DCM",
+    "fiscal_year": 2025,
+    "revenue_vnd_mn_ref": 16630930.3,
+    "revenue_vnd_mn_vnd": 16960677.4
+   }
+  ]
+ },
+ "net_income_vnd_mn": {
+  "compared": 1109,
+  "agree_within_1pct": 1062,
+  "share": 0.9576,
+  "examples_disagree": [
+   {
+    "company_id": "ACG",
+    "fiscal_year": 2023,
+    "net_income_vnd_mn_ref": 436716.8,
+    "net_income_vnd_mn_vnd": 411184.2
+   },
+   {
+    "company_id": "ACV",
+    "fiscal_year": 2022,
+    "net_income_vnd_mn_ref": 7090008.3,
+    "net_income_vnd_mn_vnd": 7237374.0
+   },
+   {
+    "company_id": "ASP",
+    "fiscal_year": 2023,
+    "net_income_vnd_mn_ref": -84200.7,
+    "net_income_vnd_mn_vnd": -154051.0
+   },
+   {
+    "company_id": "CMG",
+    "fiscal_year": 2023,
+    "net_income_vnd_mn_ref": 401878.4,
+    "net_income_vnd_mn_vnd": 379608.0
+   },
+   {
+    "company_id": "CMG",
+    "fiscal_year": 2024,
+    "net_income_vnd_mn_ref": 427084.7,
+    "net_income_vnd_mn_vnd": 384301.9
+   }
+  ]
+ },
+ "total_assets_vnd_mn": {
+  "compared": 1109,
+  "agree_within_1pct": 1083,
+  "share": 0.9766,
+  "examples_disagree": [
+   {
+    "company_id": "ASP",
+    "fiscal_year": 2023,
+    "total_assets_vnd_mn_ref": 2271855.7,
+    "total_assets_vnd_mn_vnd": 2212446.4
+   },
+   {
+    "company_id": "CMG",
+    "fiscal_year": 2022,
+    "total_assets_vnd_mn_ref": 6561871.1,
+    "total_assets_vnd_mn_vnd": 6922756.3
+   },
+   {
+    "company_id": "CMG",
+    "fiscal_year": 2023,
+    "total_assets_vnd_mn_ref": 6853772.8,
+    "total_assets_vnd_mn_vnd": 7279034.4
+   },
+   {
+    "company_id": "CMG",
+    "fiscal_year": 2025,
+    "total_assets_vnd_mn_ref": 10451930.5,
+    "total_assets_vnd_mn_vnd": 10048216.3
+   },
+   {
+    "company_id": "CTR",
+    "fiscal_year": 2023,
+    "total_assets_vnd_mn_ref": 6915808.8,
+    "total_assets_vnd_mn_vnd": 6991006.1
+   }
+  ]
+ },
+ "net_cash_from_operating_activities_vnd_mn": {
+  "compared": 1109,
+  "agree_within_1pct": 1064,
+  "share": 0.9594,
+  "examples_disagree": [
+   {
+    "company_id": "AAM",
+    "fiscal_year": 2025,
+    "net_cash_from_operating_activities_vnd_mn_ref": 61470.6,
+    "net_cash_from_operating_activities_vnd_mn_vnd": 59931.5
+   },
+   {
+    "company_id": "ACV",
+    "fiscal_year": 2022,
+    "net_cash_from_operating_activities_vnd_mn_ref": 3263049.1,
+    "net_cash_from_operating_activities_vnd_mn_vnd": 3343820.6
+   },
+   {
+    "company_id": "BHN",
+    "fiscal_year": 2025,
+    "net_cash_from_operating_activities_vnd_mn_ref": 540517.4,
+    "net_cash_from_operating_activities_vnd_mn_vnd": 530163.0
+   },
+   {
+    "company_id": "BMP",
+    "fiscal_year": 2023,
+    "net_cash_from_operating_activities_vnd_mn_ref": 1602839.1,
+    "net_cash_from_operating_activities_vnd_mn_vnd": 1622615.7
+   },
+   {
+    "company_id": "CMG",
+    "fiscal_year": 2022,
+    "net_cash_from_operating_activities_vnd_mn_ref": 674645.7,
+    "net_cash_from_operating_activities_vnd_mn_vnd": 473645.9
+   }
+  ]
+ },
+ "passed": true,
+ "rule": ">= 95% of company-years within 1% on each column"
+}

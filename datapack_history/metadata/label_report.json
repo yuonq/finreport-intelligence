@@ -1,0 +1,24 @@
+{
+ "rows": 1107,
+ "positives_12m": 85,
+ "positives_24m": 147,
+ "by_year": {
+  "2018": {
+   "size": 276,
+   "sum": 16
+  },
+  "2019": {
+   "size": 277,
+   "sum": 19
+  },
+  "2020": {
+   "size": 277,
+   "sum": 23
+  },
+  "2021": {
+   "size": 277,
+   "sum": 27
+  }
+ },
+ "publication_date_from_notice": 0.597
+}
