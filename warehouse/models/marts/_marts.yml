@@ -36,6 +36,10 @@ models:
 
   - name: fct_quarterly
     columns:
+      - name: fiscal_year
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_fiscal_year'), field: fiscal_year}
       - name: company_id
         data_tests:
           - relationships:
