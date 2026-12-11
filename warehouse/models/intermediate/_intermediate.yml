@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: int_income_statement
+    columns: &origin
+      - name: data_origin
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments: {values: [vietstock_kbs, vndirect]}
+  - name: int_balance_sheet
+    columns: *origin
+  - name: int_cashflow
+    columns: *origin
+  - name: int_financial_notes
+    columns: *origin
+  - name: int_risk_labels
+    columns: *origin
+  - name: int_risk_events
+    columns: *origin

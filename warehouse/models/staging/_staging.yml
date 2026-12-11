@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: stg_company_info
+    columns:
+      - name: company_id
+        data_tests: [not_null]
+      - name: source
+        data_tests:
+          - accepted_values:
+              arguments: {values: [real, history, universe]}
+  - name: stg_income_statement
+    columns: &statement_keys
+      - name: company_id
+        data_tests: [not_null]
+      - name: fiscal_year
+        data_tests: [not_null]
+      - name: source
+        data_tests:
+          - accepted_values:
+              arguments: {values: [real, history, universe]}
+  - name: stg_balance_sheet
+    columns: *statement_keys
+  - name: stg_cashflow
+    columns: *statement_keys
+  - name: stg_financial_notes
+    columns: *statement_keys
+  - name: stg_risk_labels
+    columns: *statement_keys
+  - name: stg_risk_events
+    columns:
+      - name: event_id
+        data_tests: [not_null]
+      - name: company_id
+        data_tests: [not_null]
+      - name: event_date
+        data_tests: [not_null]
+  - name: stg_quarterly
+    columns:
+      - name: company_id
+        data_tests: [not_null]
+      - name: fiscal_year
+        data_tests: [not_null]
+      - name: quarter
+        data_tests: [not_null]

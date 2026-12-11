@@ -1,0 +1,23 @@
+version: 2
+
+# Bronze Parquet written by warehouse/load_bronze.py. Paths are relative to the working directory: run dbt from the
+# repository root. The partition key source=<real|history|universe> becomes the column `source`.
+sources:
+  - name: bronze
+    config:
+      external_location: "read_parquet('warehouse/bronze/{name}/*/*.parquet', hive_partitioning = true, union_by_name = true)"
+    tables:
+      - name: company_info
+      - name: income_statement
+      - name: balance_sheet
+      - name: cashflow
+      - name: financial_notes
+      - name: risk_labels
+      - name: quarterly
+      - name: engine_ratios
+      - name: risk_events
+        description: >
+          The history/universe files carry their own `source` column (the exchange, HOSE/HNX), which clashes with the
+          partition key, so this table is read without Hive partitioning and the dataset comes from _source_dataset.
+        config:
+          external_location: "read_parquet('warehouse/bronze/risk_events/*/*.parquet', hive_partitioning = false, union_by_name = true)"
