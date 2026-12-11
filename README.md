@@ -30,7 +30,7 @@ Giao diện demo mặc định bằng tiếng Việt. Không phải khuyến ngh
 - **Synthetic data (design check, not accuracy).** The project's own generator injects the scenarios the rules detect, so these scores show the engine recovers designed patterns: 324/324 ratios match the reference, 30/30 Q&A answers are correct, and F1 is 0.98 on 50 freshly generated datasets with thresholds frozen (simple baselines: 0.63–0.76).
 - **Engineering.** 113 unit tests and 7 integration suites, CI on Ubuntu and Windows; the full engine runs in about 0.3 s.
 
-**Skills shown:** financial-statement analysis (liquidity, leverage, working capital, cash quality) · Python and pandas · rule-based risk modelling with an honest evaluation (baselines, leave-one-out, pre-registered out-of-sample tests) · SQL (CTEs, window functions) · Power BI (star schema, DAX, PBIP report) · business analysis (personas, user stories, traceability) · Streamlit UI in Vietnamese and English · testing and CI.
+**Skills shown:** financial-statement analysis (liquidity, leverage, working capital, cash quality) · Python and pandas · rule-based risk modelling with an honest evaluation (baselines, leave-one-out, pre-registered out-of-sample tests) · SQL (CTEs, window functions) · data engineering (Parquet, DuckDB, dbt: bronze/silver/gold layers, data tests, lineage) · Power BI (star schema, DAX, PBIP report) · business analysis (personas, user stories, traceability) · Streamlit UI in Vietnamese and English · testing and CI.
 
 **Project documents:** [Real-data case study](docs/case-study.md) · [Write-up: what failed and what I changed](docs/writeup-real-data.md) · [Business analysis](docs/business-analysis.md) (problem, personas, process, user stories, traceability) · [SQL analysis](analysis/README.md) (10 business questions) · [Power BI report](analysis/powerbi/README.md) · [Deploy a demo](docs/deploy.md)
 
@@ -48,6 +48,7 @@ Giao diện demo mặc định bằng tiếng Việt. Không phải khuyến ngh
 - **Bilingual UI.** Every screen, chart label and number format switches between Vietnamese (`12.345,6`) and English (`12,345.6`). The English commentary goes through the same number-guard, and a test fails if any UI string lacks a translation.
 - **Assistant with guardrails.** An offline, rule-based Vietnamese Q&A assistant (typo- and accent-tolerant, keeps context across turns). On the real dataset it also answers by quarter, half year, nine months or the last four quarters ("doanh thu 6 tháng đầu năm 2025 của FPT"), with the same period a year earlier, from quarterly statements. An optional Gemini mode may only obtain numbers through engine function calls, and any figure that does not match the engine is rejected.
 - **SQL and BI layer.** Ten business questions answered in SQL (CTEs, window functions, self-joins) over the statements and the engine output, plus a four-page Power BI report (PBIP: star schema, 24 DAX measures, custom theme) generated from code.
+- **Data warehouse.** The three real datasets (1,310 companies, 11,467 company-years, 7,225 quarterly reports) landed as Parquet with lineage columns, then built into bronze, silver and gold layers in DuckDB with dbt: a star schema, 61 data tests (keys, relationships, accounting identities, SQL ratios equal to the Python engine's) and a CI job. Source gaps are reported, never corrected. See [warehouse/](warehouse/README.md).
 - **What-if and stress testing.** Working-capital what-if (DSO / inventory days → cash released, CFO, FCF), live threshold editing and input editing, with a diff against the baseline run.
 
 ## Screens
@@ -108,6 +109,7 @@ flowchart LR
 | Guard | Tokenises the commentary, binds each number to a metric family and checks it against computed values | `finreport/guard.py` |
 | Q&A | Numerical Q&A parser, free-text assistant, quarter / half-year figures, optional LLM tool-calling with the same guard | `finreport/qa.py`, `ask.py`, `chatbot.py`, `periods.py`, `llm.py` |
 | Evaluation | KPIs, baselines, traceability, robustness and out-of-sample studies | `finreport/kpi.py`, `tools/robustness_study.py`, `tools/holdout_study.py`, `tools/real_validation.py`, `tools/real_calibration.py`, `tools/history_test.py`, `tools/round3.py`, `tools/round4.py` |
+| Warehouse | CSV → Parquet (bronze) → dbt staging and intermediate (silver) → star schema (gold) in DuckDB, with data tests | `warehouse/load_bronze.py`, `warehouse/models/`, `warehouse/tests/` |
 | UI | Streamlit shell, shared components, one module per screen; `T()` looks up the English text for each Vietnamese UI string | `app/streamlit_app.py`, `app/ui/`, `app/views/`, `app/i18n.py` |
 
 More detail on the screens and the assistant (in Vietnamese): [docs/user-guide.vi.md](docs/user-guide.vi.md).
