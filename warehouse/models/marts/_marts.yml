@@ -1,0 +1,63 @@
+version: 2
+
+models:
+  - name: dim_company
+    description: One row per company across the three sources (1,310). For the 279 companies in both datapack_real and datapack_history, descriptive fields come from datapack_real.
+    columns:
+      - name: company_id
+        data_tests: [unique, not_null]
+      - name: data_origin
+        data_tests:
+          - accepted_values:
+              arguments: {values: [vietstock_kbs, vndirect]}
+
+  - name: dim_fiscal_year
+    columns:
+      - name: fiscal_year
+        data_tests: [unique, not_null]
+
+  - name: fct_company_year
+    description: One row per company-year. Income statement, balance sheet and cash flow joined, five ratios computed in SQL with the engine's formulas, and the 12-month risk label.
+    columns:
+      - name: company_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_company'), field: company_id}
+      - name: fiscal_year
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_fiscal_year'), field: fiscal_year}
+      - name: risk_label_12m
+        data_tests:
+          - accepted_values:
+              arguments: {values: [0, 1], quote: false}
+
+  - name: fct_quarterly
+    columns:
+      - name: company_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_company'), field: company_id}
+      - name: quarter
+        data_tests:
+          - accepted_values:
+              arguments: {values: [1, 2, 3, 4], quote: false}
+
+  - name: fct_risk_event
+    columns:
+      - name: event_id
+        data_tests: [unique, not_null]
+      - name: company_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_company'), field: company_id}
+
+  - name: mart_risk_watchlist
+    description: >
+      Example consumer table, not the engine's risk score. Profitable company-years ranked within each fiscal year by
+      interest coverage, then by CFO / net income, lowest first.
+    columns:
+      - name: watchlist_rank
+        data_tests: [not_null]
