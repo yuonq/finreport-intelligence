@@ -1,0 +1,8 @@
+# Warehouse layer only (Parquet + DuckDB + dbt). The app does not need these.
+# Install: pip install -r requirements.txt -e . -r warehouse/requirements.txt
+dbt-core==1.12.8
+dbt-duckdb==1.11.1
+dbt-adapters==1.25.0
+dbt-common==1.39.0
+duckdb==2.0.1
+pyarrow==26.0.1

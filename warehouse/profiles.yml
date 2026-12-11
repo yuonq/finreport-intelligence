@@ -1,0 +1,7 @@
+finreport_dw:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: warehouse/finreport.duckdb   # relative to the working directory: run dbt from the repository root
+      threads: 4

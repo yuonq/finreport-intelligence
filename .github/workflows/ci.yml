@@ -37,3 +37,31 @@ jobs:
         run: pytest tests/unit --cov=finreport --cov=tools --cov-report=term
       - name: Integration suites (UI, assistant, what-if, verify, design tokens)
         run: pytest tests/test_suites.py
+
+  warehouse:
+    needs: lint
+    runs-on: ubuntu-latest
+    env:
+      PYTHONUTF8: "1"
+      DBT_ARGS: --project-dir warehouse --profiles-dir warehouse --no-partial-parse
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            warehouse/requirements.txt
+      - run: pip install -r requirements.txt -e . -r warehouse/requirements.txt pytest
+      - name: Bronze (CSV to Parquet with lineage)
+        run: python warehouse/load_bronze.py
+      - name: Bronze tests
+        run: pytest tests/unit/test_warehouse_bronze.py
+      - name: Parse (a test that refers to a missing model fails here)
+        run: |
+          dbt parse $DBT_ARGS --warn-error-options '{"error": ["NodeNotFoundOrDisabled"]}'
+      - name: Build silver and gold, run the data tests
+        run: dbt build $DBT_ARGS
+      - name: Docs (lineage graph)
+        run: dbt docs generate $DBT_ARGS
