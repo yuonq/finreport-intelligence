@@ -4,6 +4,7 @@ config-version: 2
 profile: finreport_dw
 
 model-paths: ["models"]
+macro-paths: ["macros"]
 test-paths: ["tests"]
 target-path: "target"
 clean-targets: ["target", "logs"]
