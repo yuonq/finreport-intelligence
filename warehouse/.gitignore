@@ -1,0 +1,8 @@
+# generated: rebuild with `python warehouse/load_bronze.py` and `dbt build`
+bronze/
+finreport.duckdb
+finreport.duckdb.wal
+target/
+logs/
+dbt_packages/
+.user.yml
