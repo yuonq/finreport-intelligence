@@ -11,7 +11,7 @@ flowchart LR
     C -->|dbt intermediate| D["Silver: intermediate<br/>3 sources unioned, data_origin"]
     D -->|dbt marts| E["Gold<br/>star schema + watchlist mart"]
     P["Python engine<br/>finreport.metrics"] -->|engine ratios| B
-    E -.->|61 dbt tests| Q{{"keys · relationships ·<br/>accounting identities ·<br/>SQL = Python ratios"}}
+    E -.->|64 dbt tests| Q{{"keys · relationships ·<br/>accounting identities ·<br/>SQL = Python ratios"}}
 ```
 
 ![dbt lineage graph](../docs/screenshots/dbt-lineage.png)
@@ -41,21 +41,23 @@ The result is `warehouse/finreport.duckdb` (open it with DuckDB, DBeaver or `duc
 | Gold table | Rows | Grain |
 |---|---|---|
 | `dim_company` | 1,310 | company (for the 279 described twice, the `datapack_real` row wins) |
-| `dim_fiscal_year` | 10 | fiscal year 2016–2025 |
+| `dim_fiscal_year` | 11 | fiscal year 2016–2026 (annual statements and quarterly reports) |
 | `fct_company_year` | 11,467 | company-year: income statement + balance sheet + cash flow, 5 ratios in SQL, 12-month risk label |
 | `fct_quarterly` | 7,225 | company-quarter, 2020 Q1–2026 Q3 |
 | `fct_risk_event` | 5,462 | exchange notice (warning, control, restricted trading, suspension, delisting, other) |
 | `mart_risk_watchlist` | 10,030 | profitable company-years ranked within each year by interest coverage, then CFO / net income (an example consumer table, not the engine's risk score) |
 
-## Tests (61)
+## Tests (64)
 
-- **Keys and relationships (51 generic tests).** `not_null` / `unique` on keys, every fact's `company_id` in
-  `dim_company`, `fiscal_year` in `dim_fiscal_year`, accepted values for `source`, `data_origin`, `quarter` and
+- **Keys and relationships (52 generic tests).** `not_null` / `unique` on keys, every fact's `company_id` in
+  `dim_company`, annual and quarterly `fiscal_year` in `dim_fiscal_year`, accepted values for `source`, `data_origin`, `quarter` and
   `risk_label_12m`.
 - **Union keeps sources apart.** `assert_int_keys_unique`: no company-year appears in two sources.
-- **Accounting identities**, ported from `finreport/metrics.validate()` with the same 1 VND-million tolerance:
-  `assert_bs_balances`, `assert_gross_profit`, `assert_cash_continuity`, `assert_cash_flow_sums`,
-  `assert_cf_cash_equals_bs_cash`.
+- **Accounting identities**: every identity check of `finreport/metrics.validate()`, with the same 1 VND-million
+  tolerance: `assert_bs_balances`, `assert_gross_profit`, `assert_cash_continuity`, `assert_cash_flow_sums`,
+  `assert_cf_cash_equals_bs_cash`, `assert_net_income_cf_equals_is` and `assert_cash_continuity_across_years`
+  (beginning cash = prior year's ending cash, run over the union so it also checks where two sources meet).
+  The validator's implausible-jump check is not ported.
 - **Company master agrees.** `assert_company_industry_agrees`: the 279 companies described by two sources have the same
   industry in both.
 - **Quarters vs year.** `assert_quarters_sum_to_year` (warn only): four quarters of revenue vs the audited annual figure.
@@ -76,9 +78,14 @@ not corrected. Each test warns at the counts below and fails the build if the co
 | `assert_cash_continuity` (beginning + change = ending cash) | 0 | 0 | 1 | 1,000 |
 | `assert_cash_flow_sums` (CFO + CFI + CFF + FX = change) | 1 | 0 | 2 | 1,078 |
 | `assert_cf_cash_equals_bs_cash` (CF ending cash = BS cash) | 0 | 20 | 55 | 829,301 |
+| `assert_cash_continuity_across_years` (beginning cash = prior ending cash) | 5 | 34 | 203 | 885,256 |
+| same test, where `history` (2021, VNDirect) meets `real` (2022, Vietstock/KBS) | 10 at the seam | | | 525,591 |
 | `assert_quarters_sum_to_year` (4 quarters vs year, revenue off by > 1 %) | 66 of 1,072 | | | warn only |
 
-The one `real` row is the same row the Python engine's validator flags (diff 135), so the SQL and the Python checks agree.
+`assert_net_income_cf_equals_is` passes on every row. On `datapack_real` the SQL tests flag 6 company-years (1 cash-flow
+sum, 5 cross-year continuity), the same 6 that the Python engine's validator flags. The 10 seam rows show that the
+two providers do not always report the same year-end cash for a company: a gap that only appears once the sources are
+joined.
 
 ## Not in scope
 
