@@ -27,7 +27,7 @@ dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.6"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = [".", "app", "tools", "analysis"]   # finreport is a package (pip install -e .); app/ and tools/ are script folders
+pythonpath = [".", "app", "tools", "analysis", "warehouse"]   # finreport is a package (pip install -e .); app/ and tools/ are script folders
 addopts = "-ra"
 markers = ["slow: integration suites that drive the full Streamlit UI (about 1 minute each)"]
 
