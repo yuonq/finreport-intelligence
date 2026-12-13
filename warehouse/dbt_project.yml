@@ -6,8 +6,13 @@ profile: finreport_dw
 model-paths: ["models"]
 macro-paths: ["macros"]
 test-paths: ["tests"]
+seed-paths: ["seeds"]
 target-path: "target"
 clean-targets: ["target", "logs"]
+
+seeds:
+  finreport_dw:
+    +schema: seeds
 
 models:
   finreport_dw:

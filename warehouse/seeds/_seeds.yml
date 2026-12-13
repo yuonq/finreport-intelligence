@@ -1,0 +1,14 @@
+version: 2
+
+seeds:
+  - name: known_exceptions
+    description: >
+      Company-years whose published figures break an accounting identity, one row per check, with the size of the gap.
+      The figures are the source's and are not corrected. Read by the unexplained_gaps macro.
+    config:
+      column_types: {company_id: varchar, fiscal_year: integer, diff_vnd_mn: double}
+    columns:
+      - name: check_name
+        data_tests:
+          - accepted_values:
+              arguments: {values: [bs_balances, cash_continuity, cash_flow_sums, cf_cash_equals_bs_cash, cash_continuity_across_years]}

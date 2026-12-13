@@ -1,9 +1,10 @@
 """Bronze layer: land the committed real datasets as Parquet, one file per table and source, with lineage columns.
 
-    python warehouse/load_bronze.py [out_dir=warehouse/bronze]
+    python warehouse/load_bronze.py
 
-Layout: <out_dir>/<table>/source=<real|history|universe>/data.parquet (Hive partitioning, read by dbt), plus
-<out_dir>/_manifest.json with the row count, source file and SHA-256 of every file landed.
+Writes to warehouse/bronze, the one place the dbt sources read (models/staging/_sources.yml).
+Layout: warehouse/bronze/<table>/source=<real|history|universe>/data.parquet (Hive partitioning, read by dbt), plus
+warehouse/bronze/_manifest.json with the row count, source file and SHA-256 of every file landed.
 Figures are not changed: DuckDB reads each CSV (UTF-8 with BOM) and writes it back as Parquet with four extra
 columns: _source_dataset, _source_file, _file_sha256, _loaded_at (one UTC timestamp per run).
 Each run replaces the partitions it writes, so running it twice never duplicates rows.
@@ -16,7 +17,6 @@ from __future__ import annotations
 import hashlib
 import json
 import shutil
-import sys
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -95,7 +95,7 @@ def export_engine_ratios(repo_root: Path, out_dir: Path) -> int:
 
 
 if __name__ == "__main__":
-    out = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "warehouse" / "bronze"
+    out = ROOT / "warehouse" / "bronze"
     m = load_bronze(ROOT, out)
     n = export_engine_ratios(ROOT, out)
     print(f"bronze: {len(m)} files, {sum(v['rows'] for v in m.values())} rows; engine ratios: {n} rows -> {out}")

@@ -28,7 +28,7 @@ Giao diện demo mặc định bằng tiếng Việt. Không phải khuyến ngh
 
 - **Real data (279 listed companies, 2022–2025).** Alert severity ≥ HIGH flags 68 % of company-years with no lift; the net-loss rule reaches precision 0.54 / recall 0.47. Round 2 (thresholds re-fitted on earlier years) lifts CRITICAL recall on unseen 2024 from 0.52 to 0.77, but precision stays at 0.24 against 0.57 for the net-loss rule. Details in [Results](#results).
 - **Synthetic data (design check, not accuracy).** The project's own generator injects the scenarios the rules detect, so these scores show the engine recovers designed patterns: 324/324 ratios match the reference, 30/30 Q&A answers are correct, and F1 is 0.98 on 50 freshly generated datasets with thresholds frozen (simple baselines: 0.63–0.76).
-- **Engineering.** 113 unit tests and 7 integration suites, CI on Ubuntu and Windows; the full engine runs in about 0.3 s.
+- **Engineering.** 120 unit tests and 7 integration suites, CI on Ubuntu and Windows; the full engine runs in about 0.3 s.
 
 **Skills shown:** financial-statement analysis (liquidity, leverage, working capital, cash quality) · Python and pandas · rule-based risk modelling with an honest evaluation (baselines, leave-one-out, pre-registered out-of-sample tests) · SQL (CTEs, window functions) · data engineering (Parquet, DuckDB, dbt: bronze/silver/gold layers, data tests, lineage) · Power BI (star schema, DAX, PBIP report) · business analysis (personas, user stories, traceability) · Streamlit UI in Vietnamese and English · testing and CI.
 
@@ -48,7 +48,7 @@ Giao diện demo mặc định bằng tiếng Việt. Không phải khuyến ngh
 - **Bilingual UI.** Every screen, chart label and number format switches between Vietnamese (`12.345,6`) and English (`12,345.6`). The English commentary goes through the same number-guard, and a test fails if any UI string lacks a translation.
 - **Assistant with guardrails.** An offline, rule-based Vietnamese Q&A assistant (typo- and accent-tolerant, keeps context across turns). On the real dataset it also answers by quarter, half year, nine months or the last four quarters ("doanh thu 6 tháng đầu năm 2025 của FPT"), with the same period a year earlier, from quarterly statements. An optional Gemini mode may only obtain numbers through engine function calls, and any figure that does not match the engine is rejected.
 - **SQL and BI layer.** Ten business questions answered in SQL (CTEs, window functions, self-joins) over the statements and the engine output, plus a four-page Power BI report (PBIP: star schema, 24 DAX measures, custom theme) generated from code.
-- **Data warehouse.** The three real datasets (1,310 companies, 11,467 company-years, 7,225 quarterly reports) landed as Parquet with lineage columns, then built into bronze, silver and gold layers in DuckDB with dbt: a star schema, 64 data tests (keys, relationships, accounting identities, SQL ratios equal to the Python engine's) and a CI job. Source gaps are reported, never corrected. See [warehouse/](warehouse/README.md).
+- **Data warehouse.** The three real datasets (1,310 companies, 11,467 company-years, 7,225 quarterly reports) landed as Parquet with lineage columns, then built into bronze, silver and gold layers in DuckDB with dbt: a star schema, 66 data tests (keys, relationships, accounting identities, SQL ratios equal to the Python engine's) and a CI job. Source gaps are reported, never corrected. See [warehouse/](warehouse/README.md).
 - **What-if and stress testing.** Working-capital what-if (DSO / inventory days → cash released, CFO, FCF), live threshold editing and input editing, with a diff against the baseline run.
 
 ## Screens
@@ -158,7 +158,7 @@ The same run exports a star schema (`dim_company`, `dim_severity`, `fact_company
 
 ```bash
 pip install -r requirements-dev.txt
-pytest                 # 113 unit tests + 7 integration suites (≈ 5 min)
+pytest                 # 120 unit tests (7 need warehouse/requirements.txt, else skipped) + 7 integration suites (≈ 5 min)
 pytest -m "not slow"   # skip the two full-UI suites
 pytest tests/unit --cov=finreport --cov=tools   # coverage
 ruff check .
