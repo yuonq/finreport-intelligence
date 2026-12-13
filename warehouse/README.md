@@ -11,7 +11,7 @@ flowchart LR
     C -->|dbt intermediate| D["Silver: intermediate<br/>3 sources unioned, data_origin"]
     D -->|dbt marts| E["Gold<br/>star schema + watchlist mart"]
     P["Python engine<br/>finreport.metrics"] -->|engine ratios| B
-    E -.->|64 dbt tests| Q{{"keys · relationships ·<br/>accounting identities ·<br/>SQL = Python ratios"}}
+    E -.->|66 dbt tests| Q{{"keys · relationships ·<br/>accounting identities ·<br/>SQL = Python ratios"}}
 ```
 
 ![dbt lineage graph](../docs/screenshots/dbt-lineage.png)
@@ -47,17 +47,21 @@ The result is `warehouse/finreport.duckdb` (open it with DuckDB, DBeaver or `duc
 | `fct_risk_event` | 5,462 | exchange notice (warning, control, restricted trading, suspension, delisting, other) |
 | `mart_risk_watchlist` | 10,030 | profitable company-years ranked within each year by interest coverage, then CFO / net income (an example consumer table, not the engine's risk score) |
 
-## Tests (64)
+## Tests (66)
 
-- **Keys and relationships (52 generic tests).** `not_null` / `unique` on keys, every fact's `company_id` in
+- **Keys and relationships (53 generic tests).** `not_null` / `unique` on keys, every fact's `company_id` in
   `dim_company`, annual and quarterly `fiscal_year` in `dim_fiscal_year`, accepted values for `source`, `data_origin`, `quarter` and
-  `risk_label_12m`.
+  `risk_label_12m` and the check names in the exceptions seed.
 - **Union keeps sources apart.** `assert_int_keys_unique`: no company-year appears in two sources.
+- **Joins lose nothing.** `assert_company_year_join_complete`: every statement and label row reaches
+  `fct_company_year`, and no company-year appears twice.
 - **Accounting identities**: every identity check of `finreport/metrics.validate()`, with the same 1 VND-million
   tolerance: `assert_bs_balances`, `assert_gross_profit`, `assert_cash_continuity`, `assert_cash_flow_sums`,
   `assert_cf_cash_equals_bs_cash`, `assert_net_income_cf_equals_is` and `assert_cash_continuity_across_years`
   (beginning cash = prior year's ending cash, run over the union so it also checks where two sources meet).
-  The validator's implausible-jump check is not ported.
+  The validator's implausible-jump check is not ported. All seven share the macro `unexplained_gaps`: a NULL figure
+  counts as a gap, and the gaps the sources are known to have are listed row by row in `seeds/known_exceptions.csv`.
+  A test fails on a gap that is not listed, a listed gap whose size changed, or a listed gap that no longer exists.
 - **Company master agrees.** `assert_company_industry_agrees`: the 279 companies described by two sources have the same
   industry in both.
 - **Quarters vs year.** `assert_quarters_sum_to_year` (warn only): four quarters of revenue vs the audited annual figure.
@@ -70,7 +74,8 @@ The result is `warehouse/finreport.duckdb` (open it with DuckDB, DBeaver or `duc
 ## Known data-quality findings
 
 Identity tests on the 11,467 company-years (build of 2026-12-11). The figures are as published by the source and are
-not corrected. Each test warns at the counts below and fails the build if the count grows.
+not corrected. The 340 gaps, in 323 company-years, are listed with their size in `seeds/known_exceptions.csv` (table
+`main_seeds.known_exceptions`); any other gap fails the build.
 
 | Test | real | history | universe | Largest gap (VND mn) |
 |---|---|---|---|---|
